@@ -1,15 +1,15 @@
 {
-	"generated_at": "2026-12-14T20:58:39.608Z",
+	"generated_at": "2026-12-14T21:00:34.760Z",
 	"counts": {
 		"cocktails": 156,
 		"ingredients": 135,
 		"recipes": 31,
-		"bartenders": 32,
+		"bartenders": 10,
 		"paths": 10,
 		"tag_categories": 9,
 		"tags": 49,
 		"menus": 3,
 		"collections": 2
 	},
-	"checksum": "784c343dd32d56f8a56f8d6f4cf19b907c51b613f12d8e1c69324e839e3b71cb"
+	"checksum": "724199935b624ec38124b85d5e44e998c38a183245e3dc386cde78a191caebd0"
 }

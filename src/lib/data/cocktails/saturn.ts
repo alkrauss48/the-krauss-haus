@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import POPO_GALSINI from '$lib/data/bartenders/popo-galsini';
 
 const SATURN: Cocktail = {
 	title: 'Saturn',
@@ -14,7 +13,6 @@ const SATURN: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/saturn.webp',
 	slug: 'saturn',
-	createdBy: POPO_GALSINI,
 	method: CocktailMethod.Shaken,
 	servedIn: ServedIn.DoubleRocksGlass,
 	ice: Ice.Crushed,
@@ -49,6 +47,8 @@ const SATURN: Cocktail = {
 			ingredient: Ingredients.Other.MARASCHINO_CHERRY
 		}
 	],
+	notes:
+		'Created by J. “Popo” Galsini, a California bartender who won the 1967 International Bartenders Association World Championship with it. It was later rediscovered by Jeff “Beachbum” Berry and embraced as a modern tiki staple.',
 	tags: [
 		Tags.BaseAlcohol.GIN,
 		Tags.FlavorProfile.CITRUS,

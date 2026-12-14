@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import SEAN_OCONNOR_COMBEE from '$lib/data/bartenders/sean-oconnor-combee';
 
 const CARAJILLO_OLD_FASHIONED: Cocktail = {
 	title: 'Carajillo Old Fashioned',
@@ -14,7 +13,6 @@ const CARAJILLO_OLD_FASHIONED: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/carajillo-old-fashioned.webp',
 	slug: 'carajillo-old-fashioned',
-	createdBy: SEAN_OCONNOR_COMBEE,
 	method: CocktailMethod.Stirred,
 	servedIn: ServedIn.DoubleRocksGlass,
 	ice: Ice.LargeCube,
@@ -38,6 +36,8 @@ const CARAJILLO_OLD_FASHIONED: Cocktail = {
 		},
 		'Garnish: 3 coffee beans'
 	],
+	notes:
+		"Created in 2022 by Sean O'Connor-Combee at J & Tony's Discount Cured Meats and Negroni Warehouse in San Diego. It borrows the Licor 43 and coffee of Spain's carajillo.",
 	tags: [
 		Tags.BaseAlcohol.BRANDY,
 		Tags.BaseAlcohol.WHISKEY,

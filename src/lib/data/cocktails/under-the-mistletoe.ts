@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import TAYLOR_PHILLIPS from '$lib/data/bartenders/taylor-phillips';
 
 const UNDER_THE_MISTLETOE: Cocktail = {
 	title: 'Under the Mistletoe',
@@ -15,7 +14,6 @@ const UNDER_THE_MISTLETOE: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/under-the-mistletoe.webp',
 	slug: 'under-the-mistletoe',
-	createdBy: TAYLOR_PHILLIPS,
 	method: CocktailMethod.Shaken,
 	servedIn: ServedIn.CoupeGlass,
 	ice: Ice.None,

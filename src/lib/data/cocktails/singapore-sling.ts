@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import RAFFLES_HOTEL_LONG_BAR from '$lib/data/bartenders/raffles-hotel-long-bar';
 
 const SINGAPORE_SLING: Cocktail = {
 	title: 'Singapore Sling',
@@ -15,7 +14,6 @@ const SINGAPORE_SLING: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/singapore-sling.webp',
 	slug: 'singapore-sling',
-	createdBy: RAFFLES_HOTEL_LONG_BAR,
 	method: CocktailMethod.Shaken,
 	servedIn: ServedIn.HighballGlass,
 	ice: Ice.SmallCubes,
@@ -62,6 +60,8 @@ const SINGAPORE_SLING: Cocktail = {
 			ingredient: Ingredients.Other.MARASCHINO_CHERRY
 		}
 	],
+	notes:
+		"Created around 1915 by Ngiam Tong Boon at the Long Bar in Singapore's Raffles Hotel. The original recipe was lost for decades; the Long Bar now serves a reconstructed version.",
 	tags: [
 		Tags.BaseAlcohol.GIN,
 		Tags.FlavorProfile.CITRUS,

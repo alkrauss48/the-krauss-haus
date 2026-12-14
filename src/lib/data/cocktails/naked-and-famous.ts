@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import JOAQUIN_SIMO from '$lib/data/bartenders/joaquin-simo';
 
 const NAKED_AND_FAMOUS: Cocktail = {
 	title: 'Naked and Famous',
@@ -14,7 +13,6 @@ const NAKED_AND_FAMOUS: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/naked-and-famous.webp',
 	slug: 'naked-and-famous',
-	createdBy: JOAQUIN_SIMO,
 	method: CocktailMethod.Shaken,
 	servedIn: ServedIn.CoupeGlass,
 	ice: Ice.None,
@@ -37,6 +35,8 @@ const NAKED_AND_FAMOUS: Cocktail = {
 			ingredient: Ingredients.Citrus.LIME
 		}
 	],
+	notes:
+		'Created by Joaquín Simó at Death & Co in New York, as an equal-parts riff on the Last Word that swaps in mezcal and Aperol.',
 	tags: [
 		Tags.BaseAlcohol.MEZCAL,
 		Tags.FlavorProfile.CITRUS,

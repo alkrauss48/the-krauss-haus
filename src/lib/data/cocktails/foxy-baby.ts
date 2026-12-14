@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import CLEVYR from '$lib/data/bartenders/clevyr';
 
 const FOXY_BABY: Cocktail = {
 	title: 'Foxy Baby',
@@ -15,7 +14,6 @@ const FOXY_BABY: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/foxy-baby.webp',
 	slug: 'foxy-baby',
-	createdBy: CLEVYR,
 	method: CocktailMethod.Shaken,
 	servedIn: ServedIn.DoubleRocksGlass,
 	ice: Ice.SmallCubes,

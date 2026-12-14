@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import JEFFREY_MORGENTHALER from '$lib/data/bartenders/jeffrey-morgenthaler';
 
 const AMARETTO_SOUR: Cocktail = {
 	title: 'Amaretto Sour',
@@ -14,7 +13,6 @@ const AMARETTO_SOUR: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/amaretto-sour.webp',
 	slug: 'amaretto-sour',
-	createdBy: JEFFREY_MORGENTHALER,
 	method: CocktailMethod.Shaken,
 	servedIn: ServedIn.DoubleRocksGlass,
 	ice: Ice.SmallCubes,
@@ -46,6 +44,8 @@ const AMARETTO_SOUR: Cocktail = {
 			ingredient: Ingredients.Other.MARASCHINO_CHERRY
 		}
 	],
+	notes:
+		"This is Jeffrey Morgenthaler's 2012 take on the Amaretto Sour, the version that rehabilitated the drink's reputation among bartenders.",
 	tags: [
 		Tags.BaseAlcohol.WHISKEY,
 		Tags.FlavorProfile.CITRUS,

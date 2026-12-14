@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import HENRY_C_RAMOS from '$lib/data/bartenders/henry-c-ramos';
 
 const RAMOS_GIN_FIZZ: Cocktail = {
 	title: 'Ramos Gin Fizz',
@@ -15,7 +14,6 @@ const RAMOS_GIN_FIZZ: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/ramos-gin-fizz.webp',
 	slug: 'ramos-gin-fizz',
-	createdBy: HENRY_C_RAMOS,
 	method: CocktailMethod.Built,
 	servedIn: ServedIn.HighballGlass,
 	ice: Ice.None,
@@ -55,7 +53,7 @@ const RAMOS_GIN_FIZZ: Cocktail = {
 		}
 	],
 	notes:
-		'Shake all ingredients, sans soda water, with 3 1" ice cubes, for 4 minutes. Add a splash of soda water to an 8-10oz single rocks or highball glass. Strain into glass. Place in fridge for 2-3 minutes to allow foam to set up. Pour rest of soda water down through straw via a funnel to lift up the foam over the rim of the glass.',
+		'Shake all ingredients, sans soda water, with 3 1" ice cubes, for 4 minutes. Add a splash of soda water to an 8-10oz single rocks or highball glass. Strain into glass. Place in fridge for 2-3 minutes to allow foam to set up. Pour rest of soda water down through straw via a funnel to lift up the foam over the rim of the glass. Invented by Henry C. Ramos at the Imperial Cabinet Saloon in New Orleans in 1888. It was so popular that he employed teams of “shaker boys” who passed each drink down a line, shaking it to build its cloud-like texture.',
 	tags: [
 		Tags.BaseAlcohol.GIN,
 		Tags.FlavorProfile.CITRUS,

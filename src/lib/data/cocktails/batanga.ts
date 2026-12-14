@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import LA_CAPILLA from '$lib/data/bartenders/la-capilla';
 
 const BATANGA: Cocktail = {
 	title: 'Batanga',
@@ -14,7 +13,6 @@ const BATANGA: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/batanga.webp',
 	slug: 'batanga',
-	createdBy: LA_CAPILLA,
 	method: CocktailMethod.Built,
 	servedIn: ServedIn.HighballGlass,
 	ice: Ice.SmallCubes,
@@ -42,7 +40,7 @@ const BATANGA: Cocktail = {
 		}
 	],
 	notes:
-		'Typically unmeasured. Add tequila, then ice, then lime (including shell). Top with soda, add salt, and stir with the knife used to cut the lime.',
+		'Typically unmeasured. Add tequila, then ice, then lime (including shell). Top with soda, add salt, and stir with the knife used to cut the lime. Created by Don Javier Delgado Corona at La Capilla, a tiny, legendary cantina in Tequila, Jalisco.',
 	tags: [
 		Tags.BaseAlcohol.TEQUILA,
 		Tags.FlavorProfile.BUBBLY,

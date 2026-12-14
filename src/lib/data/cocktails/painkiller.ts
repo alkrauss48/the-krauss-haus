@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import SOGGY_DOLLAR_BAR from '$lib/data/bartenders/soggy-dollar-bar';
 
 const PAINKILLER: Cocktail = {
 	title: 'Painkiller',
@@ -14,7 +13,6 @@ const PAINKILLER: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/painkiller.webp',
 	slug: 'painkiller',
-	createdBy: SOGGY_DOLLAR_BAR,
 	method: CocktailMethod.Shaken,
 	servedIn: ServedIn.TikiMug,
 	ice: Ice.Crushed,
@@ -41,6 +39,8 @@ const PAINKILLER: Cocktail = {
 			ingredient: Ingredients.HerbsAndSpices.NUTMEG
 		}
 	],
+	notes:
+		'Originated in the 1970s at the Soggy Dollar Bar on Jost Van Dyke in the British Virgin Islands, which has no dock, so guests swim ashore and pay in soggy cash.',
 	tags: [
 		Tags.BaseAlcohol.RUM,
 		Tags.FlavorProfile.FRUITY,

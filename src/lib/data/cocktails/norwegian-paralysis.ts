@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import MARTIN_CATE from '$lib/data/bartenders/martin-cate';
 
 const NORWEIGAN_PARALYSIS: Cocktail = {
 	title: 'Norwegian Paralysis',
@@ -14,7 +13,6 @@ const NORWEIGAN_PARALYSIS: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/norwegian-paralysis.webp',
 	slug: 'norwegian-paralysis',
-	createdBy: MARTIN_CATE,
 	method: CocktailMethod.Shaken,
 	servedIn: ServedIn.HighballGlass,
 	ice: Ice.Crushed,
@@ -49,6 +47,8 @@ const NORWEIGAN_PARALYSIS: Cocktail = {
 			ingredient: Ingredients.Citrus.LEMON_GARNISH
 		}
 	],
+	notes:
+		"Created by Martin Cate, owner of Smuggler's Cove in San Francisco and author of Smuggler's Cove: Exotic Cocktails, Rum, and the Cult of Tiki.",
 	tags: [
 		Tags.FlavorProfile.CITRUS,
 		Tags.AlcoholLevel.LOW,

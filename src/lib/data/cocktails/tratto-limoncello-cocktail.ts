@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import CYNTHIA_TRAN from '$lib/data/bartenders/cynthia-tran';
 
 const TRATTO_LIMONCELLO_COCKTAIL: Cocktail = {
 	title: 'Tratto Limoncello Cocktail',
@@ -14,7 +13,6 @@ const TRATTO_LIMONCELLO_COCKTAIL: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/tratto-limoncello-cocktail.webp',
 	slug: 'tratto-limoncello-cocktail',
-	createdBy: CYNTHIA_TRAN,
 	method: CocktailMethod.Stirred,
 	servedIn: ServedIn.DoubleRocksGlass,
 	ice: Ice.LargeCube,

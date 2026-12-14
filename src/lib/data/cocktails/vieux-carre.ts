@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import CAROUSEL_BAR from '$lib/data/bartenders/carousel-bar';
 
 const VIEUX_CARRE: Cocktail = {
 	title: 'Vieux Carré',
@@ -15,7 +14,6 @@ const VIEUX_CARRE: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/vieux-carre.webp',
 	slug: 'vieux-carre',
-	createdBy: CAROUSEL_BAR,
 	method: CocktailMethod.Stirred,
 	servedIn: ServedIn.DoubleRocksGlass,
 	ice: Ice.LargeCube,
@@ -50,6 +48,8 @@ const VIEUX_CARRE: Cocktail = {
 			ingredient: Ingredients.Citrus.LEMON_GARNISH
 		}
 	],
+	notes:
+		"Created in the 1930s by Walter Bergeron at the Carousel Bar in the Hotel Monteleone, as a tribute to the French, Italian and American influences of New Orleans' French Quarter.",
 	tags: [
 		Tags.BaseAlcohol.WHISKEY,
 		Tags.BaseAlcohol.BRANDY,
