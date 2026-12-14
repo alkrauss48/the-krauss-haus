@@ -13202,6 +13202,111 @@
 		"variations": []
 	},
 	{
+		"slug": "under-the-mistletoe",
+		"title": "Under the Mistletoe",
+		"subtitle": null,
+		"description": "Black spiced rum, cherry heering, amaro nonino, lemon, rich simple, rosemary, egg white.",
+		"url": "/cocktails/under-the-mistletoe",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/under-the-mistletoe.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/under-the-mistletoe.webp",
+		"method": "Shaken",
+		"served_in": "Coupe Glass",
+		"ice": "None",
+		"has_straw": false,
+		"servings": null,
+		"notes": "Muddle the rosemary sprig into the rich simple syrup in the shaker, then add the remaining ingredients. Dry shake, then shake with ice and double strain into a coupe. Garnish with a fresh rosemary sprig. Adapted from Taylor Phillips of Crave Fishbar, New York City, originally created for the 2023 Heering Cherry Christmas Cocktail Competition.",
+		"bartender_slug": "taylor-phillips",
+		"ingredients": [
+			{
+				"kind": "ingredient",
+				"slug": "kraken-black-spiced-rum",
+				"amount": "1.5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "cherry-heering",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "amaro-nonino",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "lemon",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "rich-simple-syrup",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "rosemary",
+				"amount": null,
+				"label": "1 Rosemary sprig"
+			},
+			{
+				"kind": "ingredient",
+				"slug": "egg",
+				"amount": null,
+				"label": "1 Egg white"
+			},
+			{
+				"kind": "ingredient",
+				"slug": "rosemary",
+				"amount": null,
+				"label": "Garnish: Rosemary sprig"
+			}
+		],
+		"tags": [
+			{
+				"label": "Rum",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Fruity",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Herbal",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Spiced",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Citrus",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Shaken",
+				"category": "Technique"
+			},
+			{
+				"label": "Sour",
+				"category": "Style"
+			},
+			{
+				"label": "Modern",
+				"category": "Origin"
+			},
+			{
+				"label": "Coupe Glass",
+				"category": "Served In"
+			}
+		],
+		"variations": []
+	},
+	{
 		"slug": "veracruz",
 		"title": "Veracruz",
 		"subtitle": null,

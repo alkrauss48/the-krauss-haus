@@ -1140,6 +1140,16 @@
 		"recipe_slug": null
 	},
 	{
+		"slug": "rosemary",
+		"title": "Rosemary",
+		"url": "/ingredients",
+		"group": null,
+		"category": "Herbs & Spices",
+		"subcategory": "Default",
+		"type": "Non-Alcoholic",
+		"recipe_slug": null
+	},
+	{
 		"slug": "salt",
 		"title": "Salt",
 		"url": "/ingredients",

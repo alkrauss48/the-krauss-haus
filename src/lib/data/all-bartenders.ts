@@ -28,6 +28,7 @@ import REED_CAHILL from '$lib/data/bartenders/reed-cahill';
 import SAM_ROSS from '$lib/data/bartenders/sam-ross';
 import SEAN_OCONNOR_COMBEE from '$lib/data/bartenders/sean-oconnor-combee';
 import SOGGY_DOLLAR_BAR from '$lib/data/bartenders/soggy-dollar-bar';
+import TAYLOR_PHILLIPS from '$lib/data/bartenders/taylor-phillips';
 import TELLERS from '$lib/data/bartenders/tellers';
 import ERICK_CASTRO from '$lib/data/bartenders/erick-castro';
 import TRADER_VIC from '$lib/data/bartenders/trader-vic';
@@ -61,6 +62,7 @@ export const allBartenders: Bartender[] = [
 	SAM_ROSS,
 	SEAN_OCONNOR_COMBEE,
 	SOGGY_DOLLAR_BAR,
+	TAYLOR_PHILLIPS,
 	ERICK_CASTRO,
 	TELLERS,
 	TRADER_VIC

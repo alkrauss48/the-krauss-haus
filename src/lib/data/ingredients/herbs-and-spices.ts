@@ -23,6 +23,10 @@ const NUTMEG: Ingredient = {
 	title: 'Nutmeg',
 	slug: 'nutmeg'
 };
+const ROSEMARY: Ingredient = {
+	title: 'Rosemary',
+	slug: 'rosemary'
+};
 const VANILLA_EXTRACT: Ingredient = {
 	title: 'Vanilla Extract',
 	slug: 'vanilla-extract',
@@ -36,7 +40,7 @@ export const HERBS_AND_SPICES: IngredientCategory = {
 	subcategories: [
 		{
 			label: 'Default',
-			ingredients: [BASIL, CINNAMON, CLOVE, MINT, NUTMEG, VANILLA_EXTRACT]
+			ingredients: [BASIL, CINNAMON, CLOVE, MINT, NUTMEG, ROSEMARY, VANILLA_EXTRACT]
 		}
 	]
 };
@@ -47,5 +51,6 @@ export const INGREDIENTS = {
 	CLOVE,
 	MINT,
 	NUTMEG,
+	ROSEMARY,
 	VANILLA_EXTRACT
 };
