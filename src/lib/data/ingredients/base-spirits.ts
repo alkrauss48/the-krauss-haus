@@ -43,6 +43,12 @@ const HAMILTON_86: Ingredient = {
 	group: 'Demerara Rum',
 	costPerOz: 22 / 25
 };
+const KRAKEN_BLACK_SPICED: Ingredient = {
+	title: 'Kraken Black Spiced Rum',
+	slug: 'kraken-black-spiced-rum',
+	group: 'Spiced Rum',
+	costPerOz: 25 / 33
+};
 const LEBLON: Ingredient = {
 	title: 'Leblon',
 	slug: 'leblon',
@@ -234,6 +240,7 @@ export const BASE_SPIRITS: IngredientCategory = {
 				CORUBA,
 				HAMILTON_151,
 				HAMILTON_86,
+				KRAKEN_BLACK_SPICED,
 				LEBLON,
 				NEISSON_BLANC,
 				PLANTERAY_3_STARS,
@@ -274,6 +281,7 @@ export const INGREDIENTS = {
 	CORUBA,
 	HAMILTON_151,
 	HAMILTON_86,
+	KRAKEN_BLACK_SPICED,
 	LEBLON,
 	NEISSON_BLANC,
 	PLANTERAY_3_STARS,

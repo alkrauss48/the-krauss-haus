@@ -4147,7 +4147,7 @@
 		"slug": "foxy-baby",
 		"title": "Foxy Baby",
 		"subtitle": null,
-		"description": "Dark rum, jalapeño tequila, elderflower liqueur, orange, chili bitters, orange bitters, limonata.",
+		"description": "Black spiced rum, jalapeño tequila, elderflower liqueur, orange, chili bitters, orange bitters, limonata.",
 		"url": "/cocktails/foxy-baby",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/foxy-baby.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/foxy-baby.webp",
@@ -4161,7 +4161,7 @@
 		"ingredients": [
 			{
 				"kind": "ingredient",
-				"slug": "appleton-estate-signature",
+				"slug": "kraken-black-spiced-rum",
 				"amount": "1.25oz",
 				"label": null
 			},
@@ -9976,7 +9976,7 @@
 		"slug": "plunderers-punch",
 		"title": "Plunderer's Punch",
 		"subtitle": null,
-		"description": "Jamaican rum, dark berry liqueur, lime, licor 43, vanilla, angostura bitters.",
+		"description": "Black spiced rum, dark berry liqueur, lime, licor 43, vanilla, angostura bitters.",
 		"url": "/cocktails/plunderers-punch",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/plunderers-punch.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/plunderers-punch.webp",
@@ -9990,14 +9990,14 @@
 		"ingredients": [
 			{
 				"kind": "ingredient",
-				"slug": "coruba",
+				"slug": "kraken-black-spiced-rum",
 				"amount": "1.5oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
 				"slug": "house-dark-berry-creme",
-				"amount": ".75oz",
+				"amount": "1oz",
 				"label": null
 			},
 			{
@@ -10036,6 +10036,10 @@
 			},
 			{
 				"label": "Citrus",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Spiced",
 				"category": "Flavor Profile"
 			},
 			{

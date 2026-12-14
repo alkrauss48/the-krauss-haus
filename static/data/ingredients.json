@@ -700,6 +700,16 @@
 		"recipe_slug": "jalapeno-tequila"
 	},
 	{
+		"slug": "kraken-black-spiced-rum",
+		"title": "Kraken Black Spiced Rum",
+		"url": "/ingredients",
+		"group": "Spiced Rum",
+		"category": "Base Spirits",
+		"subcategory": "Rum",
+		"type": "Alcoholic",
+		"recipe_slug": null
+	},
+	{
 		"slug": "lairds-bib",
 		"title": "Laird's Bottled-in-Bond",
 		"url": "/ingredients",

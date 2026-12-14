@@ -9,7 +9,7 @@ import CLEVYR from '$lib/data/bartenders/clevyr';
 const FOXY_BABY: Cocktail = {
 	title: 'Foxy Baby',
 	description:
-		'Dark rum, jalapeño tequila, elderflower liqueur, orange, chili bitters, orange bitters, limonata.',
+		'Black spiced rum, jalapeño tequila, elderflower liqueur, orange, chili bitters, orange bitters, limonata.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/foxy-baby.webp',
 	thumbnailImagePath:
@@ -23,7 +23,7 @@ const FOXY_BABY: Cocktail = {
 	ingredients: [
 		{
 			amount: '1.25oz',
-			ingredient: Ingredients.BaseSpirits.APPLETON_ESTATE_SIGNATURE
+			ingredient: Ingredients.BaseSpirits.KRAKEN_BLACK_SPICED
 		},
 		{
 			amount: '.25oz',

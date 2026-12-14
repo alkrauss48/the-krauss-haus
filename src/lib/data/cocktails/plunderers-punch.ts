@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const PLUNDERERS_PUNCH: Cocktail = {
 	title: "Plunderer's Punch",
-	description: 'Jamaican rum, dark berry liqueur, lime, licor 43, vanilla, angostura bitters.',
+	description: 'Black spiced rum, dark berry liqueur, lime, licor 43, vanilla, angostura bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/plunderers-punch.webp',
 	thumbnailImagePath:
@@ -20,10 +20,10 @@ const PLUNDERERS_PUNCH: Cocktail = {
 	ingredients: [
 		{
 			amount: '1.5oz',
-			ingredient: Ingredients.BaseSpirits.CORUBA
+			ingredient: Ingredients.BaseSpirits.KRAKEN_BLACK_SPICED
 		},
 		{
-			amount: '.75oz',
+			amount: '1oz',
 			ingredient: Ingredients.Liqueurs.HOUSE_DARK_BERRY_CREME
 		},
 		{
@@ -48,6 +48,7 @@ const PLUNDERERS_PUNCH: Cocktail = {
 		Tags.BaseAlcohol.RUM,
 		Tags.FlavorProfile.FRUITY,
 		Tags.FlavorProfile.CITRUS,
+		Tags.FlavorProfile.SPICED,
 		Tags.Technique.SHAKEN,
 		Tags.Style.TIKI,
 		Tags.ServedIn.TIKI_MUG,
