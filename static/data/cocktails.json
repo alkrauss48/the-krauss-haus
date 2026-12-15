@@ -2597,6 +2597,10 @@
 				"category": "Flavor Profile"
 			},
 			{
+				"label": "Dry",
+				"category": "Flavor Profile"
+			},
+			{
 				"label": "Shaken",
 				"category": "Technique"
 			},
@@ -3633,6 +3637,10 @@
 			},
 			{
 				"label": "Fruity",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Dry",
 				"category": "Flavor Profile"
 			},
 			{
@@ -4933,6 +4941,10 @@
 				"category": "Flavor Profile"
 			},
 			{
+				"label": "Dry",
+				"category": "Flavor Profile"
+			},
+			{
 				"label": "Shaken",
 				"category": "Technique"
 			},
@@ -5211,6 +5223,10 @@
 			},
 			{
 				"label": "Herbal",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Dry",
 				"category": "Flavor Profile"
 			},
 			{
@@ -7448,6 +7464,10 @@
 				"category": "Base Alcohol"
 			},
 			{
+				"label": "Dry",
+				"category": "Flavor Profile"
+			},
+			{
 				"label": "Higher Alcohol",
 				"category": "Alcohol Level"
 			},
@@ -7660,6 +7680,10 @@
 			},
 			{
 				"label": "Spiced",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Dry",
 				"category": "Flavor Profile"
 			},
 			{
@@ -10654,6 +10678,10 @@
 				"category": "Flavor Profile"
 			},
 			{
+				"label": "Dry",
+				"category": "Flavor Profile"
+			},
+			{
 				"label": "Stirred",
 				"category": "Technique"
 			},
@@ -11251,6 +11279,10 @@
 			},
 			{
 				"label": "Citrus",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Dry",
 				"category": "Flavor Profile"
 			},
 			{

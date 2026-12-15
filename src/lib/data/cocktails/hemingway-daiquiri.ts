@@ -43,6 +43,7 @@ const HEMINGWAY_DAIQUIRI: Cocktail = {
 	tags: [
 		Tags.BaseAlcohol.RUM,
 		Tags.FlavorProfile.CITRUS,
+		Tags.FlavorProfile.DRY,
 		Tags.Technique.SHAKEN,
 		Tags.Style.SOUR,
 		Tags.Origin.CLASSIC,

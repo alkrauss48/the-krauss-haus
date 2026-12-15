@@ -41,6 +41,7 @@ const SALTY_DOG: Cocktail = {
 	tags: [
 		Tags.BaseAlcohol.VODKA,
 		Tags.FlavorProfile.CITRUS,
+		Tags.FlavorProfile.DRY,
 		Tags.Technique.BUILT,
 		Tags.Style.HIGHBALL,
 		Tags.Origin.CLASSIC,

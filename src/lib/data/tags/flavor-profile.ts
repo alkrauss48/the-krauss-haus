@@ -14,6 +14,7 @@ const HERBAL: Tag = { label: 'Herbal', category: FLAVOR_PROFILE, order: 5 };
 const CITRUS: Tag = { label: 'Citrus', category: FLAVOR_PROFILE, order: 6 };
 const BITTER: Tag = { label: 'Bitter', category: FLAVOR_PROFILE, order: 7 };
 const DECADENT: Tag = { label: 'Decadent', category: FLAVOR_PROFILE, order: 8 };
+const DRY: Tag = { label: 'Dry', category: FLAVOR_PROFILE, order: 9 };
 
 export const TAGS = {
 	BUBBLY,
@@ -23,5 +24,6 @@ export const TAGS = {
 	HERBAL,
 	CITRUS,
 	BITTER,
-	DECADENT
+	DECADENT,
+	DRY
 };

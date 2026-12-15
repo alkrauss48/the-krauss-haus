@@ -43,6 +43,7 @@ const EL_PRESIDENTE: Cocktail = {
 		Tags.BaseAlcohol.RUM,
 		Tags.BaseAlcohol.WINE,
 		Tags.FlavorProfile.FRUITY,
+		Tags.FlavorProfile.DRY,
 		Tags.Technique.STIRRED,
 		Tags.Style.SPIRIT_FORWARD,
 		Tags.Origin.CLASSIC,

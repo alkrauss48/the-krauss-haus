@@ -39,6 +39,7 @@ const ROSE_COCKTAIL: Cocktail = {
 		Tags.BaseAlcohol.WINE,
 		Tags.BaseAlcohol.BRANDY,
 		Tags.FlavorProfile.FRUITY,
+		Tags.FlavorProfile.DRY,
 		Tags.Technique.STIRRED,
 		Tags.Style.SPIRIT_FORWARD,
 		Tags.Origin.CLASSIC,

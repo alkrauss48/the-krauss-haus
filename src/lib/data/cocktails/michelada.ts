@@ -47,6 +47,7 @@ const MICHELADA: Cocktail = {
 		Tags.FlavorProfile.BUBBLY,
 		Tags.FlavorProfile.CITRUS,
 		Tags.FlavorProfile.SPICED,
+		Tags.FlavorProfile.DRY,
 		Tags.Technique.BUILT,
 		Tags.ServedIn.PINT_GLASS,
 		Tags.PrepTime.SIMPLE_PREP

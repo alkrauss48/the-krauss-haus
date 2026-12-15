@@ -56,6 +56,7 @@ const MARTINI: Cocktail = {
 	tags: [
 		Tags.BaseAlcohol.GIN,
 		Tags.BaseAlcohol.WINE,
+		Tags.FlavorProfile.DRY,
 		Tags.AlcoholLevel.HIGH,
 		Tags.Technique.STIRRED,
 		Tags.Style.SPIRIT_FORWARD,
