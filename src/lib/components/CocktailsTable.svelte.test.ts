@@ -3,12 +3,15 @@
  * text — and orders results by how well they match, so it needs a rendered test. The
  * matching itself is covered by fuzzy.test.ts. Tag/ingredient logic is covered by filterLogic.test.ts.
  */
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import '@testing-library/jest-dom/vitest';
 import { render, screen, fireEvent } from '@testing-library/svelte';
 import { readable } from 'svelte/store';
+import { tick } from 'svelte';
 import type { Cocktail } from '$lib/types/cocktails';
 import { CocktailMethod } from '$lib/enums/methods';
+import { Ingredients } from '$lib/data/all-ingredients';
+import { displayPrefs } from '$lib/stores/displayPrefs';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('$app/stores', () => ({
@@ -172,5 +175,108 @@ describe('CocktailsTable', () => {
 	it('hides the cost column until cost mode is on', () => {
 		renderTable();
 		expect(screen.queryByRole('button', { name: /Cost/ })).not.toBeInTheDocument();
+	});
+
+	describe('sorting by the drink metrics', () => {
+		// 2.25oz of mix, about 42% before dilution
+		const STRONG: Cocktail = {
+			...NEGRONI,
+			title: 'Strong',
+			slug: 'strong',
+			ingredients: [
+				{ amount: '2oz', ingredient: Ingredients.BaseSpirits.PROBITAS },
+				{ amount: '.25oz', ingredient: Ingredients.Syrups.RICH_SIMPLE_SYRUP }
+			]
+		};
+		// 4oz of mix, about 12% before dilution
+		const MILD: Cocktail = {
+			...MAI_TAI,
+			title: 'Mild',
+			slug: 'mild',
+			variations: undefined,
+			ingredients: [
+				{ amount: '1oz', ingredient: Ingredients.BaseSpirits.PROBITAS },
+				{ amount: '3oz', ingredient: Ingredients.Citrus.LIME }
+			]
+		};
+		// No ingredients, so nothing to measure
+		const UNKNOWN = MAI_TAI;
+
+		function renderMetricTable() {
+			return render(CocktailsTable, { cocktails: [UNKNOWN, STRONG, MILD], showFilters: false });
+		}
+
+		afterEach(() => {
+			displayPrefs.set('alcohol', false);
+			displayPrefs.set('volume', false);
+			displayPrefs.set('cost', false);
+		});
+
+		it('offers no metric sort until a metric is switched on', () => {
+			renderMetricTable();
+			expect(screen.queryByRole('button', { name: /^ABV/ })).not.toBeInTheDocument();
+			expect(screen.queryByLabelText('Sort by')).not.toBeInTheDocument();
+		});
+
+		it('sorts by ABV from a column header, keeping unmeasurable drinks last both ways', async () => {
+			displayPrefs.set('alcohol', true);
+			renderMetricTable();
+			expect(visibleTitles()).toEqual(['Mai Tai', 'Strong', 'Mild']);
+
+			const header = screen.getByRole('button', { name: /^ABV/ });
+			await fireEvent.click(header);
+			expect(visibleTitles()).toEqual(['Mild', 'Strong', 'Mai Tai']);
+
+			await fireEvent.click(header);
+			expect(visibleTitles()).toEqual(['Strong', 'Mild', 'Mai Tai']);
+		});
+
+		it('sorts from the compact sort control used on narrow screens', async () => {
+			displayPrefs.set('volume', true);
+			renderMetricTable();
+
+			await fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'volume' } });
+			expect(visibleTitles()).toEqual(['Strong', 'Mild', 'Mai Tai']);
+
+			await fireEvent.click(screen.getByRole('button', { name: /^Lowest first/ }));
+			expect(visibleTitles()).toEqual(['Mild', 'Strong', 'Mai Tai']);
+
+			await fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: '' } });
+			expect(visibleTitles()).toEqual(['Mai Tai', 'Strong', 'Mild']);
+		});
+
+		it('offers cost per oz as its own sort, as the narrow sort control has no unit toggle', async () => {
+			displayPrefs.set('cost', true);
+			renderMetricTable();
+			const menu = screen.getByLabelText('Sort by') as HTMLSelectElement;
+
+			await fireEvent.change(menu, { target: { value: 'cost-oz' } });
+			expect(screen.getAllByText('/oz').length).toBeGreaterThan(0);
+			expect(screen.getByRole('button', { name: 'oz' })).toHaveAttribute('aria-pressed', 'true');
+
+			await fireEvent.change(menu, { target: { value: '' } });
+			expect(screen.queryAllByText('/oz')).toHaveLength(0);
+		});
+
+		it('only offers the metrics that are switched on', () => {
+			displayPrefs.set('volume', true);
+			renderMetricTable();
+			const options = Array.from(
+				(screen.getByLabelText('Sort by') as HTMLSelectElement).options
+			).map((option) => option.textContent?.trim());
+			expect(options).toEqual(['Default', 'Volume']);
+		});
+
+		it('drops a sort on a metric once that metric is switched off', async () => {
+			displayPrefs.set('alcohol', true);
+			displayPrefs.set('volume', true);
+			renderMetricTable();
+			await fireEvent.click(screen.getByRole('button', { name: /^Shots/ }));
+			expect(visibleTitles()).toEqual(['Mild', 'Strong', 'Mai Tai']);
+
+			displayPrefs.set('alcohol', false);
+			await tick();
+			expect(visibleTitles()).toEqual(['Mai Tai', 'Strong', 'Mild']);
+		});
 	});
 });

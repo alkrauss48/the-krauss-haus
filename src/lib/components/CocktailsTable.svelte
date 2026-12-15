@@ -17,8 +17,16 @@
 	import { formatVariantIngredients } from '$lib/utils/ingredients';
 	import { fuzzyScore, fuzzyTarget, tokenize } from '$lib/utils/fuzzy';
 	import { getDisplayCost, getDisplayCostPerOz, formatCost } from '$lib/utils/cost';
-	import { showCost } from '$lib/stores/displayPrefs';
-	import CocktailStrength from '$lib/components/CocktailStrength.svelte';
+	import { displayPrefs, showCost } from '$lib/stores/displayPrefs';
+	import type { DisplayPref } from '$lib/stores/displayPrefs';
+	import {
+		formatAbv,
+		formatPercent,
+		formatShots,
+		formatVolume,
+		getCocktailStrength,
+		roundShots
+	} from '$lib/utils/strength';
 
 	export let cocktails: Cocktail[];
 	export let showSearch: boolean = true;
@@ -33,22 +41,137 @@
 	let selectedIngredients: Ingredient[] = initialSelectedIngredients;
 	let logicMode: LogicMode = initialLogicMode;
 	let isFilterSidebarOpen = false;
-	let sortColumn: 'cost' | null = null;
-	let sortDirection: 'asc' | 'desc' = 'asc';
+	type SortKey = 'abv' | 'shots' | 'volume' | 'cost';
+	type SortDirection = 'asc' | 'desc';
+
+	interface MetricColumn {
+		key: SortKey;
+		label: string;
+		/** The display preference that turns the column on. */
+		pref: DisplayPref;
+		/** Its grid track: wide enough for the header and its sort arrow on one line. */
+		width: string;
+		headerTone: string;
+		cellTone: string;
+	}
+
+	const METRIC_COLUMNS: MetricColumn[] = [
+		{
+			key: 'abv',
+			label: 'ABV',
+			pref: 'alcohol',
+			width: '4.5rem',
+			headerTone: 'text-rose-700 hover:text-rose-900',
+			cellTone: 'text-rose-700'
+		},
+		{
+			key: 'shots',
+			label: 'Shots',
+			pref: 'alcohol',
+			width: '5rem',
+			headerTone: 'text-rose-700 hover:text-rose-900',
+			cellTone: 'text-rose-700'
+		},
+		{
+			key: 'volume',
+			label: 'Volume',
+			pref: 'volume',
+			width: '5.5rem',
+			headerTone: 'text-sky-700 hover:text-sky-900',
+			cellTone: 'text-sky-700'
+		},
+		{
+			key: 'cost',
+			label: 'Cost',
+			pref: 'cost',
+			width: '6rem',
+			headerTone: 'text-green-700 hover:text-green-900',
+			cellTone: 'text-green-700'
+		}
+	];
+
+	interface Metrics {
+		/** Null when nothing measurable goes in, and then so are shots and volume. */
+		abv: number | null;
+		shots: number | null;
+		volume: number | null;
+		nonAlcoholic: boolean;
+		/** A topper poured to taste: the volume is a floor and the ABV a ceiling. */
+		topped: boolean;
+	}
+
+	function getMetrics(cocktail: Cocktail): Metrics {
+		const strength = getCocktailStrength(cocktail);
+		const measurable = strength.abv !== null;
+		return {
+			abv: strength.abv,
+			shots: measurable ? strength.shots : null,
+			volume: measurable ? strength.volumeOz : null,
+			nonAlcoholic: strength.alcoholOz === 0 && strength.unknownAbv.length === 0,
+			topped: strength.unmeasuredToppers.length > 0
+		};
+	}
+
+	/** A metric as its column shows it: just the number, as the header names the unit. */
+	function formatMetricCell(key: Exclude<SortKey, 'cost'>, metrics: Metrics): string {
+		if (metrics.abv === null) return '—';
+		switch (key) {
+			case 'abv':
+				return `${metrics.topped ? '≤' : ''}${formatPercent(metrics.abv)}`;
+			case 'shots':
+				return String(roundShots(metrics.shots!));
+			case 'volume':
+				return `${formatVolume(metrics.volume!)}${metrics.topped ? '+' : ''}`;
+		}
+	}
+
+	let sortColumn: SortKey | null = null;
+	let sortDirection: SortDirection = 'asc';
 	let costUnit: 'cocktail' | 'oz' = 'cocktail';
 
-	function toggleCostSort(): void {
-		if (sortColumn === 'cost') {
-			sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+	function flipDirection(): void {
+		sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+	}
+
+	function toggleSort(key: SortKey): void {
+		if (activeSort === key) {
+			flipDirection();
 		} else {
-			sortColumn = 'cost';
+			sortColumn = key;
 			sortDirection = 'asc';
 		}
 	}
 
-	$: gridClass = `grid ${$showCost ? 'grid-cols-9' : 'grid-cols-8'} sm:grid-cols-11 md:grid-cols-12 gap-4 items-center`;
-	$: nameColClass = `${$showCost ? 'col-span-4' : 'col-span-5'} sm:col-span-3 md:col-span-3`;
-	$: descColClass = `hidden md:block${$showCost ? ' col-span-3' : ' col-span-5'}`;
+	/**
+	 * The narrow-screen sort menu has no room for the cost unit toggle, so it offers cost per oz as
+	 * a sort of its own; picking anything else shows cost per cocktail again.
+	 */
+	const COST_PER_OZ = 'cost-oz';
+
+	function handleSortSelect(event: Event): void {
+		const value = (event.currentTarget as HTMLSelectElement).value;
+		costUnit = value === COST_PER_OZ ? 'oz' : 'cocktail';
+		sortColumn = value === COST_PER_OZ ? 'cost' : value ? (value as SortKey) : null;
+		sortDirection = 'asc';
+	}
+
+	$: visibleColumns = METRIC_COLUMNS.filter((column) => $displayPrefs[column.pref]);
+	$: hasMetrics = visibleColumns.length > 0;
+	// Switching a metric off drops a sort on it.
+	$: activeSort = visibleColumns.some((column) => column.key === sortColumn) ? sortColumn : null;
+	$: sortMenuValue = activeSort === 'cost' && costUnit === 'oz' ? COST_PER_OZ : (activeSort ?? '');
+
+	// Below md the metrics sit under each name, so only image and name (and method from sm) take
+	// a column. From md each metric gets its own, and the description and method wait for lg to
+	// make room.
+	const gridCols =
+		'grid-cols-[4rem_minmax(0,1fr)] sm:grid-cols-[4rem_minmax(0,1fr)_7rem] md:grid-cols-[var(--cols-md)] lg:grid-cols-[var(--cols-lg)] gap-4 items-center';
+	$: metricTracks = visibleColumns.map((column) => column.width).join(' ');
+	$: gridVars = hasMetrics
+		? `--cols-md: 4rem minmax(0,1fr) ${metricTracks}; --cols-lg: 4rem minmax(0,2fr) minmax(0,3fr) 7rem ${metricTracks}`
+		: '--cols-md: 4rem minmax(0,3fr) minmax(0,5fr) 7rem; --cols-lg: var(--cols-md)';
+	$: descColClass = hasMetrics ? 'hidden lg:block' : 'hidden md:block';
+	$: methodColClass = hasMetrics ? 'hidden sm:block md:hidden lg:block' : 'hidden sm:block';
 
 	$: searchTargets = new Map(
 		cocktails.map((cocktail) => [
@@ -82,15 +205,33 @@
 		.map(({ cocktail }) => cocktail);
 
 	$: costFn = costUnit === 'oz' ? getDisplayCostPerOz : getDisplayCost;
+	$: metrics = new Map(cocktails.map((cocktail) => [cocktail, getMetrics(cocktail)]));
 
-	$: sortedCocktails =
-		sortColumn === 'cost'
-			? [...filteredCocktails].sort((a, b) => {
-					const costA = costFn(a) ?? -Infinity;
-					const costB = costFn(b) ?? -Infinity;
-					return sortDirection === 'asc' ? costA - costB : costB - costA;
-				})
-			: filteredCocktails;
+	$: sortedCocktails = sortByMetric(filteredCocktails, activeSort, sortDirection, costFn, metrics);
+
+	function sortByMetric(
+		list: Cocktail[],
+		key: SortKey | null,
+		direction: SortDirection,
+		cost: (cocktail: Cocktail) => number | null,
+		byCocktail: Map<Cocktail, Metrics>
+	): Cocktail[] {
+		if (!key) return list;
+		const value = (cocktail: Cocktail) =>
+			key === 'cost' ? cost(cocktail) : (byCocktail.get(cocktail)?.[key] ?? null);
+		const sign = direction === 'asc' ? 1 : -1;
+
+		// Drinks we can't put a number on sink to the bottom whichever way the column runs; ties
+		// keep the order they came in.
+		return [...list].sort((a, b) => {
+			const valueA = value(a);
+			const valueB = value(b);
+			if (valueA === null || valueB === null) {
+				return (valueA === null ? 1 : 0) - (valueB === null ? 1 : 0);
+			}
+			return (valueA - valueB) * sign;
+		});
+	}
 
 	function handleFiltersChanged(
 		event: CustomEvent<{ tags: Tag[]; ingredients: Ingredient[] }>
@@ -400,9 +541,48 @@
 	</div>
 {/if}
 
+{#snippet costUnitToggle()}
+	<div
+		class="inline-flex rounded-md border border-gray-300 divide-x divide-gray-300 overflow-hidden text-[10px] font-medium"
+		role="group"
+		aria-label="Cost unit"
+	>
+		<button
+			type="button"
+			class="px-1.5 py-0.5 whitespace-nowrap cursor-pointer transition-colors {costUnit ===
+			'cocktail'
+				? 'bg-green-700 text-white'
+				: 'bg-white text-gray-600 hover:bg-gray-100'}"
+			aria-pressed={costUnit === 'cocktail'}
+			on:click={() => (costUnit = 'cocktail')}
+		>
+			cocktail
+		</button>
+		<button
+			type="button"
+			class="px-1.5 py-0.5 whitespace-nowrap cursor-pointer transition-colors {costUnit === 'oz'
+				? 'bg-green-700 text-white'
+				: 'bg-white text-gray-600 hover:bg-gray-100'}"
+			aria-pressed={costUnit === 'oz'}
+			on:click={() => (costUnit = 'oz')}
+		>
+			oz
+		</button>
+	</div>
+{/snippet}
+
+{#snippet costSuffix(cocktail: Cocktail)}
+	{#if costUnit === 'oz'}
+		<span class="text-xs text-gray-400">/oz</span>
+	{:else if cocktail.servings}
+		<span class="text-xs text-gray-400">/serving</span>
+	{/if}
+{/snippet}
+
 <!-- Cocktails Table -->
 <div
 	class="bg-white rounded-lg shadow-lg overflow-hidden"
+	style={gridVars}
 	in:fly={{ y: 20, duration: 400, delay: 1000 }}
 >
 	{#if filteredCocktails.length === 0}
@@ -421,67 +601,80 @@
 	{:else}
 		<!-- Table Header -->
 		<div class="border-b border-gray-200 bg-gray-50 px-6 py-4">
-			<div class="{gridClass} font-semibold text-gray-700">
-				<div class="col-span-3 md:col-span-2">Image</div>
-				<div class={nameColClass}>Name</div>
-				<div class={descColClass}>Description</div>
-				<div class="col-span-3 hidden sm:block md:col-span-2">Method</div>
-				{#if $showCost}
-					<div class="col-span-2">
+			{#if hasMetrics}
+				<!-- Below md there are no metric columns to click, so the header becomes a sort control -->
+				<div class="md:hidden flex items-center gap-2 text-sm">
+					<label for="cocktail-sort" class="font-semibold text-gray-700 mr-1">Sort by</label>
+					<select
+						id="cocktail-sort"
+						value={sortMenuValue}
+						on:change={handleSortSelect}
+						class="h-8 min-w-0 rounded-md border border-gray-300 bg-white px-2 text-sm text-gray-700 focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+					>
+						<option value="">Default</option>
+						{#each visibleColumns as column (column.key)}
+							<option value={column.key}>{column.label}</option>
+							{#if column.key === 'cost'}
+								<option value={COST_PER_OZ}>Cost per oz</option>
+							{/if}
+						{/each}
+					</select>
+					{#if activeSort}
 						<button
-							class="text-green-700 text-left cursor-pointer hover:text-green-900 transition-colors"
-							on:click={toggleCostSort}
+							type="button"
+							class="h-8 w-8 shrink-0 rounded-md border border-gray-300 bg-white text-base text-gray-700 cursor-pointer hover:bg-gray-100 transition-colors"
+							aria-label={sortDirection === 'asc'
+								? 'Lowest first: show highest first'
+								: 'Highest first: show lowest first'}
+							title={sortDirection === 'asc' ? 'Lowest first' : 'Highest first'}
+							on:click={flipDirection}
 						>
-							Cost
-							{#if sortColumn === 'cost'}
+							{sortDirection === 'asc' ? '↑' : '↓'}
+						</button>
+					{/if}
+				</div>
+			{/if}
+			<div class="{hasMetrics ? 'hidden md:grid' : 'grid'} {gridCols} font-semibold text-gray-700">
+				<div>Image</div>
+				<div>Name</div>
+				<div class={descColClass}>Description</div>
+				<div class={methodColClass}>Method</div>
+				{#each visibleColumns as column (column.key)}
+					<div class="hidden md:block">
+						<button
+							type="button"
+							class="{column.headerTone} text-left whitespace-nowrap cursor-pointer transition-colors"
+							on:click={() => toggleSort(column.key)}
+						>
+							{column.label}
+							{#if activeSort === column.key}
 								{sortDirection === 'asc' ? '↑' : '↓'}
 							{:else}
 								<span class="text-gray-400 font-normal">↕</span>
 							{/if}
 						</button>
-						<div
-							class="mt-1 inline-flex flex-col sm:flex-row rounded-md border border-gray-300 divide-y sm:divide-y-0 sm:divide-x divide-gray-300 overflow-hidden text-[10px] font-medium"
-							role="group"
-							aria-label="Cost unit"
-						>
-							<button
-								class="px-1.5 py-0.5 whitespace-nowrap cursor-pointer transition-colors {costUnit ===
-								'cocktail'
-									? 'bg-green-700 text-white'
-									: 'bg-white text-gray-600 hover:bg-gray-100'}"
-								aria-pressed={costUnit === 'cocktail'}
-								on:click={() => (costUnit = 'cocktail')}
-							>
-								<span class="hidden sm:inline">per&nbsp;</span>cocktail
-							</button>
-							<button
-								class="px-1.5 py-0.5 whitespace-nowrap cursor-pointer transition-colors {costUnit ===
-								'oz'
-									? 'bg-green-700 text-white'
-									: 'bg-white text-gray-600 hover:bg-gray-100'}"
-								aria-pressed={costUnit === 'oz'}
-								on:click={() => (costUnit = 'oz')}
-							>
-								<span class="hidden sm:inline">per&nbsp;</span>oz
-							</button>
-						</div>
+						{#if column.key === 'cost'}
+							<div class="mt-1">{@render costUnitToggle()}</div>
+						{/if}
 					</div>
-				{/if}
+				{/each}
 			</div>
 		</div>
 
 		<!-- Table Body -->
 		<div class="divide-y divide-gray-200">
 			{#each sortedCocktails as cocktail (cocktail.slug)}
+				{@const m = metrics.get(cocktail) ?? getMetrics(cocktail)}
+				{@const cost = $showCost ? costFn(cocktail) : null}
 				<a
 					href={resolve(`/cocktails/${cocktail.slug}`)}
 					class="block px-6 py-4 hover:bg-gray-50 cursor-pointer transition-colors duration-200 focus:bg-gray-50"
 					class:pb-0={cocktail.variations && cocktail.variations.length > 0}
 				>
 					<div>
-						<div class={gridClass}>
+						<div class="grid {gridCols}">
 							<!-- Image -->
-							<div class="col-span-3 md:col-span-2">
+							<div>
 								<div
 									class="w-16 h-16 bg-gradient-to-br from-amber-50 to-orange-50 rounded-lg overflow-hidden shadow-sm"
 								>
@@ -495,9 +688,37 @@
 							</div>
 
 							<!-- Name -->
-							<div class={nameColClass}>
+							<div>
 								<h3 class="font-semibold text-gray-800 text-lg">{cocktail.title}</h3>
-								<CocktailStrength {cocktail} compact />
+								{#if hasMetrics}
+									<!-- The metrics, for screens too narrow to give them columns -->
+									<p class="md:hidden text-xs mt-2 flex flex-wrap gap-x-2">
+										{#if $displayPrefs.alcohol && m.abv !== null}
+											{#if m.nonAlcoholic}
+												<span class="text-sky-700">Non-alcoholic</span>
+											{:else}
+												<span class="text-rose-700" class:font-semibold={activeSort === 'abv'}
+													>{m.topped ? '≤' : ''}{formatAbv(m.abv)}</span
+												>
+												<span class="text-rose-700" class:font-semibold={activeSort === 'shots'}
+													>{formatShots(m.shots ?? 0)}</span
+												>
+											{/if}
+										{/if}
+										{#if $displayPrefs.volume && m.volume !== null}
+											<span class="text-sky-700" class:font-semibold={activeSort === 'volume'}
+												>{formatVolume(m.volume)}{m.topped ? '+' : ''}{cocktail.servings
+													? ' / serving'
+													: ''}</span
+											>
+										{/if}
+										{#if cost !== null}
+											<span class="text-green-700" class:font-semibold={activeSort === 'cost'}
+												>{formatCost(cost)}{@render costSuffix(cocktail)}</span
+											>
+										{/if}
+									</p>
+								{/if}
 								<p class="text-gray-600 text-sm leading-relaxed mt-1 md:hidden mobile-line-clamp-2">
 									{cocktail.description}
 								</p>
@@ -511,7 +732,7 @@
 							</div>
 
 							<!-- Method -->
-							<div class="col-span-3 hidden sm:block md:col-span-2">
+							<div class={methodColClass}>
 								{#if cocktail.method}
 									<span
 										class="inline-block px-3 py-1 text-xs font-medium rounded-full text-gray-800"
@@ -524,22 +745,17 @@
 								{/if}
 							</div>
 
-							<!-- Cost -->
-							{#if $showCost}
-								{@const cost = costFn(cocktail)}
-								<div class="col-span-2">
-									<span class="text-sm text-green-700 font-medium">
+							<!-- Metrics -->
+							{#each visibleColumns as column (column.key)}
+								<div class="hidden md:block text-sm font-medium {column.cellTone}">
+									{#if column.key === 'cost'}
 										{cost !== null ? formatCost(cost) : '—'}
-									</span>
-									{#if cost !== null}
-										{#if costUnit === 'oz'}
-											<span class="text-xs text-gray-400">/oz</span>
-										{:else if cocktail.servings}
-											<span class="text-xs text-gray-400">/serving</span>
-										{/if}
+										{#if cost !== null}{@render costSuffix(cocktail)}{/if}
+									{:else}
+										{formatMetricCell(column.key, m)}
 									{/if}
 								</div>
-							{/if}
+							{/each}
 						</div>
 
 						<!-- Variants Sub-section -->
@@ -549,8 +765,8 @@
 							>
 								<div class="space-y-2">
 									{#each cocktail.variations as variant, index (variant.name)}
-										<div class={gridClass}>
-											<div class="col-span-3 md:col-span-2">
+										<div class="grid {gridCols}">
+											<div>
 												{#if index === 0}
 													<span class="text-xs font-medium text-gray-400 uppercase tracking-wide"
 														>Variants</span
@@ -558,7 +774,7 @@
 												{/if}
 											</div>
 
-											<div class={nameColClass}>
+											<div>
 												<span class="text-sm font-medium text-gray-500">{variant.name}</span>
 												{#if formatVariantIngredients(variant)}
 													<p class="text-gray-400 italic text-xs leading-relaxed mt-0.5 md:hidden">
@@ -577,10 +793,10 @@
 												{/if}
 											</div>
 
-											<div class="col-span-3 hidden sm:block md:col-span-2"></div>
-											{#if $showCost}
-												<div class="col-span-2"></div>
-											{/if}
+											<div class={methodColClass}></div>
+											{#each visibleColumns as column (column.key)}
+												<div class="hidden md:block"></div>
+											{/each}
 										</div>
 									{/each}
 								</div>

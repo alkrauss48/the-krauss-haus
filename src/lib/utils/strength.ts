@@ -159,15 +159,25 @@ export function getPathShots(path: CocktailPath): number {
 	return path.cocktails.reduce((sum, cocktail) => sum + getCocktailStrength(cocktail).shots, 0);
 }
 
+/** `14.6` → `15%`; a trace of alcohol reads `<1%` rather than rounding to none. */
+export function formatPercent(abv: number): string {
+	if (abv > 0 && abv < 1) return '<1%';
+	return `${Math.round(abv)}%`;
+}
+
 /** `14.6` → `15% ABV`; a trace of alcohol reads `<1% ABV` rather than rounding to none. */
 export function formatAbv(abv: number): string {
-	if (abv > 0 && abv < 1) return '<1% ABV';
-	return `${Math.round(abv)}% ABV`;
+	return `${formatPercent(abv)} ABV`;
+}
+
+/** `1.25` → `1.3`. */
+export function roundShots(shots: number): number {
+	return Math.round(shots * 10) / 10;
 }
 
 /** `1.25` → `1.3 shots`; exactly one reads `1 shot`. */
 export function formatShots(shots: number): string {
-	const rounded = Math.round(shots * 10) / 10;
+	const rounded = roundShots(shots);
 	return `${rounded} ${rounded === 1 ? 'shot' : 'shots'}`;
 }
 
