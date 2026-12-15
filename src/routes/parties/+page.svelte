@@ -3,7 +3,6 @@
 	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import ScrollToTop from '$lib/components/ScrollToTop.svelte';
 	import { fade, fly } from 'svelte/transition';
-	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 
 	export let data: PageData;
@@ -17,17 +16,6 @@
 			party.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
 			party.description.toLowerCase().includes(searchTerm.toLowerCase())
 	);
-
-	function navigateToParty(slug: string): void {
-		goto(resolve(`/parties/${slug}`));
-	}
-
-	function handleKeydown(event: KeyboardEvent, slug: string): void {
-		if (event.key === 'Enter' || event.key === ' ') {
-			event.preventDefault();
-			navigateToParty(slug);
-		}
-	}
 
 	function formatDate(date: Date): string {
 		return date.toLocaleDateString('en-US', {
@@ -125,12 +113,9 @@
 					<!-- Table Body -->
 					<div class="divide-y divide-gray-200">
 						{#each filteredParties as party, i (party.slug)}
-							<div
-								class="px-6 py-4 hover:bg-gray-50 cursor-pointer transition-colors duration-200 focus-within:bg-gray-50"
-								role="button"
-								tabindex="0"
-								on:click={() => navigateToParty(party.slug)}
-								on:keydown={(e) => handleKeydown(e, party.slug)}
+							<a
+								href={resolve(`/parties/${party.slug}`)}
+								class="block px-6 py-4 hover:bg-gray-50 cursor-pointer transition-colors duration-200 focus:bg-gray-50"
 								in:fly={{ y: 20, duration: 300, delay: 900 + i * 50 }}
 							>
 								<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
@@ -151,7 +136,7 @@
 										<p class="text-gray-700 font-medium">{formatDate(party.date)}</p>
 									</div>
 								</div>
-							</div>
+							</a>
 						{/each}
 					</div>
 				{/if}

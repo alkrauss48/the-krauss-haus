@@ -4,16 +4,11 @@
 	import ScrollToTop from '$lib/components/ScrollToTop.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { resolve } from '$app/paths';
-	import { goto } from '$app/navigation';
 	import { getPathCost, formatCost } from '$lib/utils/cost';
 	import { costMode } from '$lib/stores/costMode';
 
 	export let data: PageData;
 	const { paths } = data;
-
-	function navigateToPath(slug: string): void {
-		goto(resolve(`/paths/${slug}`));
-	}
 </script>
 
 <svelte:head>
@@ -46,7 +41,6 @@
 			{#each paths as path, index (path.slug)}
 				<a
 					href={resolve(`/paths/${path.slug}`)}
-					on:click|preventDefault={() => navigateToPath(path.slug)}
 					class="group rounded-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 bg-white overflow-hidden cursor-pointer w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.5rem)/2)] md:w-[calc((100%-2*1.5rem)/3)] lg:w-[calc((100%-4*1.5rem)/5)]"
 					in:fly={{ y: 20, duration: 400, delay: 700 + index * 100 }}
 				>

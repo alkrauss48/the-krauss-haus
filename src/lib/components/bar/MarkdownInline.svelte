@@ -7,6 +7,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { toPathname } from '$lib/utils/paths';
+	import { isModifiedClick } from '$lib/utils/events';
 	import { classifyLink } from '$lib/bar/links';
 	import type { MdInline } from '$lib/bar/markdown';
 	import Self from './MarkdownInline.svelte';
@@ -14,6 +15,8 @@
 	let { nodes, onNavigate }: { nodes: MdInline[]; onNavigate?: () => void } = $props();
 
 	function follow(event: MouseEvent, path: string) {
+		// A cmd/ctrl/middle-click opens a new tab: let the browser have it, and leave the panel open.
+		if (isModifiedClick(event)) return;
 		event.preventDefault();
 		onNavigate?.();
 		goto(resolve(toPathname(path)));

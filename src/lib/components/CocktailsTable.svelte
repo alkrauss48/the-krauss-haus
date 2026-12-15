@@ -91,17 +91,6 @@
 				})
 			: filteredCocktails;
 
-	function navigateToCocktail(slug: string): void {
-		goto(resolve(`/cocktails/${slug}`));
-	}
-
-	function handleKeydown(event: KeyboardEvent, slug: string): void {
-		if (event.key === 'Enter' || event.key === ' ') {
-			event.preventDefault();
-			navigateToCocktail(slug);
-		}
-	}
-
 	function handleFiltersChanged(
 		event: CustomEvent<{ tags: Tag[]; ingredients: Ingredient[] }>
 	): void {
@@ -483,13 +472,10 @@
 		<!-- Table Body -->
 		<div class="divide-y divide-gray-200">
 			{#each sortedCocktails as cocktail (cocktail.slug)}
-				<div
-					class="px-6 py-4 hover:bg-gray-50 cursor-pointer transition-colors duration-200 focus-within:bg-gray-50"
+				<a
+					href={resolve(`/cocktails/${cocktail.slug}`)}
+					class="block px-6 py-4 hover:bg-gray-50 cursor-pointer transition-colors duration-200 focus:bg-gray-50"
 					class:pb-0={cocktail.variations && cocktail.variations.length > 0}
-					role="button"
-					tabindex="0"
-					on:click={() => navigateToCocktail(cocktail.slug)}
-					on:keydown={(e) => handleKeydown(e, cocktail.slug)}
 				>
 					<div>
 						<div class={gridClass}>
@@ -599,7 +585,7 @@
 							</div>
 						{/if}
 					</div>
-				</div>
+				</a>
 			{/each}
 		</div>
 	{/if}

@@ -9,6 +9,7 @@
 	import { getIngredientDisplayName, formatVariantIngredients } from '$lib/utils/ingredients';
 	import { getDisplayCost, formatCost } from '$lib/utils/cost';
 	import { costMode } from '$lib/stores/costMode';
+	import { isModifiedClick } from '$lib/utils/events';
 
 	export let cocktail: Cocktail;
 	export let showTitle: boolean = true;
@@ -101,7 +102,9 @@
 		toggleVariationModal();
 	}
 
-	function navigateToCocktail(event: Event): void {
+	function navigateToCocktail(event: MouseEvent): void {
+		// Leave cmd/ctrl/middle-clicks to the browser so the link can open in a new tab.
+		if (isModifiedClick(event)) return;
 		event.preventDefault();
 		goto(resolve(`/cocktails/${cocktail.slug}`));
 	}
