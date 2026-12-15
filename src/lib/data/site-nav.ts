@@ -1,5 +1,6 @@
 import { menuConfig } from '$lib/data/menu-config';
 import { allCollections } from '$lib/data/all-collections';
+import type { DisplayPref } from '$lib/stores/displayPrefs';
 
 export interface NavLink {
 	label: string;
@@ -14,7 +15,20 @@ export interface NavAction {
 	action: 'random-cocktail';
 }
 
-export type NavItem = NavLink | NavAction;
+/** An on/off switch for one of the guest's display preferences. Flipping it keeps the menu open. */
+export interface NavSwitch {
+	label: string;
+	hint: string;
+	pref: DisplayPref;
+}
+
+/** A label over the items that follow it in a section. */
+export interface NavHeading {
+	label: string;
+	heading: true;
+}
+
+export type NavItem = NavLink | NavAction | NavSwitch | NavHeading;
 
 export interface NavGroup {
 	label: string;
@@ -60,6 +74,12 @@ export const siteNav: NavGroup[] = [
 				{ label: 'Cocktail Parties', href: '/parties' },
 				{ label: 'Batch Calculator', href: '/batch-calculator' },
 				{ label: 'Dilution Calculator', href: '/spirit-dilution-calculator' }
+			],
+			[
+				{ label: 'Show on drinks', heading: true },
+				{ label: 'Alcohol content', hint: 'ABV and shots in each drink', pref: 'alcohol' },
+				{ label: 'Drink volume', hint: 'How much ends up in the glass', pref: 'volume' },
+				{ label: 'Cost', hint: 'What each drink costs us to make', pref: 'cost' }
 			]
 		]
 	}

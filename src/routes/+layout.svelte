@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import '../app.css';
 	import { page } from '$app/stores';
-	import { toggleCostMode, toastMessage } from '$lib/stores/costMode';
 	import SearchModal from '$lib/components/SearchModal.svelte';
 	import SiteNav from '$lib/components/SiteNav.svelte';
 	import BarPanel from '$lib/components/bar/BarPanel.svelte';
@@ -22,12 +21,6 @@
 
 	onMount(() => {
 		function handleKeydown(event: KeyboardEvent) {
-			// Ctrl+Shift+4 — use event.code for layout-independence
-			if (event.ctrlKey && event.shiftKey && event.code === 'Digit4') {
-				event.preventDefault();
-				toggleCostMode();
-			}
-
 			// Cmd/Ctrl+K to open search
 			if ((event.metaKey || event.ctrlKey) && !event.shiftKey && event.code === 'KeyK') {
 				event.preventDefault();
@@ -77,11 +70,3 @@
 <SearchModal bind:isOpen={showSearch} onClose={closeSearch} />
 
 <BarPanel />
-
-{#if $toastMessage}
-	<div
-		class="fixed bottom-4 left-4 z-50 bg-gray-800 text-white text-sm px-4 py-2 rounded-lg shadow-lg"
-	>
-		{$toastMessage}
-	</div>
-{/if}

@@ -43,6 +43,13 @@ describe('BatchCalculator', () => {
 		expect(screen.getByText('Total').closest('tr')).toHaveTextContent('20 oz');
 	});
 
+	it('names the method behind the heavier dilution', () => {
+		render(BatchCalculator, { cocktail: { ...highball, method: CocktailMethod.FlashBlended } });
+		expect(
+			screen.getByRole('checkbox', { name: /freezer batch \(\+25%, flash blended\)/i })
+		).toBeInTheDocument();
+	});
+
 	it('lists carbonated toppers apart from the batch', () => {
 		render(BatchCalculator, { cocktail: highball });
 		expect(screen.getByTestId('batch-toppers')).toHaveTextContent('Ginger Beer: 4oz per drink');

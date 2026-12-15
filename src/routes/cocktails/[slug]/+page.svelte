@@ -13,7 +13,9 @@
 	import { calculateCocktailCost, formatCost, parseAmountToOz, applyTax } from '$lib/utils/cost';
 	import { buildServingSentence } from '$lib/utils/serving';
 	import { canBatch } from '$lib/utils/batch';
-	import { costMode } from '$lib/stores/costMode';
+	import { showAlcohol, showCost } from '$lib/stores/displayPrefs';
+	import { ingredientAbv } from '$lib/utils/strength';
+	import CocktailStrength from '$lib/components/CocktailStrength.svelte';
 
 	export let data: PageData;
 	$: ({
@@ -154,7 +156,13 @@
 																	See recipe
 																</a>
 															{/if}
-															{#if $costMode && ingredient.ingredient.costPerOz != null}
+															{#if $showAlcohol}
+																{@const abv = ingredientAbv(ingredient.ingredient)}
+																{#if abv}
+																	<span class="text-xs text-rose-700 ml-1.5">{abv}%</span>
+																{/if}
+															{/if}
+															{#if $showCost && ingredient.ingredient.costPerOz != null}
 																{@const oz = ingredient.amount
 																	? parseAmountToOz(ingredient.amount)
 																	: 0}
@@ -186,7 +194,7 @@
 												</span>
 											</div>
 										{/if}
-										{#if $costMode}
+										{#if $showCost}
 											{@const totalCost = calculateCocktailCost(cocktail)}
 											{#if totalCost !== null}
 												<div class="mt-4">
@@ -204,6 +212,7 @@
 												</div>
 											{/if}
 										{/if}
+										<CocktailStrength {cocktail} />
 									</div>
 								{/if}
 

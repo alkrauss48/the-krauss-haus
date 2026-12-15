@@ -4,7 +4,15 @@
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { toPathname } from '$lib/utils/paths';
-	import { siteNav, groupIsActive, type NavGroup, type NavLink } from '$lib/data/site-nav';
+	import {
+		siteNav,
+		groupIsActive,
+		type NavGroup,
+		type NavLink,
+		type NavSwitch
+	} from '$lib/data/site-nav';
+	import { displayPrefs } from '$lib/stores/displayPrefs';
+	import { mobileNavOpen } from '$lib/stores/mobileNav';
 	import BarLauncher from '$lib/components/bar/BarLauncher.svelte';
 	import RandomCocktailModal from '$lib/components/RandomCocktailModal.svelte';
 
@@ -17,6 +25,20 @@
 	let header: HTMLElement;
 	let menuToggle: HTMLButtonElement;
 	const triggers = $state<Record<string, HTMLButtonElement>>({});
+
+	// A dot on the group so a guest who switched something on can find the way back to switch it off.
+	function groupHasSwitchOn(group: NavGroup): boolean {
+		return group.sections.some((items) =>
+			items.some((item) => 'pref' in item && $displayPrefs[item.pref])
+		);
+	}
+
+	$effect(() => {
+		mobileNavOpen.set(mobileOpen);
+		return () => mobileNavOpen.set(false);
+	});
+
+	const anySwitchOn = $derived(siteNav.some(groupHasSwitchOn));
 
 	function closeAll() {
 		openGroup = null;
@@ -75,6 +97,36 @@
 	</a>
 {/snippet}
 
+{#snippet navSwitch(item: NavSwitch)}
+	{@const on = $displayPrefs[item.pref]}
+	<button
+		type="button"
+		role="switch"
+		aria-checked={on}
+		aria-label={item.label}
+		aria-describedby="nav-switch-{item.pref}"
+		onclick={() => displayPrefs.set(item.pref, !on)}
+		class="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-gray-50"
+	>
+		<span class="flex-1">
+			<span class="block text-sm font-medium text-gray-700">{item.label}</span>
+			<span id="nav-switch-{item.pref}" class="block text-xs text-gray-400">{item.hint}</span>
+		</span>
+		<span
+			class="relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors {on
+				? 'bg-amber-500'
+				: 'bg-gray-200'}"
+			aria-hidden="true"
+		>
+			<span
+				class="absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform {on
+					? 'translate-x-4'
+					: ''}"
+			></span>
+		</span>
+	</button>
+{/snippet}
+
 {#snippet groupItems(group: NavGroup)}
 	{#each group.sections as items, i (i)}
 		<ul class={i > 0 ? 'mt-2 border-t border-gray-100 pt-2' : ''}>
@@ -89,6 +141,12 @@
 								{/each}
 							</ul>
 						{/if}
+					{:else if 'pref' in item}
+						{@render navSwitch(item)}
+					{:else if 'heading' in item}
+						<p class="px-3 pt-1 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400">
+							{item.label}
+						</p>
 					{:else}
 						<button
 							type="button"
@@ -124,6 +182,7 @@
 					{@const id = `site-nav-${group.label.toLowerCase()}`}
 					{@const open = openGroup === group.label}
 					{@const active = groupIsActive($page.url.pathname, group)}
+					{@const switchOn = groupHasSwitchOn(group)}
 					<li class="relative">
 						<button
 							bind:this={triggers[group.label]}
@@ -131,7 +190,7 @@
 							onclick={() => toggleGroup(group.label)}
 							aria-expanded={open}
 							aria-controls={open ? id : undefined}
-							class="flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors {open ||
+							class="relative flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors {open ||
 							active
 								? 'text-amber-600'
 								: 'text-gray-700 hover:text-amber-600'}"
@@ -150,12 +209,18 @@
 									clip-rule="evenodd"
 								/>
 							</svg>
+							{#if switchOn}
+								<span
+									class="absolute top-1.5 right-1 h-1.5 w-1.5 rounded-full bg-amber-500"
+									aria-hidden="true"
+								></span>
+							{/if}
 						</button>
 
 						{#if open}
 							<div
 								{id}
-								class="absolute left-0 top-full mt-2 w-60 rounded-xl border border-gray-200 bg-white p-2 shadow-lg"
+								class="absolute left-0 top-full mt-2 w-64 rounded-xl border border-gray-200 bg-white p-2 shadow-lg"
 								transition:fly={{ y: -4, duration: 150 }}
 							>
 								{@render groupItems(group)}
@@ -200,7 +265,7 @@
 					aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
 					aria-expanded={mobileOpen}
 					aria-controls={mobileOpen ? 'site-nav-mobile' : undefined}
-					class="ml-1 cursor-pointer rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-800 md:hidden"
+					class="relative ml-1 cursor-pointer rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-800 md:hidden"
 				>
 					<svg
 						class="h-6 w-6"
@@ -217,6 +282,12 @@
 							<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
 						{/if}
 					</svg>
+					{#if anySwitchOn && !mobileOpen}
+						<span
+							class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-white"
+							aria-hidden="true"
+						></span>
+					{/if}
 				</button>
 			</div>
 		</div>

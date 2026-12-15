@@ -56,7 +56,14 @@ describe('buildBatch', () => {
 		expect(batch.totalOz).toBeCloseTo(40.625);
 	});
 
-	it('adds 20% water to anything that is not shaken', () => {
+	it('adds 25% water to a flash-blended or fully blended freezer batch', () => {
+		for (const method of [CocktailMethod.FlashBlended, CocktailMethod.Blended]) {
+			const blended = cocktail({ ...daiquiri, method });
+			expect(buildBatch(blended, 10, { freezerDilution: true }).dilutionPct, method).toBe(0.25);
+		}
+	});
+
+	it('adds 20% water to anything that is not shaken or blended', () => {
 		const stirred = cocktail({ ...daiquiri, method: CocktailMethod.Stirred });
 		const batch = buildBatch(stirred, 10, { freezerDilution: true });
 		expect(batch.dilutionPct).toBe(0.2);

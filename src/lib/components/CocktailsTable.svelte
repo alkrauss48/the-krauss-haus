@@ -17,7 +17,8 @@
 	import { formatVariantIngredients } from '$lib/utils/ingredients';
 	import { fuzzyScore, fuzzyTarget, tokenize } from '$lib/utils/fuzzy';
 	import { getDisplayCost, getDisplayCostPerOz, formatCost } from '$lib/utils/cost';
-	import { costMode } from '$lib/stores/costMode';
+	import { showCost } from '$lib/stores/displayPrefs';
+	import CocktailStrength from '$lib/components/CocktailStrength.svelte';
 
 	export let cocktails: Cocktail[];
 	export let showSearch: boolean = true;
@@ -45,9 +46,9 @@
 		}
 	}
 
-	$: gridClass = `grid ${$costMode ? 'grid-cols-9' : 'grid-cols-8'} sm:grid-cols-11 md:grid-cols-12 gap-4 items-center`;
-	$: nameColClass = `${$costMode ? 'col-span-4' : 'col-span-5'} sm:col-span-3 md:col-span-3`;
-	$: descColClass = `hidden md:block${$costMode ? ' col-span-3' : ' col-span-5'}`;
+	$: gridClass = `grid ${$showCost ? 'grid-cols-9' : 'grid-cols-8'} sm:grid-cols-11 md:grid-cols-12 gap-4 items-center`;
+	$: nameColClass = `${$showCost ? 'col-span-4' : 'col-span-5'} sm:col-span-3 md:col-span-3`;
+	$: descColClass = `hidden md:block${$showCost ? ' col-span-3' : ' col-span-5'}`;
 
 	$: searchTargets = new Map(
 		cocktails.map((cocktail) => [
@@ -425,7 +426,7 @@
 				<div class={nameColClass}>Name</div>
 				<div class={descColClass}>Description</div>
 				<div class="col-span-3 hidden sm:block md:col-span-2">Method</div>
-				{#if $costMode}
+				{#if $showCost}
 					<div class="col-span-2">
 						<button
 							class="text-green-700 text-left cursor-pointer hover:text-green-900 transition-colors"
@@ -496,6 +497,7 @@
 							<!-- Name -->
 							<div class={nameColClass}>
 								<h3 class="font-semibold text-gray-800 text-lg">{cocktail.title}</h3>
+								<CocktailStrength {cocktail} compact />
 								<p class="text-gray-600 text-sm leading-relaxed mt-1 md:hidden mobile-line-clamp-2">
 									{cocktail.description}
 								</p>
@@ -523,7 +525,7 @@
 							</div>
 
 							<!-- Cost -->
-							{#if $costMode}
+							{#if $showCost}
 								{@const cost = costFn(cocktail)}
 								<div class="col-span-2">
 									<span class="text-sm text-green-700 font-medium">
@@ -576,7 +578,7 @@
 											</div>
 
 											<div class="col-span-3 hidden sm:block md:col-span-2"></div>
-											{#if $costMode}
+											{#if $showCost}
 												<div class="col-span-2"></div>
 											{/if}
 										</div>
