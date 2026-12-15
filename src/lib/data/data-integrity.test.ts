@@ -13,6 +13,7 @@ import { collectionCocktails } from '$lib/utils/collections';
 import { allParties, partiesBySlug } from './all-parties';
 import { allBartenders, bartendersBySlug } from './all-bartenders';
 import { allIngredientCategories } from './all-ingredients';
+import { IngredientType } from '$lib/enums/ingredientType';
 import { allTagCategories, tagCategoriesByLabel } from './all-tags';
 import { menuConfig } from './menu-config';
 import { getCocktailIngredientSlugs } from '$lib/utils/ingredients';
@@ -174,6 +175,19 @@ describe('ingredients', () => {
 			if (ingredient.costPerOz !== undefined) {
 				expect(ingredient.costPerOz, `${ingredient.slug} has a bad cost`).toBeGreaterThanOrEqual(0);
 				expect(Number.isFinite(ingredient.costPerOz)).toBe(true);
+			}
+		}
+	});
+
+	it('keeps every ABV a percentage, and only on alcoholic ingredients', () => {
+		for (const category of allIngredientCategories) {
+			const alcoholic = category.type === IngredientType.Alcoholic;
+			for (const ingredient of category.subcategories.flatMap((s) => s.ingredients)) {
+				if (ingredient.abv === undefined) continue;
+				expect(alcoholic, `${ingredient.slug} has an ABV in a non-alcoholic category`).toBe(true);
+				// A fraction (0.4 for 40%) would pass a 0–100 range check, so ask for more than 1%.
+				expect(ingredient.abv, `${ingredient.slug} has a bad ABV`).toBeGreaterThan(1);
+				expect(ingredient.abv, `${ingredient.slug} has a bad ABV`).toBeLessThanOrEqual(100);
 			}
 		}
 	});

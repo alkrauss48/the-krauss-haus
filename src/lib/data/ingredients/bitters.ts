@@ -4,11 +4,13 @@ import type { IngredientCategory, Ingredient } from '$lib/types/ingredients';
 const ANGOSTURA: Ingredient = {
 	title: 'Angostura Bitters',
 	slug: 'angostura-bitters',
+	abv: 44.7,
 	costPerOz: 3
 };
 const PEYCHAUDS: Ingredient = {
 	title: "Peychaud's Bitters",
 	slug: 'peychauds-bitters',
+	abv: 35,
 	costPerOz: 4
 };
 const ORANGE: Ingredient = {
@@ -29,6 +31,7 @@ const BLACK_WALNUT: Ingredient = {
 const XOCOLATL: Ingredient = {
 	title: 'Xocolatl Bitters',
 	slug: 'xocolatl-bitters',
+	abv: 53,
 	costPerOz: 4
 };
 const HERBSTURA: Ingredient = {

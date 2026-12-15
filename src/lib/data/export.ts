@@ -19,6 +19,7 @@ import type { Bartender } from '$lib/types/bartenders';
 import type { CocktailPath } from '$lib/types/cocktail-path';
 import type { CocktailCollection } from '$lib/types/cocktail-collection';
 import type { Tag, TagCategory } from '$lib/types/tags';
+import { IngredientType } from '$lib/enums/ingredientType';
 import { collectionCocktails } from '$lib/utils/collections';
 
 /** Written in this order, and concatenated in this order to form the checksum. */
@@ -74,6 +75,8 @@ export interface ExportedIngredient {
 	subcategory: string;
 	type: string;
 	recipe_slug: string | null;
+	/** A percentage (`40` is 40%). `0` for a non-alcoholic ingredient, `null` when unknown. */
+	abv: number | null;
 }
 
 export interface ExportedRecipe {
@@ -247,6 +250,10 @@ function buildCocktails(allCocktails: Cocktail[]): ExportedCocktail[] {
  * Ingredients are authored as a category → subcategory → ingredient tree, so both labels ride
  * along on each record and the list can flatten without losing the grouping. `costPerOz` is
  * deliberately dropped: it is inventory bookkeeping with no role outside this site.
+ *
+ * In the source an unset `abv` means "none" in a non-alcoholic category and "unknown" in an
+ * alcoholic one. That rule lives in the category, so it is resolved here into `0` or `null` rather
+ * than left for a reader of the flat list to reconstruct.
  */
 function buildIngredients(allIngredientCategories: IngredientCategory[]): ExportedIngredient[] {
 	const records = allIngredientCategories.flatMap((category) =>
@@ -260,7 +267,8 @@ function buildIngredients(allIngredientCategories: IngredientCategory[]): Export
 				category: category.label,
 				subcategory: subcategory.label,
 				type: category.type as string,
-				recipe_slug: ingredient.recipe?.slug ?? null
+				recipe_slug: ingredient.recipe?.slug ?? null,
+				abv: ingredient.abv ?? (category.type === IngredientType.NonAlcoholic ? 0 : null)
 			}))
 		)
 	);
