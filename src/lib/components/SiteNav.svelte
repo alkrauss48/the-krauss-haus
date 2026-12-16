@@ -4,16 +4,12 @@
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { toPathname } from '$lib/utils/paths';
-	import {
-		siteNav,
-		groupIsActive,
-		type NavGroup,
-		type NavLink,
-		type NavSwitch
-	} from '$lib/data/site-nav';
-	import { displayPrefs } from '$lib/stores/displayPrefs';
+	import { siteNav, groupIsActive, type NavGroup, type NavLink } from '$lib/data/site-nav';
 	import { mobileNavOpen } from '$lib/stores/mobileNav';
 	import BarLauncher from '$lib/components/bar/BarLauncher.svelte';
+	import DisplayPrefsMenu from '$lib/components/DisplayPrefsMenu.svelte';
+	import DisplayPrefSwitches from '$lib/components/DisplayPrefSwitches.svelte';
+	import { anyDisplayPrefOn } from '$lib/stores/displayPrefs';
 	import RandomCocktailModal from '$lib/components/RandomCocktailModal.svelte';
 
 	let { onSearch, searchOpen = false }: { onSearch: () => void; searchOpen?: boolean } = $props();
@@ -21,32 +17,32 @@
 	let openGroup = $state<string | null>(null);
 	let mobileOpen = $state(false);
 	let showRandom = $state(false);
+	let prefsOpen = $state(false);
 
 	let header: HTMLElement;
 	let menuToggle: HTMLButtonElement;
 	const triggers = $state<Record<string, HTMLButtonElement>>({});
-
-	// A dot on the group so a guest who switched something on can find the way back to switch it off.
-	function groupHasSwitchOn(group: NavGroup): boolean {
-		return group.sections.some((items) =>
-			items.some((item) => 'pref' in item && $displayPrefs[item.pref])
-		);
-	}
 
 	$effect(() => {
 		mobileNavOpen.set(mobileOpen);
 		return () => mobileNavOpen.set(false);
 	});
 
-	const anySwitchOn = $derived(siteNav.some(groupHasSwitchOn));
-
+	// One thing open at a time: a group, the mobile menu or the display options.
 	function closeAll() {
 		openGroup = null;
 		mobileOpen = false;
+		prefsOpen = false;
 	}
 
 	function toggleGroup(label: string) {
+		prefsOpen = false;
 		openGroup = openGroup === label ? null : label;
+	}
+
+	function toggleMobile() {
+		prefsOpen = false;
+		mobileOpen = !mobileOpen;
 	}
 
 	function openRandom() {
@@ -97,36 +93,6 @@
 	</a>
 {/snippet}
 
-{#snippet navSwitch(item: NavSwitch)}
-	{@const on = $displayPrefs[item.pref]}
-	<button
-		type="button"
-		role="switch"
-		aria-checked={on}
-		aria-label={item.label}
-		aria-describedby="nav-switch-{item.pref}"
-		onclick={() => displayPrefs.set(item.pref, !on)}
-		class="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-gray-50"
-	>
-		<span class="flex-1">
-			<span class="block text-sm font-medium text-gray-700">{item.label}</span>
-			<span id="nav-switch-{item.pref}" class="block text-xs text-gray-400">{item.hint}</span>
-		</span>
-		<span
-			class="relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors {on
-				? 'bg-amber-500'
-				: 'bg-gray-200'}"
-			aria-hidden="true"
-		>
-			<span
-				class="absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform {on
-					? 'translate-x-4'
-					: ''}"
-			></span>
-		</span>
-	</button>
-{/snippet}
-
 {#snippet groupItems(group: NavGroup)}
 	{#each group.sections as items, i (i)}
 		<ul class={i > 0 ? 'mt-2 border-t border-gray-100 pt-2' : ''}>
@@ -141,12 +107,6 @@
 								{/each}
 							</ul>
 						{/if}
-					{:else if 'pref' in item}
-						{@render navSwitch(item)}
-					{:else if 'heading' in item}
-						<p class="px-3 pt-1 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400">
-							{item.label}
-						</p>
 					{:else}
 						<button
 							type="button"
@@ -182,7 +142,6 @@
 					{@const id = `site-nav-${group.label.toLowerCase()}`}
 					{@const open = openGroup === group.label}
 					{@const active = groupIsActive($page.url.pathname, group)}
-					{@const switchOn = groupHasSwitchOn(group)}
 					<li class="relative">
 						<button
 							bind:this={triggers[group.label]}
@@ -190,7 +149,7 @@
 							onclick={() => toggleGroup(group.label)}
 							aria-expanded={open}
 							aria-controls={open ? id : undefined}
-							class="relative flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors {open ||
+							class="flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors {open ||
 							active
 								? 'text-amber-600'
 								: 'text-gray-700 hover:text-amber-600'}"
@@ -209,12 +168,6 @@
 									clip-rule="evenodd"
 								/>
 							</svg>
-							{#if switchOn}
-								<span
-									class="absolute top-1.5 right-1 h-1.5 w-1.5 rounded-full bg-amber-500"
-									aria-hidden="true"
-								></span>
-							{/if}
 						</button>
 
 						{#if open}
@@ -231,6 +184,14 @@
 			</ul>
 
 			<div class="ml-auto flex items-center gap-1.5">
+				<DisplayPrefsMenu
+					bind:open={prefsOpen}
+					onopen={() => {
+						openGroup = null;
+						mobileOpen = false;
+					}}
+				/>
+
 				<button
 					type="button"
 					class="cursor-pointer p-2 rounded-full bg-white/80 backdrop-blur-sm text-gray-500 hover:text-amber-600 hover:bg-white shadow-sm hover:shadow-md transition-all border border-gray-200/60"
@@ -261,7 +222,7 @@
 				<button
 					bind:this={menuToggle}
 					type="button"
-					onclick={() => (mobileOpen = !mobileOpen)}
+					onclick={toggleMobile}
 					aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
 					aria-expanded={mobileOpen}
 					aria-controls={mobileOpen ? 'site-nav-mobile' : undefined}
@@ -282,7 +243,8 @@
 							<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
 						{/if}
 					</svg>
-					{#if anySwitchOn && !mobileOpen}
+					<!-- The phone's way back to the display switches, which live in this menu. -->
+					{#if $anyDisplayPrefOn && !mobileOpen}
 						<span
 							class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-white"
 							aria-hidden="true"
@@ -309,6 +271,19 @@
 					{@render groupItems(group)}
 				</section>
 			{/each}
+			<!-- Desktop has its own button for these; on a phone a fourth one crowds the header. -->
+			<section
+				aria-labelledby="site-nav-mobile-prefs"
+				class="-mx-3 mt-5 border-t border-gray-200 px-3 pt-5"
+			>
+				<h2
+					id="site-nav-mobile-prefs"
+					class="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-amber-600"
+				>
+					Show on drinks
+				</h2>
+				<DisplayPrefSwitches />
+			</section>
 		</div>
 	{/if}
 </header>
