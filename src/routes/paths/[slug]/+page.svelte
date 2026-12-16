@@ -6,7 +6,8 @@
 	import CopyLinkButton from '$lib/components/CopyLinkButton.svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { getPathCost, formatCost } from '$lib/utils/cost';
-	import { costMode } from '$lib/stores/costMode';
+	import { showAlcohol, showCost } from '$lib/stores/displayPrefs';
+	import { formatShots, getPathShots } from '$lib/utils/strength';
 
 	export let data: PageData;
 	$: ({ path } = data);
@@ -50,11 +51,16 @@
 				</div>
 				<p class="text-2xl text-gray-600 font-medium mb-4">{path.subtitle}</p>
 				<p class="text-lg text-gray-700 max-w-2xl mx-auto">{path.description}</p>
-				{#if $costMode}
+				{#if $showCost}
 					{@const cost = getPathCost(path)}
 					{#if cost !== null}
 						<p class="text-sm text-green-700 mt-4">Est. path cost: {formatCost(cost)}</p>
 					{/if}
+				{/if}
+				{#if $showAlcohol}
+					<p class="text-sm text-rose-700 mt-2">
+						About {formatShots(getPathShots(path))} across the whole path
+					</p>
 				{/if}
 			</header>
 

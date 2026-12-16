@@ -3,22 +3,10 @@
 	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import ScrollToTop from '$lib/components/ScrollToTop.svelte';
 	import { fade, fly } from 'svelte/transition';
-	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 
 	export let data: PageData;
 	const { bartenders, cocktailCountBySlug } = data;
-
-	function navigateToBartender(slug: string): void {
-		goto(resolve(`/bartenders/${slug}`));
-	}
-
-	function handleKeydown(event: KeyboardEvent, slug: string): void {
-		if (event.key === 'Enter' || event.key === ' ') {
-			event.preventDefault();
-			navigateToBartender(slug);
-		}
-	}
 </script>
 
 <svelte:head>
@@ -57,12 +45,9 @@
 
 				<div class="divide-y divide-gray-200">
 					{#each bartenders as bartender (bartender.slug)}
-						<div
-							class="px-6 py-4 hover:bg-gray-50 cursor-pointer transition-colors duration-200 focus-within:bg-gray-50"
-							role="button"
-							tabindex="0"
-							on:click={() => navigateToBartender(bartender.slug)}
-							on:keydown={(e) => handleKeydown(e, bartender.slug)}
+						<a
+							href={resolve(`/bartenders/${bartender.slug}`)}
+							class="block px-6 py-4 hover:bg-gray-50 cursor-pointer transition-colors duration-200 focus:bg-gray-50"
 						>
 							<div class="grid grid-cols-12 gap-4 items-start">
 								<div class="col-span-12 md:col-span-4">
@@ -94,7 +79,7 @@
 									{/if}
 								</div>
 							</div>
-						</div>
+						</a>
 					{/each}
 				</div>
 			</div>

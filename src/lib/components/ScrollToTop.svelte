@@ -1,7 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { mobileNavOpen } from '$lib/stores/mobileNav';
 
 	let showScrollTop = false;
+
+	// The mobile nav panel runs to the bottom of the screen; this would cover its last items.
+	$: visible = showScrollTop && !$mobileNavOpen;
 
 	function handleScroll(): void {
 		showScrollTop = window.scrollY > 300;
@@ -19,10 +23,12 @@
 
 <button
 	on:click={scrollToTop}
-	class="fixed bottom-4 sm:bottom-8 right-4 sm:right-8 bg-white/80 backdrop-blur-sm p-3 rounded-full shadow-lg border border-gray-200 transition-all duration-300 hover:bg-white hover:shadow-xl hover:scale-110 cursor-pointer z-30 {showScrollTop
+	class="fixed bottom-4 sm:bottom-8 right-4 sm:right-8 bg-white/80 backdrop-blur-sm p-3 rounded-full shadow-lg border border-gray-200 transition-all duration-300 hover:bg-white hover:shadow-xl hover:scale-110 cursor-pointer z-30 {visible
 		? 'opacity-100 translate-y-0'
 		: 'opacity-0 translate-y-4 pointer-events-none'}"
 	aria-label="Scroll to top"
+	aria-hidden={!visible}
+	tabindex={visible ? undefined : -1}
 >
 	<svg
 		xmlns="http://www.w3.org/2000/svg"

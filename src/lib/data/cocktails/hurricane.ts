@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import PAT_OBRIEN from '$lib/data/bartenders/pat-obrien';
 
 const HURRICANE: Cocktail = {
 	title: 'Hurricane',
@@ -14,7 +13,6 @@ const HURRICANE: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/hurricane.webp',
 	slug: 'hurricane',
-	createdBy: PAT_OBRIEN,
 	method: CocktailMethod.FlashBlended,
 	servedIn: ServedIn.DoubleRocksGlass,
 	ice: Ice.Crushed,
@@ -45,6 +43,8 @@ const HURRICANE: Cocktail = {
 			ingredient: Ingredients.Citrus.LEMON_GARNISH
 		}
 	],
+	notes:
+		"Created at Pat O'Brien's in the French Quarter in the 1940s, when distributors often made bars buy large quantities of rum to get scarce whiskey. The fruity, rum-heavy punch helped move the surplus.",
 	tags: [
 		Tags.BaseAlcohol.RUM,
 		Tags.FlavorProfile.CITRUS,

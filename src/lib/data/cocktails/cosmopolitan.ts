@@ -46,6 +46,7 @@ const COSMOPOLITAN: Cocktail = {
 	tags: [
 		Tags.BaseAlcohol.VODKA,
 		Tags.FlavorProfile.CITRUS,
+		Tags.FlavorProfile.DRY,
 		Tags.Technique.SHAKEN,
 		Tags.Style.SOUR,
 		Tags.Origin.MODERN,

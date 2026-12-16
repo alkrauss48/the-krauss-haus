@@ -6,9 +6,20 @@ import { getIngredientDisplayName } from '$lib/utils/ingredients';
 import { isGarnish } from '$lib/utils/ingredient-keys';
 import { ML_PER_FL_OZ } from '$lib/utils/spirit-dilution';
 
-/** Water added to a freezer batch, as a share of its volume: shaking dilutes more than stirring. */
+/**
+ * Water a drink picks up from ice, as a share of its still volume: shaking and blending dilute
+ * more than stirring or building. Used for freezer batches here and for a served drink's ABV and
+ * volume in strength.ts.
+ */
 export const SHAKEN_DILUTION = 0.25;
 export const DEFAULT_DILUTION = 0.2;
+
+/** Methods that thrash the drink against ice, and so take the heavier dilution. */
+const SHAKEN_LIKE_METHODS = new Set<CocktailMethod>([
+	CocktailMethod.Shaken,
+	CocktailMethod.FlashBlended,
+	CocktailMethod.Blended
+]);
 
 export interface BatchLiquid {
 	name: string;
@@ -52,7 +63,11 @@ export interface Batch {
 }
 
 export function dilutionFor(cocktail: Cocktail): number {
-	return cocktail.method === CocktailMethod.Shaken ? SHAKEN_DILUTION : DEFAULT_DILUTION;
+	return isShakenLike(cocktail) ? SHAKEN_DILUTION : DEFAULT_DILUTION;
+}
+
+export function isShakenLike(cocktail: Cocktail): boolean {
+	return !!cocktail.method && SHAKEN_LIKE_METHODS.has(cocktail.method);
 }
 
 export function ozToMl(oz: number): number {
@@ -102,7 +117,7 @@ function isMeasuredInOzOrMl(amount: string): boolean {
 }
 
 /** The amount in mL when the spec is written in mL (`750ml`), otherwise null. */
-function parseMl(amount: string): number | null {
+export function parseMl(amount: string): number | null {
 	const match = amount.match(/^\s*([\d.]+)\s*ml\b/i);
 	return match ? parseFloat(match[1]) : null;
 }

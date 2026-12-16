@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import IVY_MIX from '$lib/data/bartenders/ivy-mix';
 
 const TIA_MIA: Cocktail = {
 	title: 'Tia Mia',
@@ -14,7 +13,6 @@ const TIA_MIA: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/tia-mia.webp',
 	slug: 'tia-mia',
-	createdBy: IVY_MIX,
 	method: CocktailMethod.Shaken,
 	servedIn: ServedIn.DoubleRocksGlass,
 	ice: Ice.Crushed,
@@ -61,6 +59,8 @@ const TIA_MIA: Cocktail = {
 			images: []
 		}
 	],
+	notes:
+		"Created by Ivy Mix, co-owner of the Brooklyn agave bar Leyenda. A mezcal-driven riff on the Mai Tai, it's a cornerstone of the modern agave-tiki movement.",
 	tags: [
 		Tags.BaseAlcohol.MEZCAL,
 		Tags.BaseAlcohol.RUM,

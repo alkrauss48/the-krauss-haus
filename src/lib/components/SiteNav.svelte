@@ -5,7 +5,11 @@
 	import { resolve } from '$app/paths';
 	import { toPathname } from '$lib/utils/paths';
 	import { siteNav, groupIsActive, type NavGroup, type NavLink } from '$lib/data/site-nav';
+	import { mobileNavOpen } from '$lib/stores/mobileNav';
 	import BarLauncher from '$lib/components/bar/BarLauncher.svelte';
+	import DisplayPrefsMenu from '$lib/components/DisplayPrefsMenu.svelte';
+	import DisplayPrefSwitches from '$lib/components/DisplayPrefSwitches.svelte';
+	import { anyDisplayPrefOn } from '$lib/stores/displayPrefs';
 	import RandomCocktailModal from '$lib/components/RandomCocktailModal.svelte';
 
 	let { onSearch, searchOpen = false }: { onSearch: () => void; searchOpen?: boolean } = $props();
@@ -13,18 +17,32 @@
 	let openGroup = $state<string | null>(null);
 	let mobileOpen = $state(false);
 	let showRandom = $state(false);
+	let prefsOpen = $state(false);
 
 	let header: HTMLElement;
 	let menuToggle: HTMLButtonElement;
 	const triggers = $state<Record<string, HTMLButtonElement>>({});
 
+	$effect(() => {
+		mobileNavOpen.set(mobileOpen);
+		return () => mobileNavOpen.set(false);
+	});
+
+	// One thing open at a time: a group, the mobile menu or the display options.
 	function closeAll() {
 		openGroup = null;
 		mobileOpen = false;
+		prefsOpen = false;
 	}
 
 	function toggleGroup(label: string) {
+		prefsOpen = false;
 		openGroup = openGroup === label ? null : label;
+	}
+
+	function toggleMobile() {
+		prefsOpen = false;
+		mobileOpen = !mobileOpen;
 	}
 
 	function openRandom() {
@@ -155,7 +173,7 @@
 						{#if open}
 							<div
 								{id}
-								class="absolute left-0 top-full mt-2 w-60 rounded-xl border border-gray-200 bg-white p-2 shadow-lg"
+								class="absolute left-0 top-full mt-2 w-64 rounded-xl border border-gray-200 bg-white p-2 shadow-lg"
 								transition:fly={{ y: -4, duration: 150 }}
 							>
 								{@render groupItems(group)}
@@ -166,6 +184,14 @@
 			</ul>
 
 			<div class="ml-auto flex items-center gap-1.5">
+				<DisplayPrefsMenu
+					bind:open={prefsOpen}
+					onopen={() => {
+						openGroup = null;
+						mobileOpen = false;
+					}}
+				/>
+
 				<button
 					type="button"
 					class="cursor-pointer p-2 rounded-full bg-white/80 backdrop-blur-sm text-gray-500 hover:text-amber-600 hover:bg-white shadow-sm hover:shadow-md transition-all border border-gray-200/60"
@@ -196,11 +222,11 @@
 				<button
 					bind:this={menuToggle}
 					type="button"
-					onclick={() => (mobileOpen = !mobileOpen)}
+					onclick={toggleMobile}
 					aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
 					aria-expanded={mobileOpen}
 					aria-controls={mobileOpen ? 'site-nav-mobile' : undefined}
-					class="ml-1 cursor-pointer rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-800 md:hidden"
+					class="relative ml-1 cursor-pointer rounded-lg p-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-800 md:hidden"
 				>
 					<svg
 						class="h-6 w-6"
@@ -217,6 +243,13 @@
 							<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
 						{/if}
 					</svg>
+					<!-- The phone's way back to the display switches, which live in this menu. -->
+					{#if $anyDisplayPrefOn && !mobileOpen}
+						<span
+							class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-amber-500 ring-2 ring-white"
+							aria-hidden="true"
+						></span>
+					{/if}
 				</button>
 			</div>
 		</div>
@@ -238,6 +271,19 @@
 					{@render groupItems(group)}
 				</section>
 			{/each}
+			<!-- Desktop has its own button for these; on a phone a fourth one crowds the header. -->
+			<section
+				aria-labelledby="site-nav-mobile-prefs"
+				class="-mx-3 mt-5 border-t border-gray-200 px-3 pt-5"
+			>
+				<h2
+					id="site-nav-mobile-prefs"
+					class="mb-2 px-3 text-xs font-bold uppercase tracking-wider text-amber-600"
+				>
+					Show on drinks
+				</h2>
+				<DisplayPrefSwitches />
+			</section>
 		</div>
 	{/if}
 </header>

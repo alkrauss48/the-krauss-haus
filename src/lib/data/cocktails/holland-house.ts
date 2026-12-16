@@ -44,6 +44,7 @@ const HOLLAND_HOUSE: Cocktail = {
 		Tags.BaseAlcohol.WINE,
 		Tags.FlavorProfile.CITRUS,
 		Tags.FlavorProfile.HERBAL,
+		Tags.FlavorProfile.DRY,
 		Tags.Technique.SHAKEN,
 		Tags.Style.SOUR,
 		Tags.Origin.CLASSIC,

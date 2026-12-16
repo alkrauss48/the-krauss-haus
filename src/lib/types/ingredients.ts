@@ -19,6 +19,12 @@ export interface Ingredient {
 	group?: string;
 	recipe?: Recipe;
 	costPerOz?: number;
+	/**
+	 * Alcohol by volume, as a percentage (`40` is 40%, not `0.4`). Unset means unknown, except in a
+	 * non-alcoholic category, where it means none. House-made ingredients take the figure their
+	 * recipe gives.
+	 */
+	abv?: number;
 	/** Fizzy (soda, beer, sparkling wine): added at service, never batched or frozen. */
 	carbonated?: boolean;
 }

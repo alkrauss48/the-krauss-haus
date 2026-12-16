@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { CocktailMethod } from '$lib/enums/methods';
 	import type { Cocktail } from '$lib/types/cocktails';
-	import { buildBatch, dilutionFor, formatNumber } from '$lib/utils/batch';
+	import { buildBatch, dilutionFor, formatNumber, isShakenLike } from '$lib/utils/batch';
 
 	let { cocktail }: { cocktail: Cocktail } = $props();
 
@@ -19,7 +18,7 @@
 	);
 	let batch = $derived(buildBatch(cocktail, servings, { freezerDilution }));
 	let dilutionLabel = $derived(
-		`+${Math.round(dilutionFor(cocktail) * 100)}%${cocktail.method === CocktailMethod.Shaken ? ', shaken' : ''}`
+		`+${Math.round(dilutionFor(cocktail) * 100)}%${isShakenLike(cocktail) ? `, ${cocktail.method!.toLowerCase()}` : ''}`
 	);
 
 	// A punch's spec is for the whole recipe, not one drink.

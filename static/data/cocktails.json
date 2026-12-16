@@ -267,8 +267,8 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "jeffrey-morgenthaler",
+		"notes": "This is Jeffrey Morgenthaler's 2012 take on the Amaretto Sour, the version that rehabilitated the drink's reputation among bartenders.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -930,8 +930,8 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
-		"notes": "Typically unmeasured. Add tequila, then ice, then lime (including shell). Top with soda, add salt, and stir with the knife used to cut the lime.",
-		"bartender_slug": "la-capilla",
+		"notes": "Typically unmeasured. Add tequila, then ice, then lime (including shell). Top with soda, add salt, and stir with the knife used to cut the lime. Created by Don Javier Delgado Corona at La Capilla, a tiny, legendary cantina in Tequila, Jalisco.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -1744,8 +1744,8 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "sean-oconnor-combee",
+		"notes": "Created in 2022 by Sean O'Connor-Combee at J & Tony's Discount Cured Meats and Negroni Warehouse in San Diego. It borrows the Licor 43 and coffee of Spain's carajillo.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -2091,7 +2091,7 @@
 		"has_straw": false,
 		"servings": null,
 		"notes": "We first experienced this cocktail at Teller's in OKC for our 7th anniversary.",
-		"bartender_slug": "tellers",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -2594,6 +2594,10 @@
 			},
 			{
 				"label": "Citrus",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Dry",
 				"category": "Flavor Profile"
 			},
 			{
@@ -3636,6 +3640,10 @@
 				"category": "Flavor Profile"
 			},
 			{
+				"label": "Dry",
+				"category": "Flavor Profile"
+			},
+			{
 				"label": "Stirred",
 				"category": "Technique"
 			},
@@ -3933,7 +3941,7 @@
 		"has_straw": false,
 		"servings": null,
 		"notes": "Shake everything except the ginger beer, strain over ice, then top with the ginger beer. Created by Aisha Sharpe in New York City, in response to a challenge from Liquor.com to fit as many holiday flavors as possible into a single drink.",
-		"bartender_slug": "aisha-sharpe",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -4147,7 +4155,7 @@
 		"slug": "foxy-baby",
 		"title": "Foxy Baby",
 		"subtitle": null,
-		"description": "Dark rum, jalapeño tequila, elderflower liqueur, orange, chili bitters, orange bitters, limonata.",
+		"description": "Black spiced rum, jalapeño tequila, elderflower liqueur, orange, chili bitters, orange bitters, limonata.",
 		"url": "/cocktails/foxy-baby",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/foxy-baby.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/foxy-baby.webp",
@@ -4157,11 +4165,11 @@
 		"has_straw": false,
 		"servings": null,
 		"notes": "Shake everything except the limonata, strain over ice, then top with the limonata. Created by Clevyr, a software company in OKC, as a team exercise during a virtual diaper party over Zoom in the midst of the Covid-19 pandemic. Clevyr's mascot is the fox, hence the name \"Foxy Baby.\" Each employee contributed in some way, with a memory or a story, to the creation of this cocktail.",
-		"bartender_slug": "clevyr",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
-				"slug": "appleton-estate-signature",
+				"slug": "kraken-black-spiced-rum",
 				"amount": "1.25oz",
 				"label": null
 			},
@@ -4569,8 +4577,8 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
-		"notes": "Muddle lemon and basil lightly in shaker tin. Add other ingredients with ice. Shake and strain. Garnish with basil sprig.",
-		"bartender_slug": "jorg-meyer",
+		"notes": "Muddle lemon and basil lightly in shaker tin. Add other ingredients with ice. Shake and strain. Garnish with basil sprig. Created in 2008 by Jörg Meyer at Le Lion – Bar de Paris in Hamburg, and often nicknamed the “Gin Pesto.”",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -4933,6 +4941,10 @@
 				"category": "Flavor Profile"
 			},
 			{
+				"label": "Dry",
+				"category": "Flavor Profile"
+			},
+			{
 				"label": "Shaken",
 				"category": "Technique"
 			},
@@ -5211,6 +5223,10 @@
 			},
 			{
 				"label": "Herbal",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Dry",
 				"category": "Flavor Profile"
 			},
 			{
@@ -5514,8 +5530,8 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "pat-obrien",
+		"notes": "Created at Pat O'Brien's in the French Quarter in the 1940s, when distributors often made bars buy large quantities of rum to get scarce whiskey. The fruity, rum-heavy punch helped move the surplus.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -6159,8 +6175,8 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "aviary-bar",
+		"notes": "Created in 1978 at the Aviary Bar in the Kuala Lumpur Hilton. Once a kitschy hotel-bar oddity, it has since been elevated into a modern tiki standard.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -6880,8 +6896,8 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "paul-mcgee",
+		"notes": "Created by Paul McGee at Lost Lake, the Chicago tiki bar he co-founded in Logan Square, which gives the drink its name.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -7448,6 +7464,10 @@
 				"category": "Base Alcohol"
 			},
 			{
+				"label": "Dry",
+				"category": "Flavor Profile"
+			},
+			{
 				"label": "Higher Alcohol",
 				"category": "Alcohol Level"
 			},
@@ -7660,6 +7680,10 @@
 			},
 			{
 				"label": "Spiced",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Dry",
 				"category": "Flavor Profile"
 			},
 			{
@@ -8349,8 +8373,8 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "joaquin-simo",
+		"notes": "Created by Joaquín Simó at Death & Co in New York, as an equal-parts riff on the Last Word that swaps in mezcal and Aperol.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -8939,8 +8963,8 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "martin-cate",
+		"notes": "Created by Martin Cate, owner of Smuggler's Cove in San Francisco and author of Smuggler's Cove: Exotic Cocktails, Rum, and the Cult of Tiki.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -9174,8 +9198,8 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "soggy-dollar-bar",
+		"notes": "Originated in the 1970s at the Soggy Dollar Bar on Jost Van Dyke in the British Virgin Islands, which has no dock, so guests swim ashore and pay in soggy cash.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -9976,7 +10000,7 @@
 		"slug": "plunderers-punch",
 		"title": "Plunderer's Punch",
 		"subtitle": null,
-		"description": "Jamaican rum, dark berry liqueur, lime, licor 43, vanilla, angostura bitters.",
+		"description": "Black spiced rum, dark berry liqueur, lime, licor 43, vanilla, angostura bitters.",
 		"url": "/cocktails/plunderers-punch",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/plunderers-punch.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/plunderers-punch.webp",
@@ -9990,14 +10014,14 @@
 		"ingredients": [
 			{
 				"kind": "ingredient",
-				"slug": "coruba",
+				"slug": "kraken-black-spiced-rum",
 				"amount": "1.5oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
 				"slug": "house-dark-berry-creme",
-				"amount": ".75oz",
+				"amount": "1oz",
 				"label": null
 			},
 			{
@@ -10036,6 +10060,10 @@
 			},
 			{
 				"label": "Citrus",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Spiced",
 				"category": "Flavor Profile"
 			},
 			{
@@ -10329,8 +10357,8 @@
 		"ice": "None",
 		"has_straw": true,
 		"servings": null,
-		"notes": "Shake all ingredients, sans soda water, with 3 1\" ice cubes, for 4 minutes. Add a splash of soda water to an 8-10oz single rocks or highball glass. Strain into glass. Place in fridge for 2-3 minutes to allow foam to set up. Pour rest of soda water down through straw via a funnel to lift up the foam over the rim of the glass.",
-		"bartender_slug": "henry-c-ramos",
+		"notes": "Shake all ingredients, sans soda water, with 3 1\" ice cubes, for 4 minutes. Add a splash of soda water to an 8-10oz single rocks or highball glass. Strain into glass. Place in fridge for 2-3 minutes to allow foam to set up. Pour rest of soda water down through straw via a funnel to lift up the foam over the rim of the glass. Invented by Henry C. Ramos at the Imperial Cabinet Saloon in New Orleans in 1888. It was so popular that he employed teams of “shaker boys” who passed each drink down a line, shaking it to build its cloud-like texture.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -10647,6 +10675,10 @@
 			},
 			{
 				"label": "Fruity",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Dry",
 				"category": "Flavor Profile"
 			},
 			{
@@ -11250,6 +11282,10 @@
 				"category": "Flavor Profile"
 			},
 			{
+				"label": "Dry",
+				"category": "Flavor Profile"
+			},
+			{
 				"label": "Built in Glass",
 				"category": "Technique"
 			},
@@ -11396,8 +11432,8 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "popo-galsini",
+		"notes": "Created by J. “Popo” Galsini, a California bartender who won the 1967 International Bartenders Association World Championship with it. It was later rediscovered by Jeff “Beachbum” Berry and embraced as a modern tiki staple.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -11499,8 +11535,8 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "antoine-peychaud",
+		"notes": "Popularized (if not invented) in 19th-century New Orleans by Antoine Peychaud (1803–1883), the Creole apothecary behind Peychaud's Bitters. It was originally made with French cognac before rye whiskey became the standard.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -11861,8 +11897,8 @@
 		"ice": "Small Cubes",
 		"has_straw": true,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "raffles-hotel-long-bar",
+		"notes": "Created around 1915 by Ngiam Tong Boon at the Long Bar in Singapore's Raffles Hotel. The original recipe was lost for decades; the Long Bar now serves a reconstructed version.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -12168,8 +12204,8 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
-		"notes": "Drink some of the beer. Fill the bottle back up with the Aperol and lemon.",
-		"bartender_slug": "reed-cahill",
+		"notes": "Drink some of the beer. Fill the bottle back up with the Aperol and lemon. Created by Baltimore bartender Reed Cahill, and now a beloved dive-bar staple.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -12579,8 +12615,8 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "ivy-mix",
+		"notes": "Created by Ivy Mix, co-owner of the Brooklyn agave bar Leyenda. A mezcal-driven riff on the Mai Tai, it's a cornerstone of the modern agave-tiki movement.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -13047,7 +13083,7 @@
 		"has_straw": false,
 		"servings": null,
 		"notes": "Created by Cynthia Tran at Tratto Restaurant in San Francisco.",
-		"bartender_slug": "cynthia-tran",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",
@@ -13198,6 +13234,111 @@
 		"variations": []
 	},
 	{
+		"slug": "under-the-mistletoe",
+		"title": "Under the Mistletoe",
+		"subtitle": null,
+		"description": "Black spiced rum, cherry heering, amaro nonino, lemon, rich simple, rosemary, egg white.",
+		"url": "/cocktails/under-the-mistletoe",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/under-the-mistletoe.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/under-the-mistletoe.webp",
+		"method": "Shaken",
+		"served_in": "Coupe Glass",
+		"ice": "None",
+		"has_straw": false,
+		"servings": null,
+		"notes": "Muddle the rosemary sprig into the rich simple syrup in the shaker, then add the remaining ingredients. Dry shake, then shake with ice and double strain into a coupe. Garnish with a fresh rosemary sprig. Adapted from Taylor Phillips of Crave Fishbar, New York City, originally created for the 2023 Heering Cherry Christmas Cocktail Competition.",
+		"bartender_slug": null,
+		"ingredients": [
+			{
+				"kind": "ingredient",
+				"slug": "kraken-black-spiced-rum",
+				"amount": "1.5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "cherry-heering",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "amaro-nonino",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "lemon",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "rich-simple-syrup",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "rosemary",
+				"amount": null,
+				"label": "1 Rosemary sprig"
+			},
+			{
+				"kind": "ingredient",
+				"slug": "egg",
+				"amount": null,
+				"label": "1 Egg white"
+			},
+			{
+				"kind": "ingredient",
+				"slug": "rosemary",
+				"amount": null,
+				"label": "Garnish: Rosemary sprig"
+			}
+		],
+		"tags": [
+			{
+				"label": "Rum",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Fruity",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Herbal",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Spiced",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Citrus",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Shaken",
+				"category": "Technique"
+			},
+			{
+				"label": "Sour",
+				"category": "Style"
+			},
+			{
+				"label": "Modern",
+				"category": "Origin"
+			},
+			{
+				"label": "Coupe Glass",
+				"category": "Served In"
+			}
+		],
+		"variations": []
+	},
+	{
 		"slug": "veracruz",
 		"title": "Veracruz",
 		"subtitle": null,
@@ -13297,8 +13438,8 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
-		"notes": null,
-		"bartender_slug": "carousel-bar",
+		"notes": "Created in the 1930s by Walter Bergeron at the Carousel Bar in the Hotel Monteleone, as a tribute to the French, Italian and American influences of New Orleans' French Quarter.",
+		"bartender_slug": null,
 		"ingredients": [
 			{
 				"kind": "ingredient",

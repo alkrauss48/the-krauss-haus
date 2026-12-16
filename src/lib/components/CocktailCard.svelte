@@ -8,7 +8,9 @@
 
 	import { getIngredientDisplayName, formatVariantIngredients } from '$lib/utils/ingredients';
 	import { getDisplayCost, formatCost } from '$lib/utils/cost';
-	import { costMode } from '$lib/stores/costMode';
+	import { showCost } from '$lib/stores/displayPrefs';
+	import CocktailStrength from '$lib/components/CocktailStrength.svelte';
+	import { isModifiedClick } from '$lib/utils/events';
 
 	export let cocktail: Cocktail;
 	export let showTitle: boolean = true;
@@ -101,7 +103,9 @@
 		toggleVariationModal();
 	}
 
-	function navigateToCocktail(event: Event): void {
+	function navigateToCocktail(event: MouseEvent): void {
+		// Leave cmd/ctrl/middle-clicks to the browser so the link can open in a new tab.
+		if (isModifiedClick(event)) return;
 		event.preventDefault();
 		goto(resolve(`/cocktails/${cocktail.slug}`));
 	}
@@ -150,7 +154,7 @@
 			<p class="text-gray-600 italic mb-2 text-sm">{cocktail.subtitle}</p>
 		{/if}
 		<p class="text-gray-600 flex-1">{cocktail.description}</p>
-		{#if $costMode}
+		{#if $showCost}
 			{@const cost = getDisplayCost(cocktail)}
 			{#if cost !== null}
 				<p class="text-xs text-green-700 mt-2">
@@ -158,6 +162,7 @@
 				</p>
 			{/if}
 		{/if}
+		<CocktailStrength {cocktail} compact />
 		{#if showVariations && cocktail.variations && cocktail.variations.length > 0}
 			<div class="mt-3 pt-3 border-t border-gray-50">
 				<p class="text-xs text-gray-500 mb-2 font-light tracking-wide">Variations:</p>

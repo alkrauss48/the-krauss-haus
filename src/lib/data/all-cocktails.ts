@@ -147,6 +147,7 @@ import TORONTO from '$lib/data/cocktails/toronto';
 import TRADEWINDS from '$lib/data/cocktails/tradewinds';
 import TRATTO_LIMONCELLO_COCKTAIL from '$lib/data/cocktails/tratto-limoncello-cocktail';
 import TRINIDAD_SOUR from '$lib/data/cocktails/trinidad-sour';
+import UNDER_THE_MISTLETOE from '$lib/data/cocktails/under-the-mistletoe';
 import VERACRUZ from '$lib/data/cocktails/veracruz';
 import VIEUX_CARRE from '$lib/data/cocktails/vieux-carre';
 import WHISKEY_GINGER from '$lib/data/cocktails/whiskey-ginger';
@@ -305,6 +306,7 @@ export const allCocktails: Cocktail[] = [
 	TRADEWINDS,
 	TRATTO_LIMONCELLO_COCKTAIL,
 	TRINIDAD_SOUR,
+	UNDER_THE_MISTLETOE,
 	VERACRUZ,
 	VIEUX_CARRE,
 	WHISKEY_GINGER,

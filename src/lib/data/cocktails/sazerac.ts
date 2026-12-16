@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import ANTOINE_PEYCHAUD from '$lib/data/bartenders/antoine-peychaud';
 
 const SAZERAC: Cocktail = {
 	title: 'Sazerac',
@@ -14,7 +13,6 @@ const SAZERAC: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/sazerac.webp',
 	slug: 'sazerac',
-	createdBy: ANTOINE_PEYCHAUD,
 	method: CocktailMethod.Stirred,
 	servedIn: ServedIn.SingleRocksGlass,
 	ice: Ice.None,
@@ -50,6 +48,8 @@ const SAZERAC: Cocktail = {
 			ingredient: Ingredients.Citrus.LEMON_GARNISH
 		}
 	],
+	notes:
+		"Popularized (if not invented) in 19th-century New Orleans by Antoine Peychaud (1803–1883), the Creole apothecary behind Peychaud's Bitters. It was originally made with French cognac before rye whiskey became the standard.",
 	tags: [
 		Tags.BaseAlcohol.WHISKEY,
 		Tags.BaseAlcohol.BRANDY,

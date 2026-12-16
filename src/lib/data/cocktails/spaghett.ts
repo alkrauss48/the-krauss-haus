@@ -3,7 +3,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import REED_CAHILL from '$lib/data/bartenders/reed-cahill';
 
 const SPAGHETT: Cocktail = {
 	title: 'Spaghett',
@@ -13,7 +12,6 @@ const SPAGHETT: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/spaghett.webp',
 	slug: 'spaghett',
-	createdBy: REED_CAHILL,
 	method: CocktailMethod.Built,
 	ice: Ice.None,
 	hasStraw: false,
@@ -31,7 +29,8 @@ const SPAGHETT: Cocktail = {
 			ingredient: Ingredients.Citrus.LEMON
 		}
 	],
-	notes: 'Drink some of the beer. Fill the bottle back up with the Aperol and lemon.',
+	notes:
+		'Drink some of the beer. Fill the bottle back up with the Aperol and lemon. Created by Baltimore bartender Reed Cahill, and now a beloved dive-bar staple.',
 	tags: [
 		Tags.BaseAlcohol.BEER,
 		Tags.FlavorProfile.BITTER,

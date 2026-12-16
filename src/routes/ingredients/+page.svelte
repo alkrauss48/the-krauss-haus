@@ -15,7 +15,7 @@
 		getIngredientUsageCounts
 	} from '$lib/utils/ingredients';
 	import { formatCost, applyTax } from '$lib/utils/cost';
-	import { costMode } from '$lib/stores/costMode';
+	import { showAlcohol, showCost } from '$lib/stores/displayPrefs';
 	import { resolve } from '$app/paths';
 
 	export let data: PageData;
@@ -368,7 +368,12 @@
 																<span class="text-xs text-gray-400 font-normal">({usageCount})</span
 																>
 															{/if}
-															{#if $costMode && ingredient.costPerOz != null}
+															{#if $showAlcohol && ingredient.abv}
+																<span class="text-xs text-rose-700 font-normal"
+																	>{ingredient.abv}% ABV</span
+																>
+															{/if}
+															{#if $showCost && ingredient.costPerOz != null}
 																<span class="text-xs text-green-700 font-normal"
 																	>{formatCost(applyTax(ingredient.costPerOz))}/oz</span
 																>

@@ -6,6 +6,8 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { searchAll, type SearchResult } from '$lib/data/all-searchable';
+	import { toPathname } from '$lib/utils/paths';
+	import { isModifiedClick } from '$lib/utils/events';
 
 	export let isOpen = false;
 	export let onClose: () => void = () => {};
@@ -30,10 +32,16 @@
 		closeAndNavigate(result.item.href);
 	}
 
+	function handleResultClick(event: MouseEvent, result: SearchResult) {
+		// cmd/ctrl/middle-click opens the result in a new tab and keeps the search open.
+		if (isModifiedClick(event)) return;
+		event.preventDefault();
+		selectResult(result);
+	}
+
 	function closeAndNavigate(href: string) {
 		close();
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		goto(resolve(href as any));
+		goto(resolve(toPathname(href)));
 	}
 
 	function close() {
@@ -277,13 +285,13 @@
 								aria-selected={i === activeIndex}
 								data-index={i}
 							>
-								<button
-									type="button"
+								<a
+									href={resolve(toPathname(result.item.href))}
 									class="w-full cursor-pointer text-left flex items-center gap-3 px-4 py-3 transition-colors {i ===
 									activeIndex
 										? 'bg-amber-50'
 										: 'hover:bg-gray-50'}"
-									on:click={() => selectResult(result)}
+									on:click={(event) => handleResultClick(event, result)}
 									on:mouseenter={() => (activeIndex = i)}
 									tabindex="-1"
 								>
@@ -334,7 +342,7 @@
 											</p>
 										{/if}
 									</div>
-								</button>
+								</a>
 							</li>
 						{/each}
 					</ul>

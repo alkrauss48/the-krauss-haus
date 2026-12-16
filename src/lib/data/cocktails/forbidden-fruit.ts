@@ -4,7 +4,6 @@ import type { Cocktail } from '$lib/types/cocktails';
 import { Ingredients } from '../all-ingredients';
 import { Tags } from '../all-tags';
 import { Ice } from '$lib/enums/ice';
-import AISHA_SHARPE from '$lib/data/bartenders/aisha-sharpe';
 
 const FORBIDDEN_FRUIT: Cocktail = {
 	title: 'Forbidden Fruit',
@@ -15,7 +14,6 @@ const FORBIDDEN_FRUIT: Cocktail = {
 	thumbnailImagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/forbidden-fruit.webp',
 	slug: 'forbidden-fruit',
-	createdBy: AISHA_SHARPE,
 	method: CocktailMethod.Shaken,
 	servedIn: ServedIn.HighballGlass,
 	ice: Ice.SmallCubes,

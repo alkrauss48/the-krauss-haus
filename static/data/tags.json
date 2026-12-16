@@ -116,6 +116,10 @@
 			{
 				"label": "Decadent",
 				"order": 8
+			},
+			{
+				"label": "Dry",
+				"order": 9
 			}
 		]
 	},

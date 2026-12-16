@@ -14,7 +14,7 @@ const AQUAVIT: Recipe = {
 	],
 	instructions:
 		'Lightly toast dry spices for 30-45 seconds until fragrant. Cool and gently grind with mortar and pestle. Combine all ingredients together for 24-36 hours. Strain. Let rest for 2-3 days.',
-	notes: 'Makes ~9oz at 43% ABV.'
+	notes: 'Makes ~9oz at 40% ABV.'
 };
 
 export default AQUAVIT;
