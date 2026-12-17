@@ -52,22 +52,22 @@
 			{
 				"title": "Bright and Tropical",
 				"cocktail_slugs": [
+					"missionarys-downfall",
 					"painkiller",
-					"donga-punch",
-					"tradewinds",
-					"ancient-mariner",
 					"jungle-bird",
-					"hurricane"
+					"hurricane",
+					"ancient-mariner",
+					"tradewinds"
 				]
 			},
 			{
 				"title": "Bold and Boozy",
 				"cocktail_slugs": [
+					"queens-park-swizzle",
 					"navy-grog",
-					"lost-lake",
 					"mai-tai",
-					"three-dots-and-a-dash",
 					"cobras-fang",
+					"three-dots-and-a-dash",
 					"zombie"
 				]
 			},
@@ -76,8 +76,8 @@
 				"cocktail_slugs": [
 					"singapore-sling",
 					"saturn",
-					"gilda",
 					"iron-ranger",
+					"gilda",
 					"desert-dreams",
 					"norwegian-paralysis"
 				]

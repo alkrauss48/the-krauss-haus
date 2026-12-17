@@ -12,6 +12,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 37.9,
+			"shots": 2.1,
+			"volume_oz": 3.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -85,6 +92,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 21.1,
+			"shots": 1.5,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -184,6 +198,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 14.8,
+			"shots": 1.6,
+			"volume_oz": 6.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -267,6 +288,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 18.1,
+			"shots": 1.2,
+			"volume_oz": 4.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "This is Jeffrey Morgenthaler's 2012 take on the Amaretto Sour, the version that rehabilitated the drink's reputation among bartenders.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -352,6 +380,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 36.4,
+			"shots": 1.7,
+			"volume_oz": 2.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -427,6 +462,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 9.1,
+			"shots": 1,
+			"volume_oz": 6.6,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -508,6 +550,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 20.7,
+			"shots": 1.6,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "jeff-beachbum-berry",
 		"ingredients": [
@@ -615,6 +664,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 14.7,
+			"shots": 1.7,
+			"volume_oz": 6.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Float the Coruba on top. Served in the Aulani Tiki Hut tiki mug from the Disney Aulani Resort. Garnish with any additional garnishes, such as edible flowers.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -716,6 +772,13 @@
 		"ice": "Small Cubes",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 5.9,
+			"shots": 0.8,
+			"volume_oz": 8.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "The official cocktail of the Masters golf tournament. Typically served with lemonade, but this recipe makes an on-the-fly lemonade with fresh ingredients.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -805,6 +868,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 20.5,
+			"shots": 2,
+			"volume_oz": 5.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Served in the Trader Sam's 15th Anniversary Laughing Hyena tiki mug.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -930,6 +1000,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 11.4,
+			"shots": 1.3,
+			"volume_oz": 7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Typically unmeasured. Add tequila, then ice, then lime (including shell). Top with soda, add salt, and stir with the knife used to cut the lime. Created by Don Javier Delgado Corona at La Capilla, a tiny, legendary cantina in Tequila, Jalisco.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -1013,6 +1090,15 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 18.9,
+			"shots": 1.2,
+			"volume_oz": 3.8,
+			"unknown_abv": [
+				"Orange Bitters"
+			],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "giuseppe-gonzalez",
 		"ingredients": [
@@ -1098,6 +1184,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 17.9,
+			"shots": 1.2,
+			"volume_oz": 4.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -1187,6 +1280,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 27.4,
+			"shots": 1.9,
+			"volume_oz": 4.2,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -1268,6 +1368,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 22.7,
+			"shots": 1.8,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "dick-bradsell",
 		"ingredients": [
@@ -1347,6 +1454,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 19.4,
+			"shots": 1.4,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -1424,6 +1538,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 28.7,
+			"shots": 1.8,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Crust the rim with sugar and line the inside of the glass with a long, wide lemon peel before straining.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -1529,6 +1650,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 20.5,
+			"shots": 1.3,
+			"volume_oz": 3.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -1596,6 +1724,13 @@
 		"ice": "Hot",
 		"has_straw": false,
 		"servings": 4,
+		"strength": {
+			"abv": 4.2,
+			"shots": 0.7,
+			"volume_oz": 9.5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Simmer (do not boil) for 15 minutes without Aquavit. Remove from heat, strain, then add aquavit.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -1687,6 +1822,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 12.4,
+			"shots": 0.8,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -1744,6 +1886,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 34.7,
+			"shots": 1.7,
+			"volume_oz": 3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created in 2022 by Sean O'Connor-Combee at J & Tony's Discount Cured Meats and Negroni Warehouse in San Diego. It borrows the Licor 43 and coffee of Spain's carajillo.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -1817,6 +1966,13 @@
 		"ice": "Hot",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 8.2,
+			"shots": 0.9,
+			"volume_oz": 6.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -1912,6 +2068,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 14.7,
+			"shots": 1.2,
+			"volume_oz": 4.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Pour cognac, demerara syrup, and angostura bitters into flute glass. Stir, then add champagne. Garnish with lemon twist.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -1991,6 +2154,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 21.3,
+			"shots": 1.6,
+			"volume_oz": 4.5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -2090,6 +2260,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 29.6,
+			"shots": 1.8,
+			"volume_oz": 3.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "We first experienced this cocktail at Teller's in OKC for our 7th anniversary.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -2175,6 +2352,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 21.6,
+			"shots": 1.6,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -2248,6 +2432,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 24.1,
+			"shots": 2,
+			"volume_oz": 5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "donn-the-beachcomber",
 		"ingredients": [
@@ -2369,6 +2560,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 34.2,
+			"shots": 1.5,
+			"volume_oz": 2.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "brian-miller",
 		"ingredients": [
@@ -2468,6 +2666,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 29.7,
+			"shots": 1.7,
+			"volume_oz": 3.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -2547,6 +2752,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 20.6,
+			"shots": 1.5,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -2632,6 +2844,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 27.3,
+			"shots": 1.6,
+			"volume_oz": 3.6,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "A Negroni variation that substitutes Jägermeister for Campari, creating a sweeter and more herbaceous profile with subtle licorice notes.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -2701,6 +2920,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 11.8,
+			"shots": 1.4,
+			"volume_oz": 7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Typically unmeasured. Add rum, then ice, then lime (including shell). Top with soda.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -2778,6 +3004,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 23.1,
+			"shots": 1.6,
+			"volume_oz": 4.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -2876,6 +3109,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 11.4,
+			"shots": 1.3,
+			"volume_oz": 7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Build ginger beer and lime over ice. Float dark rum on top.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -2953,6 +3193,13 @@
 		"ice": "Large Cube",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 12.5,
+			"shots": 0.8,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -3052,6 +3299,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 15.5,
+			"shots": 2.1,
+			"volume_oz": 8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Flash blend everything except the mint and the Hamilton 151. Pour into the glass over crushed ice and garnish with mint. Serve the Hamilton 151 alongside in a shot glass — a side of danger — so the guest can float it on the drink themselves.",
 		"bartender_slug": "donn-the-beachcomber",
 		"ingredients": [
@@ -3153,6 +3407,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 18.1,
+			"shots": 1.5,
+			"volume_oz": 5.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Float .25oz of mezcal after pouring.",
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -3264,6 +3525,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 19.9,
+			"shots": 1.5,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "phil-ward",
 		"ingredients": [
@@ -3343,6 +3611,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 15.1,
+			"shots": 1.3,
+			"volume_oz": 5.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "donn-the-beachcomber",
 		"ingredients": [
@@ -3416,6 +3691,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 18.5,
+			"shots": 1.5,
+			"volume_oz": 4.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "donn-the-beachcomber",
 		"ingredients": [
@@ -3501,6 +3783,13 @@
 		"ice": "Small Cubes",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 12,
+			"shots": 1.2,
+			"volume_oz": 6,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "trader-vic",
 		"ingredients": [
@@ -3592,6 +3881,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 27.1,
+			"shots": 1.6,
+			"volume_oz": 3.5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -3675,6 +3971,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 18.1,
+			"shots": 1.4,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "dick-bradsell",
 		"ingredients": [
@@ -3804,6 +4107,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 36.1,
+			"shots": 1.9,
+			"volume_oz": 3.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -3879,6 +4189,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 12.2,
+			"shots": 1.3,
+			"volume_oz": 6.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Eye-ball the fernet and coca cola amounts. Fernet first, over ice. No need to stir. There should be foam from the coca cola.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -3940,6 +4257,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 14.6,
+			"shots": 1.7,
+			"volume_oz": 7.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Shake everything except the ginger beer, strain over ice, then top with the ginger beer. Created by Aisha Sharpe in New York City, in response to a challenge from Liquor.com to fit as many holiday flavors as possible into a single drink.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -4049,6 +4373,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 14.9,
+			"shots": 1.4,
+			"volume_oz": 5.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created as a themed drink for My Neighbor Totoro for our 7th anniversary, as an herbal and floral riff of a Gin and Tonic. Shake all ingredients with ice except the tonic water. Strain into a double rocks glass over ice. Top with tonic water. Express and discard lemon twist. Garnish with a mint sprig and cocktail umbrella.",
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -4164,6 +4495,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 17.1,
+			"shots": 1.3,
+			"volume_oz": 4.6,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Shake everything except the limonata, strain over ice, then top with the limonata. Created by Clevyr, a software company in OKC, as a team exercise during a virtual diaper party over Zoom in the midst of the Covid-19 pandemic. Clevyr's mascot is the fox, hence the name \"Foxy Baby.\" Each employee contributed in some way, with a memory or a story, to the creation of this cocktail.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -4271,6 +4609,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 15.1,
+			"shots": 1.4,
+			"volume_oz": 5.5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -4354,6 +4699,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 18.3,
+			"shots": 1.3,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "brian-miller",
 		"ingredients": [
@@ -4429,6 +4781,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 15,
+			"shots": 1.2,
+			"volume_oz": 4.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Pour persian spice liqueur into champagne flute, then add champagne. No need to stir. Garnish with edible flower.",
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -4498,6 +4857,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 12.2,
+			"shots": 1.2,
+			"volume_oz": 5.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -4577,6 +4943,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 23.3,
+			"shots": 1.6,
+			"volume_oz": 4.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Muddle lemon and basil lightly in shaker tin. Add other ingredients with ice. Shake and strain. Garnish with basil sprig. Created in 2008 by Jörg Meyer at Le Lion – Bar de Paris in Hamburg, and often nicknamed the “Gin Pesto.”",
 		"bartender_slug": null,
 		"ingredients": [
@@ -4656,6 +5029,13 @@
 		"ice": "Hot",
 		"has_straw": false,
 		"servings": 4,
+		"strength": {
+			"abv": 15.4,
+			"shots": 1.8,
+			"volume_oz": 6.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -4751,6 +5131,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 32.4,
+			"shots": 1.6,
+			"volume_oz": 3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -4820,6 +5207,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 10.3,
+			"shots": 0.6,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Shake with ice and strain into a chilled coupe glass.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -4897,6 +5291,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 21,
+			"shots": 1.6,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Also known as the Papa Doble. A drier version of the Daiquiri.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -4976,6 +5377,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 17.2,
+			"shots": 1.5,
+			"volume_oz": 5.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Served in the Cauldron tiki mug from The Haunting popup-bar.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -5089,6 +5497,13 @@
 		"ice": "Hot",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 8.9,
+			"shots": 1.1,
+			"volume_oz": 7.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -5174,6 +5589,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 22.4,
+			"shots": 1.4,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -5261,6 +5683,13 @@
 		"ice": "Hot",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 13.6,
+			"shots": 1.6,
+			"volume_oz": 7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "I usually do 7 swirls of honey; it's just too thick to want to measure with a jigger.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -5362,6 +5791,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 16.2,
+			"shots": 1.3,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -5451,6 +5887,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 9.6,
+			"shots": 0.9,
+			"volume_oz": 5.6,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -5530,6 +5973,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 19.5,
+			"shots": 1.5,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created at Pat O'Brien's in the French Quarter in the 1940s, when distributors often made bars buy large quantities of rum to get scarce whiskey. The fruity, rum-heavy punch helped move the surplus.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -5615,6 +6065,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 32.2,
+			"shots": 1.5,
+			"volume_oz": 2.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -5700,6 +6157,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 18.9,
+			"shots": 1.9,
+			"volume_oz": 6,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "erick-castro",
 		"ingredients": [
@@ -5801,6 +6265,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 22.9,
+			"shots": 1.7,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -5870,6 +6341,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 31.5,
+			"shots": 1.4,
+			"volume_oz": 2.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -5949,6 +6427,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 24.6,
+			"shots": 2.3,
+			"volume_oz": 5.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -6060,6 +6545,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 15.5,
+			"shots": 1.5,
+			"volume_oz": 5.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Served in the Jingle Bird tiki mug from Beachbum Berry's Sippin' Santa popup bar.",
 		"bartender_slug": "jeff-beachbum-berry",
 		"ingredients": [
@@ -6175,6 +6667,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 13.1,
+			"shots": 1.3,
+			"volume_oz": 5.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created in 1978 at the Aviary Bar in the Kuala Lumpur Hilton. Once a kitschy hotel-bar oddity, it has since been elevated into a modern tiki standard.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -6280,6 +6779,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 20.1,
+			"shots": 1.7,
+			"volume_oz": 5.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -6397,6 +6903,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 13.3,
+			"shots": 1,
+			"volume_oz": 4.5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -6462,6 +6975,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 30.4,
+			"shots": 1.5,
+			"volume_oz": 3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Build in the glass: squeeze the lemon wedge in and drop it into the drink, add the rest, then fill with crushed ice. Garnish with a maraschino cherry.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -6545,6 +7065,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 2.7,
+			"shots": 0.5,
+			"volume_oz": 12,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -6606,6 +7133,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 26.9,
+			"shots": 1.7,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -6685,6 +7219,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 21.3,
+			"shots": 1.3,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -6766,6 +7307,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 12,
+			"shots": 1.6,
+			"volume_oz": 7.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -6896,6 +7444,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 18.2,
+			"shots": 1.7,
+			"volume_oz": 5.6,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created by Paul McGee at Lost Lake, the Chicago tiki bar he co-founded in Logan Square, which gives the drink its name.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -7015,6 +7570,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 21,
+			"shots": 1.9,
+			"volume_oz": 5.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "trader-vic",
 		"ingredients": [
@@ -7146,6 +7708,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 31.8,
+			"shots": 1.9,
+			"volume_oz": 3.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -7231,6 +7800,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 23.5,
+			"shots": 1.8,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -7339,6 +7915,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 24.3,
+			"shots": 1.6,
+			"volume_oz": 4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -7428,6 +8011,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 30.7,
+			"shots": 1.9,
+			"volume_oz": 3.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -7530,6 +8120,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 10.5,
+			"shots": 1.3,
+			"volume_oz": 7.6,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -7617,6 +8214,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 4.5,
+			"shots": 0.9,
+			"volume_oz": 12,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Add all ingredients besides beer into a glass, then top with the beer. Tecate is our preference.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -7714,6 +8318,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 19.3,
+			"shots": 1.8,
+			"volume_oz": 5.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Served in the Pumpkin Buggy tiki mug from Tiki Farm, designed by Bai.",
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -7817,6 +8428,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 6,
+			"shots": 0.8,
+			"volume_oz": 8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -7882,6 +8500,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 28.5,
+			"shots": 1.6,
+			"volume_oz": 3.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -7953,6 +8578,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 14.7,
+			"shots": 0.9,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Makes ~12 oz. Heat the pineapple for 1-2 minutes (this deactivates the bromelain, which is what gives pineapple its \"bite\"). Blend all ingredients without ice, until mint is shredded. Add ice and blend just enough to make it all smooth.",
 		"bartender_slug": "donn-the-beachcomber",
 		"ingredients": [
@@ -8058,6 +8690,15 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 21.1,
+			"shots": 1.4,
+			"volume_oz": 3.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": [
+				"Soda water (to top)"
+			]
+		},
 		"notes": "Muddle lime, mint syrup, and mint lightly in glass. Add rum, then ice cubes. Stir, top with soda water and garnishes.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -8149,6 +8790,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 40,
+			"shots": 2,
+			"volume_oz": 3.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -8222,6 +8870,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 8.7,
+			"shots": 1,
+			"volume_oz": 7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -8373,6 +9028,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 19.2,
+			"shots": 1.2,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created by Joaquín Simó at Death & Co in New York, as an equal-parts riff on the Last Word that swaps in mezcal and Aperol.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -8446,6 +9108,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": 2,
+		"strength": {
+			"abv": 15.5,
+			"shots": 1.8,
+			"volume_oz": 6.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Serves two. Served in the Nautilus tiki mug from Trader Sam's Grog Grotto at Disney World's Polynesian Resort. Garnish with any additional garnishes, such as pineapple fronds and edible flowers.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -8579,6 +9248,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 15.9,
+			"shots": 1.9,
+			"volume_oz": 7.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Shake everything except soda with ice for 10-12 seconds. Strain over crushed or pebble ice in a double rocks glass or tiki mug. Top with soda and give a quick swizzle. Garnish with a mint sprig and optional spent lime shell.",
 		"bartender_slug": "donn-the-beachcomber",
 		"ingredients": [
@@ -8686,6 +9362,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 24.3,
+			"shots": 1.5,
+			"volume_oz": 3.6,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -8801,6 +9484,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 23.6,
+			"shots": 1.4,
+			"volume_oz": 3.6,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -8870,6 +9560,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 22,
+			"shots": 1.6,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -8963,6 +9660,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 8.7,
+			"shots": 1,
+			"volume_oz": 6.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created by Martin Cate, owner of Smuggler's Cove in San Francisco and author of Smuggler's Cove: Exotic Cocktails, Rum, and the Cult of Tiki.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -9050,6 +9754,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 30.3,
+			"shots": 1.4,
+			"volume_oz": 2.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "phil-ward",
 		"ingredients": [
@@ -9125,6 +9836,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 34.2,
+			"shots": 1.6,
+			"volume_oz": 2.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -9198,6 +9916,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 8.6,
+			"shots": 1.4,
+			"volume_oz": 10,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Originated in the 1970s at the Soggy Dollar Bar on Jost Van Dyke in the British Virgin Islands, which has no dock, so guests swim ashore and pay in soggy cash.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -9281,6 +10006,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 9.5,
+			"shots": 1.3,
+			"volume_oz": 8.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -9390,6 +10122,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 19.2,
+			"shots": 1.2,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "sam-ross",
 		"ingredients": [
@@ -9467,6 +10206,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 20.6,
+			"shots": 1.6,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Float the single-malt scotch on top after pouring.",
 		"bartender_slug": "sam-ross",
 		"ingredients": [
@@ -9544,6 +10290,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 7.8,
+			"shots": 0.8,
+			"volume_oz": 6.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -9635,6 +10388,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 15.5,
+			"shots": 1.4,
+			"volume_oz": 5.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "erick-castro",
 		"ingredients": [
@@ -9714,6 +10474,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 17.5,
+			"shots": 1.7,
+			"volume_oz": 5.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Served in the Poison Pineapple tiki mug designed by Jeff Granito.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -9829,6 +10596,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 11.6,
+			"shots": 1.3,
+			"volume_oz": 6.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Served in the Piranha tiki mug from Trader Sam's Enchanted Tiki Bar at the Disneyland Hotel.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -9930,6 +10704,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 20.8,
+			"shots": 1.4,
+			"volume_oz": 4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -10009,6 +10790,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 23.3,
+			"shots": 1.7,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Served in the Pirate Skull tiki mug from The Beak and Barrel at Disney's Magic Kingdom.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -10098,6 +10886,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 21.3,
+			"shots": 1.7,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "trader-vic",
 		"ingredients": [
@@ -10195,6 +10990,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 22.2,
+			"shots": 1.5,
+			"volume_oz": 4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Muddle the mint with the lime and syrup, then swizzle with crushed ice and float the bitters on top.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -10265,19 +11067,7 @@
 				"category": "Served In"
 			}
 		],
-		"variations": [
-			{
-				"name": "Spiced",
-				"ingredients": [
-					{
-						"kind": "ingredient",
-						"slug": "cinnamon-syrup",
-						"amount": null,
-						"label": "Swap the demerara syrup with .5oz cinnamon syrup."
-					}
-				]
-			}
-		]
+		"variations": []
 	},
 	{
 		"slug": "radler",
@@ -10292,6 +11082,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 2.4,
+			"shots": 0.5,
+			"volume_oz": 12,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "No need to measure. A 60/40 ratio of beer to lemonade works well too.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -10357,6 +11154,15 @@
 		"ice": "None",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 21,
+			"shots": 1.6,
+			"volume_oz": 4.5,
+			"unknown_abv": [],
+			"unmeasured_toppers": [
+				"Soda water"
+			]
+		},
 		"notes": "Shake all ingredients, sans soda water, with 3 1\" ice cubes, for 4 minutes. Add a splash of soda water to an 8-10oz single rocks or highball glass. Strain into glass. Place in fridge for 2-3 minutes to allow foam to set up. Pour rest of soda water down through straw via a funnel to lift up the foam over the rim of the glass. Invented by Henry C. Ramos at the Imperial Cabinet Saloon in New Orleans in 1888. It was so popular that he employed teams of “shaker boys” who passed each drink down a line, shaking it to build its cloud-like texture.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -10462,6 +11268,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": 2,
+		"strength": {
+			"abv": 8.2,
+			"shots": 1.1,
+			"volume_oz": 8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "This cocktail is over 300 years old, dating back to colonial New England. A \"rattle skull\" refers to an empty-headed person, which this drink might induce. Pour beer into a glass. Shake rum, cognac, lime, and demerara syrup with ice. Strain over beer into glass. Garnish with nutmeg.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -10561,6 +11374,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 35.4,
+			"shots": 1.8,
+			"volume_oz": 3.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Originally made with Bulleit, a higher-rye bourbon, hence the name \"Revolver\".",
 		"bartender_slug": null,
 		"ingredients": [
@@ -10636,6 +11456,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 20.3,
+			"shots": 1.3,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -10713,6 +11540,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 16.7,
+			"shots": 1.2,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "aaron-krauss",
 		"ingredients": [
@@ -10826,6 +11660,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 19,
+			"shots": 2.2,
+			"volume_oz": 6.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -10965,6 +11806,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 31.7,
+			"shots": 1.5,
+			"volume_oz": 2.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -11040,6 +11888,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 15.6,
+			"shots": 1.8,
+			"volume_oz": 6.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Built in 1972 at the Holiday Isle Tiki Bar in the Florida Keys. The house stone fruit liqueur replaces the original crème de banane.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -11157,6 +12012,13 @@
 		"ice": "Small Cubes",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 16.7,
+			"shots": 1.6,
+			"volume_oz": 5.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Shake everything except champagne with ice. Strain over fresh ice in a highball glass and top with champagne.",
 		"bartender_slug": "dick-bradsell",
 		"ingredients": [
@@ -11250,6 +12112,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 11.1,
+			"shots": 1.3,
+			"volume_oz": 7.2,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -11331,6 +12200,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": 5,
+		"strength": {
+			"abv": 8.9,
+			"shots": 1.5,
+			"volume_oz": 10.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Makes 4-5 servings. Combine all but soda water in pitcher. Let rest at least 2 hours in refrigerator. Pour with fruit over ice into wine glasses, and top with club soda.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -11432,6 +12308,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 20.5,
+			"shots": 1.3,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created by J. “Popo” Galsini, a California bartender who won the 1967 International Bartenders Association World Championship with it. It was later rediscovered by Jeff “Beachbum” Berry and embraced as a modern tiki staple.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -11535,6 +12418,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 35.2,
+			"shots": 1.7,
+			"volume_oz": 2.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Popularized (if not invented) in 19th-century New Orleans by Antoine Peychaud (1803–1883), the Creole apothecary behind Peychaud's Bitters. It was originally made with French cognac before rye whiskey became the standard.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -11630,6 +12520,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 19.2,
+			"shots": 1.4,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -11721,6 +12618,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 14.1,
+			"shots": 0.8,
+			"volume_oz": 3.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Flash blend and pour into a mai tai glass. Pour the sidecar in when you’re ready to drink.",
 		"bartender_slug": "donn-the-beachcomber",
 		"ingredients": [
@@ -11818,6 +12722,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 23.8,
+			"shots": 1.5,
+			"volume_oz": 3.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -11897,6 +12808,13 @@
 		"ice": "Small Cubes",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 13.8,
+			"shots": 1.4,
+			"volume_oz": 6.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created around 1915 by Ngiam Tong Boon at the Long Bar in Singapore's Raffles Hotel. The original recipe was lost for decades; the Long Bar now serves a reconstructed version.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -12022,6 +12940,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 14.8,
+			"shots": 1.3,
+			"volume_oz": 5.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Served in the Surfin' Santa tiki mug from Beachbum Berry's Sippin' Santa popup bar.",
 		"bartender_slug": "jeff-beachbum-berry",
 		"ingredients": [
@@ -12121,6 +13046,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 18.5,
+			"shots": 1.3,
+			"volume_oz": 4.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Muddle cucumber wheels in shaker. Add remaining ingredients. Shake and strain into double rocks glass over block of ice. Garnish with cucumber spear.",
 		"bartender_slug": "brian-miller",
 		"ingredients": [
@@ -12204,6 +13136,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 4.9,
+			"shots": 1.1,
+			"volume_oz": 13.5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Drink some of the beer. Fill the bottle back up with the Aperol and lemon. Created by Baltimore bartender Reed Cahill, and now a beloved dive-bar staple.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -12271,6 +13210,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 8.6,
+			"shots": 0.9,
+			"volume_oz": 6.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -12348,6 +13294,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 15,
+			"shots": 1.2,
+			"volume_oz": 5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created in the 1990s by bartender Eric Tecosky at a club on Sunset Boulevard in Hollywood. The original recipe was a shot that called for coconut rum liqueur, but aged jamaican rum works well as a substitute.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -12429,6 +13382,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 24,
+			"shots": 2.1,
+			"volume_oz": 5.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "donn-the-beachcomber",
 		"ingredients": [
@@ -12552,6 +13512,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 46.2,
+			"shots": 1.7,
+			"volume_oz": 2.2,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Served without ice. Mix rhum and simple syrup in glass. Squeeze lime coin (a disk of lime rind) and drop into glass. Chacun prépare sa proper mort (each prepares his own death)!",
 		"bartender_slug": null,
 		"ingredients": [
@@ -12615,6 +13582,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 21.8,
+			"shots": 1.7,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created by Ivy Mix, co-owner of the Brooklyn agave bar Leyenda. A mezcal-driven riff on the Mai Tai, it's a cornerstone of the modern agave-tiki movement.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -12718,6 +13692,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 11.4,
+			"shots": 1.5,
+			"volume_oz": 7.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Don't shake the ginger beer; pour that on top of the finished cocktail. Served in the Poseidon tiki mug from the Haunted Mansion Parlor on the Disney Destiny Cruise Line.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -12823,6 +13804,13 @@
 		"ice": "Hot",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 9,
+			"shots": 1.1,
+			"volume_oz": 7.5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "This is a family recipe created by Jack Krauss, Aaron's grandfather, who passed away in 2011.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -12916,6 +13904,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 37.3,
+			"shots": 2,
+			"volume_oz": 3.2,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -12989,6 +13984,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 17.3,
+			"shots": 1.8,
+			"volume_oz": 6.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "The house stone fruit liqueur replaces the traditional apricot liqueur.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -13082,6 +14084,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 30.9,
+			"shots": 2.2,
+			"volume_oz": 4.3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created by Cynthia Tran at Tratto Restaurant in San Francisco.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -13167,6 +14176,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 19.6,
+			"shots": 1.5,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "giuseppe-gonzalez",
 		"ingredients": [
@@ -13246,6 +14262,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 22.9,
+			"shots": 1.7,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Muddle the rosemary sprig into the rich simple syrup in the shaker, then add the remaining ingredients. Dry shake, then shake with ice and double strain into a coupe. Garnish with a fresh rosemary sprig. Adapted from Taylor Phillips of Crave Fishbar, New York City, originally created for the 2023 Heering Cherry Christmas Cocktail Competition.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -13351,6 +14374,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 19,
+			"shots": 1.4,
+			"volume_oz": 4.4,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -13438,6 +14468,13 @@
 		"ice": "Large Cube",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 29.8,
+			"shots": 1.5,
+			"volume_oz": 3,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Created in the 1930s by Walter Bergeron at the Carousel Bar in the Hotel Monteleone, as a tribute to the French, Italian and American influences of New Orleans' French Quarter.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -13533,6 +14570,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 15.6,
+			"shots": 1.7,
+			"volume_oz": 6.6,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -13626,6 +14670,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 24.6,
+			"shots": 1.7,
+			"volume_oz": 4.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -13701,6 +14752,13 @@
 		"ice": "None",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 33.9,
+			"shots": 1.7,
+			"volume_oz": 3.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -13784,6 +14842,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 17.5,
+			"shots": 1.4,
+			"volume_oz": 4.8,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Muddle the orange slice and maraschino cherry first, then add the cognac, simple syrup, and bitters. Stir, add ice, and top with soda water and garnishes.",
 		"bartender_slug": null,
 		"ingredients": [
@@ -13873,6 +14938,13 @@
 		"ice": "Small Cubes",
 		"has_straw": false,
 		"servings": null,
+		"strength": {
+			"abv": 15.5,
+			"shots": 1.6,
+			"volume_oz": 6.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": null,
 		"ingredients": [
@@ -13956,6 +15028,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 18.1,
+			"shots": 1.4,
+			"volume_oz": 4.7,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": "Served in the Mer-Santa tiki mug from Beachbum Berry's Sippin' Santa popup bar.",
 		"bartender_slug": "jeff-beachbum-berry",
 		"ingredients": [
@@ -14049,6 +15128,13 @@
 		"ice": "Crushed",
 		"has_straw": true,
 		"servings": null,
+		"strength": {
+			"abv": 27.1,
+			"shots": 2.6,
+			"volume_oz": 5.9,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
 		"notes": null,
 		"bartender_slug": "donn-the-beachcomber",
 		"ingredients": [

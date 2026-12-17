@@ -14,9 +14,9 @@ import SATURN from '$lib/data/cocktails/saturn';
 import SINGAPORE_SLING from '$lib/data/cocktails/singapore-sling';
 import ZOMBIE from '$lib/data/cocktails/zombie';
 import THREE_DOTS_AND_A_DASH from '$lib/data/cocktails/three-dots-and-a-dash';
-import LOST_LAKE from '$lib/data/cocktails/lost-lake';
+import QUEENS_PARK_SWIZZLE from '$lib/data/cocktails/queens-park-swizzle';
 import NAVY_GROG from '$lib/data/cocktails/navy-grog';
-import DONGA_PUNCH from '$lib/data/cocktails/donga-punch';
+import MISSIONARYS_DOWNFALL from '$lib/data/cocktails/missionarys-downfall';
 import TRADEWINDS from './cocktails/tradewinds';
 
 export const categories: Category[] = [
@@ -28,7 +28,14 @@ export const categories: Category[] = [
 			tertiary: '#ecfdf5',
 			variationText: '#166534'
 		},
-		cocktails: [PAINKILLER, DONGA_PUNCH, TRADEWINDS, ANCIENT_MARINER, JUNGLE_BIRD, HURRICANE]
+		cocktails: [
+			MISSIONARYS_DOWNFALL,
+			PAINKILLER,
+			JUNGLE_BIRD,
+			HURRICANE,
+			ANCIENT_MARINER,
+			TRADEWINDS
+		]
 	},
 	{
 		title: 'Bold and Boozy',
@@ -38,7 +45,7 @@ export const categories: Category[] = [
 			tertiary: '#fdf2f8',
 			variationText: '#581c87'
 		},
-		cocktails: [NAVY_GROG, LOST_LAKE, MAI_TAI, THREE_DOTS_AND_A_DASH, COBRAS_FANG, ZOMBIE]
+		cocktails: [QUEENS_PARK_SWIZZLE, NAVY_GROG, MAI_TAI, COBRAS_FANG, THREE_DOTS_AND_A_DASH, ZOMBIE]
 	},
 	{
 		title: 'Not Just Rum',
@@ -48,6 +55,6 @@ export const categories: Category[] = [
 			tertiary: '#fef3c7',
 			variationText: '#9a3412'
 		},
-		cocktails: [SINGAPORE_SLING, SATURN, GILDA, IRON_RANGER, DESERT_DREAMS, NORWEIGAN_PARALYSIS]
+		cocktails: [SINGAPORE_SLING, SATURN, IRON_RANGER, GILDA, DESERT_DREAMS, NORWEIGAN_PARALYSIS]
 	}
 ];

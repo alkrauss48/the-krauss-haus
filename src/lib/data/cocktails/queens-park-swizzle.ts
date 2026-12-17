@@ -43,18 +43,6 @@ const QUEENS_PARK_SWIZZLE: Cocktail = {
 			ingredient: Ingredients.HerbsAndSpices.MINT
 		}
 	],
-	variations: [
-		{
-			name: 'Spiced',
-			ingredients: [
-				{
-					label: 'Swap the demerara syrup with .5oz cinnamon syrup.',
-					ingredient: Ingredients.Syrups.CINNAMON_SYRUP
-				}
-			],
-			images: []
-		}
-	],
 	notes:
 		'Muddle the mint with the lime and syrup, then swizzle with crushed ice and float the bitters on top.',
 	tags: [
