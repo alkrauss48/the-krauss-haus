@@ -3,7 +3,7 @@ import DAIQUIRI from '../cocktails/daiquiri';
 import GILDA from '../cocktails/gilda';
 import HURRICANE from '../cocktails/hurricane';
 import IRON_RANGER from '../cocktails/iron-ranger';
-import PLANTERS_PUNCH from '../cocktails/planters-punch';
+import LOST_LAKE from '../cocktails/lost-lake';
 
 export const HUNTER: CocktailPath = {
 	title: 'Hunter',
@@ -12,6 +12,6 @@ export const HUNTER: CocktailPath = {
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/paths/hunter.jpeg',
 	description:
-		'Chase the sun through tropical fruit and unexpected spirits. This path opens with a bourbon-and-falernum tiki swap, trades it for cinnamon-spiced tequila and pineapple, settles into clean rum-and-citrus balance, deepens into dark Jamaican rum and demerara, and lands on a fruity, full-tilt Jamaican rum blend. The deeper you go, the more the tropics reveal.',
-	cocktails: [IRON_RANGER, GILDA, DAIQUIRI, PLANTERS_PUNCH, HURRICANE]
+		'Chase the sun through tropical fruit and unexpected spirits. This path opens with a bourbon-and-falernum tiki swap, trades it for cinnamon-spiced tequila and pineapple, settles into clean rum-and-citrus balance, blows in with a fruity, full-tilt Jamaican rum blend, and lands on a bittersweet tangle of passion fruit, Campari, and maraschino. The deeper you go, the more the tropics reveal.',
+	cocktails: [IRON_RANGER, GILDA, DAIQUIRI, HURRICANE, LOST_LAKE]
 };

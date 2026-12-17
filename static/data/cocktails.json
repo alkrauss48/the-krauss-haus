@@ -11067,19 +11067,7 @@
 				"category": "Served In"
 			}
 		],
-		"variations": [
-			{
-				"name": "Spiced",
-				"ingredients": [
-					{
-						"kind": "ingredient",
-						"slug": "cinnamon-syrup",
-						"amount": null,
-						"label": "Swap the demerara syrup with .5oz cinnamon syrup."
-					}
-				]
-			}
-		]
+		"variations": []
 	},
 	{
 		"slug": "radler",
