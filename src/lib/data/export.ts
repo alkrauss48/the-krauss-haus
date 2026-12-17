@@ -21,6 +21,7 @@ import type { CocktailCollection } from '$lib/types/cocktail-collection';
 import type { Tag, TagCategory } from '$lib/types/tags';
 import { IngredientType } from '$lib/enums/ingredientType';
 import { collectionCocktails } from '$lib/utils/collections';
+import { getCocktailStrength, roundShots } from '$lib/utils/strength';
 
 /** Written in this order, and concatenated in this order to form the checksum. */
 export const DATASET_NAMES = [
@@ -46,6 +47,25 @@ export type ExportedIngredientEntry =
 	| { kind: 'text'; text: string }
 	| { kind: 'ingredient'; slug: string; amount: string | null; label: string | null };
 
+/**
+ * How strong and how big one serving of a cocktail's main spec is, as the site's display
+ * preferences show it (`getCocktailStrength`). Estimates, not lab figures: amounts are summed
+ * against each ingredient's ABV and diluted by the drink's method and ice. Variations are not
+ * measured.
+ */
+export interface ExportedStrength {
+	/** Finished ABV after dilution, as a percentage to one decimal (`18.4` is 18.4%). */
+	abv: number;
+	/** Pure alcohol in one serving, in 1.5oz shots of 40% liquor, to one decimal. */
+	shots: number;
+	/** What ends up in the glass for one serving, in fl oz, to one decimal. */
+	volume_oz: number;
+	/** Ingredients poured in a real amount whose ABV is unknown, so left out of the alcohol. */
+	unknown_abv: string[];
+	/** Carbonated toppers with no amount: left out, so the volume is a floor and the ABV a ceiling. */
+	unmeasured_toppers: string[];
+}
+
 export interface ExportedCocktail {
 	slug: string;
 	title: string;
@@ -59,6 +79,8 @@ export interface ExportedCocktail {
 	ice: string | null;
 	has_straw: boolean;
 	servings: number | null;
+	/** Null when nothing in the main spec is a liquid measure. */
+	strength: ExportedStrength | null;
 	notes: string | null;
 	bartender_slug: string | null;
 	ingredients: ExportedIngredientEntry[];
@@ -214,6 +236,25 @@ function normalizeIngredients(
 	});
 }
 
+/** One decimal, so the file holds the figure and not the float noise behind it. */
+function oneDecimal(value: number): number {
+	return Math.round(value * 10) / 10;
+}
+
+function buildStrength(cocktail: Cocktail): ExportedStrength | null {
+	const strength = getCocktailStrength(cocktail);
+
+	if (strength.abv === null) return null;
+
+	return {
+		abv: oneDecimal(strength.abv),
+		shots: roundShots(strength.shots),
+		volume_oz: oneDecimal(strength.volumeOz),
+		unknown_abv: strength.unknownAbv,
+		unmeasured_toppers: strength.unmeasuredToppers
+	};
+}
+
 function buildCocktails(allCocktails: Cocktail[]): ExportedCocktail[] {
 	const records = allCocktails.map((cocktail) => ({
 		slug: cocktail.slug,
@@ -228,6 +269,7 @@ function buildCocktails(allCocktails: Cocktail[]): ExportedCocktail[] {
 		ice: cocktail.ice ?? null,
 		has_straw: cocktail.hasStraw ?? false,
 		servings: cocktail.servings ?? null,
+		strength: buildStrength(cocktail),
 		notes: cocktail.notes ?? null,
 		bartender_slug: cocktail.createdBy?.slug ?? null,
 		ingredients: normalizeIngredients(cocktail.ingredients, `cocktail ${cocktail.slug}`),

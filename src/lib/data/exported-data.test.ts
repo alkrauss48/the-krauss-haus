@@ -203,3 +203,45 @@ describe('exported references', () => {
 		expect(missing).toEqual([]);
 	});
 });
+
+describe('exported strength', () => {
+	// The API sorts and filters drinks on these, so they must be plain, sane numbers.
+	it('gives every measured cocktail an ABV, shots and volume in range', () => {
+		const bad: string[] = [];
+
+		for (const cocktail of exported.cocktails) {
+			const strength = cocktail.strength;
+			if (strength === null) continue;
+
+			const sane =
+				strength.abv >= 0 &&
+				strength.abv < 60 &&
+				strength.shots >= 0 &&
+				strength.volume_oz > 0 &&
+				[strength.abv, strength.shots, strength.volume_oz].every(
+					(value) => Math.round(value * 10) / 10 === value
+				);
+
+			if (!sane) bad.push(`${cocktail.slug} ${JSON.stringify(strength)}`);
+		}
+
+		expect(bad).toEqual([]);
+	});
+
+	it('names an unknown-ABV ingredient only when the drink pours one', () => {
+		// An ingredient that matters but has no ABV is named in unknown_abv, never silently dropped.
+		const unknownAbv = new Set(
+			exported.ingredients.filter((ingredient) => ingredient.abv === null).map((i) => i.slug)
+		);
+
+		for (const cocktail of exported.cocktails) {
+			if (cocktail.strength === null) continue;
+			const pours = cocktail.ingredients.filter(
+				(entry) => entry.kind === 'ingredient' && unknownAbv.has(entry.slug)
+			);
+			if (pours.length === 0) {
+				expect(cocktail.strength.unknown_abv, cocktail.slug).toEqual([]);
+			}
+		}
+	});
+});

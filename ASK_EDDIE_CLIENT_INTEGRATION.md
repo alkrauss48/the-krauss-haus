@@ -59,6 +59,11 @@ proposal — opinionated, but yours to move around.
   - [The changes, file by file](#the-changes-file-by-file)
   - [What Sasha should do with them](#what-sasha-should-do-with-them)
   - [Done when](#done-when)
+- [Part 7 — For `ask-eddie`: alcohol content and volume](#part-7--for-ask-eddie-alcohol-content-and-volume)
+  - [What changed in the export](#what-changed-in-the-export)
+  - [The changes, file by file](#the-changes-file-by-file-1)
+  - [What Sasha should do with them](#what-sasha-should-do-with-them-1)
+  - [Done when](#done-when-1)
 
 ---
 
@@ -1820,6 +1825,257 @@ navigation, so no site change is needed for those links to work.
 
 ---
 
+## Part 7 — For `ask-eddie`: alcohol content and volume
+
+**This part also runs site → API.** Hand it to `ask-eddie` as-is. Guests can now switch on
+an estimated ABV, a shot count and a drink volume for every cocktail on the site (the
+*Display* button in the nav). Sasha should be able to answer the questions that invites:
+*"what's the strongest thing you make?"*, *"something light, I'm driving later"*, *"how
+boozy is the Mai Tai?"*. The export now carries the same figures the site shows.
+
+**Nothing breaks this time.** No dataset was added or renamed, so `HouseExport::DATASETS`,
+the checksum order and the manifest `counts` are unchanged. The new fields are new keys
+on existing records. Today's importer reads records with `?? null` and never looks at
+keys it doesn't know, so it imports the new export cleanly and just ignores the new
+fields. Ship the two halves in either order.
+
+One side effect to expect: `importCocktails()` hashes the whole record, so **every
+cocktail's `content_hash` changes** on the first import after the site deploys. Every
+cocktail is re-synced, and once the renderer changes below land, every cocktail chunk is
+re-rendered and re-embedded. That is one full house re-embed: seconds of work on the
+API's TEI server.
+
+### What changed in the export
+
+**`ingredients.json` gains `abv`** on every record:
+
+```json
+{
+	"slug": "smith-and-cross",
+	"title": "Smith and Cross",
+	"url": "/ingredients",
+	"group": "Overproof Jamaican Rum",
+	"category": "Base Spirits",
+	"subcategory": "Rum",
+	"type": "Alcoholic",
+	"recipe_slug": null,
+	"abv": 57
+}
+```
+
+| field | type | notes |
+| --- | --- | --- |
+| `abv` | number \| null | A **percentage**: `57` is 57%, never `0.57`. `0` for every `Non-Alcoholic` ingredient. `null` means *unknown*, and only occurs on `Alcoholic` ones |
+
+Today 80 alcoholic ingredients carry an ABV. Five are `null`, all of them bitters
+(`orange-bitters`, `celery-bitters`, …), whose strength varies by brand and barely
+matters at a dash. House-made ingredients take the ABV their recipe yields.
+
+**`cocktails.json` gains `strength`**, placed between `servings` and `notes`:
+
+```json
+{
+	"slug": "mai-tai",
+	"…": "…",
+	"servings": null,
+	"strength": {
+		"abv": 21,
+		"shots": 1.9,
+		"volume_oz": 5.3,
+		"unknown_abv": [],
+		"unmeasured_toppers": []
+	},
+	"notes": "…"
+}
+```
+
+| field | type | notes |
+| --- | --- | --- |
+| `strength` | object \| null | One serving of the **main spec**. `null` when nothing in the build is a liquid measure. Today no cocktail is null, but handle it |
+| `strength.abv` | number | Finished ABV **after dilution**, as a percentage to one decimal. `21` is 21% |
+| `strength.shots` | number | Pure alcohol in one serving, counted in **1.5 oz shots of 40% liquor**, to one decimal |
+| `strength.volume_oz` | number | What ends up in the glass, in US fl oz, to one decimal. Melted ice and any carbonated topper are included |
+| `strength.unknown_abv` | string[] | Display names of ingredients poured in a real amount but with an unknown ABV, so **left out** of the alcohol. Usually `[]` |
+| `strength.unmeasured_toppers` | string[] | Carbonated toppers with no amount (*"Soda water (to top)"*). They are left out, so `volume_oz` is a floor and `abv` a ceiling. Usually `[]` |
+
+How the site works these out (`src/lib/utils/strength.ts`), so Sasha can explain them if
+asked:
+
+- Each measured pour contributes `amount × ingredient ABV`. Garnishes, free text other
+  than water, and non-liquid amounts (*"8 mint leaves"*) are skipped.
+- Shaken, stirred, blended and swizzled drinks are diluted by melted ice in proportion to
+  the still (non-carbonated) mix. Built and batched drinks are diluted only when served
+  over ice. Hot drinks are never diluted. Carbonated toppers are added at service, after
+  dilution.
+- A recipe with `servings` is divided across them, so `shots` and `volume_oz` are always
+  per glass. `abv` doesn't change with servings.
+- **Variations are not measured.** A variation's strength isn't in the export.
+
+Range today: from 2.4% (Radler, 12 oz) to 46.2% (Ti Punch, 2.2 oz), across 156 drinks.
+`abv` is always in `[0, 60)` with at most one decimal (`src/lib/data/exported-data.test.ts`
+enforces it). **These are estimates**, good to a percent or two, and the site labels them
+that way. Sasha should too.
+
+**What is deliberately not exported:** cost. The site can now show guests a cost per
+drink, but `costPerOz` is still inventory bookkeeping. `CocktailSummary` already promises
+*"no cost per ounce"*. Keep that promise.
+
+### The changes, file by file
+
+A suggestion, not a spec, in the same shape as Part 6.
+
+**A migration**: `add_strength_to_house_catalog`
+
+```php
+Schema::table('house_ingredients', function (Blueprint $table) {
+    // A percentage, as the export writes it. Null is unknown, not zero.
+    $table->decimal('abv', 4, 1)->nullable()->after('ingredient_type');
+});
+
+Schema::table('house_cocktails', function (Blueprint $table) {
+    // One serving of the main spec, estimated by the site. Null when the
+    // site could not measure the drink at all.
+    $table->decimal('abv', 4, 1)->nullable();
+    $table->decimal('shots', 4, 1)->nullable();
+    $table->decimal('volume_oz', 5, 1)->nullable();
+    // The caveats travel with the figures, or Sasha states a ceiling as a fact.
+    $table->json('strength_caveats')->nullable();
+
+    $table->index('abv');
+});
+```
+
+Add `'abv' => 'float'` and so on to the models' `casts()`. Read the caveats as
+`{unknown_abv: [...], unmeasured_toppers: [...]}`, or null when both are empty.
+
+**`app/Services/House/HouseImporter.php`**
+
+- `importIngredients()`: `'abv' => $record['abv'] ?? null`.
+- `importCocktails()`: read `$strength = $record['strength'] ?? null` and fill `abv`,
+  `shots` and `volume_oz` from it, with null when `$strength` is null. Store the two
+  lists in `strength_caveats` only when either is non-empty. No other change. The content
+  hash is already over the whole record, so a changed estimate re-renders the drink.
+
+**`app/Services/House/HouseRenderer.php`**
+
+- `renderCocktail()`: add one line after `buildSentence()`, written the way a bartender
+  says it, because this text is embedded:
+
+  ```php
+  if ($cocktail->abv !== null) {
+      $lines[] = $this->strengthSentence($cocktail);
+  }
+  ```
+
+  It should produce *"About 21% ABV, roughly 1.9 shots, 5.3 oz in the glass."*, with
+  *"at most"* in front of the ABV when there are unmeasured toppers. Add a word band too,
+  so *"something light"* matches through the dense channel and not only through the
+  `Alcohol Level` tag. Suggested bands: **light** under 12%, **medium** 12–24%, **strong**
+  24% and up. Do **not** add the band to `cocktailKeywords()`. The site's own
+  `Higher Alcohol` / `Lower Alcohol` tags are already there, and a second vocabulary
+  would compete with them.
+- Bump `VERSION` to 3. Every cocktail's hash moves anyway, but the rendered shape changed,
+  and that is what the constant is for.
+
+**`app/Services/Retrieval/CocktailSummary.php`**
+
+Add a `strength` key, so the model sees the figure for every drink it is handed and does
+not guess:
+
+```php
+'strength' => $this->abv === null ? null : [
+    'abv' => $this->abv,          // percent, estimated
+    'shots' => $this->shots,      // 1.5 oz of 40%
+    'volume_oz' => $this->volumeOz,
+    'caveats' => $this->caveats,  // only when non-empty
+],
+```
+
+That makes **ten keys**. Update the count assertion in its test, and the class docblock
+("Nine keys").
+
+**`app/Services/Retrieval/MenuQuery.php`**, **`MenuBrowser.php`** and
+**`app/Tools/BrowseTheMenus.php`**
+
+The `alcohol_level` tag answers *"something stiff"*. It can't answer *"the strongest"*,
+*"under 15%"* or *"one shot or less"*. Add:
+
+- `max_abv` / `min_abv` (number, percent): `where('abv', '<=', …)` / `>=`. A drink with a
+  null `abv` is **excluded** by either. An unmeasured drink can't be shown to be under a
+  limit.
+- `sort` (`"strongest"` | `"lightest"`): replaces the default `collections_count` order
+  with `orderByDesc('abv')` / `orderBy('abv')`, then `title`, then `id` as today. Nulls
+  last in both directions, which the site's own table does too (Postgres:
+  `orderByRaw('abv desc nulls last')`).
+
+Tool descriptions: *"max_abv — Only drinks at or under this estimated ABV, as a percent.
+Use for 'something light' with a number, or 'under 15%'."* and *"sort — strongest or
+lightest first, by estimated ABV. Use for 'the strongest thing you make'."* Mention in
+the tool's main description that it now sorts by strength.
+
+`MenuBrowser::interpreted()` should echo the numeric filters back, as it does for the tag
+filters, so Sasha can tell a guest *"under 15%, here's what I've got"*.
+
+**`app/Agents/SashaAgent.php`**
+
+A short paragraph in *# The house*:
+
+> Every drink's strength is estimated: its ABV after dilution, how many standard shots of
+> alcohol it holds (1.5 oz of 40% liquor), and how much is in the glass. Say them as
+> estimates, *about 21%, nearly two shots*, never as exact. If a drink has caveats, say
+> it's a ceiling or that it leaves something out. Shots are the better answer to *"how
+> much will this hit me?"*, because a long drink can be low ABV and still hold two shots.
+> Don't make strength a selling point, and when a guest asks for something light or
+> mentions driving, lead with the lightest drinks and offer a zero-proof build.
+
+**`app/Console/Commands/House/StatusCommand.php`**
+
+Optional. Add a row counting cocktails with a non-null `abv` against the cocktail total,
+so a missed import shows up as *"0 of 156 measured"*.
+
+**`tests/Fixtures/House/`**
+
+Add `abv` to the fixture ingredients (one alcoholic with a number, one alcoholic `null`,
+one non-alcoholic `0`) and `strength` to the fixture cocktails (one with figures, one
+`null`, one with a non-empty `unmeasured_toppers`). Then recompute the fixture
+manifest's checksum. Worth asserting:
+
+- **Importer:** figures land in the columns; `strength: null` leaves all three null; an
+  ingredient `abv` of `null` stays null, not `0`.
+- **Renderer:** the strength sentence is present, says *"at most"* when toppers are
+  unmeasured, and is absent when `abv` is null.
+- **Browse tool:** `sort: strongest` orders by ABV with nulls last; `max_abv` excludes
+  null-ABV drinks.
+- **CocktailSummary:** ten keys, and no cost.
+
+### What Sasha should do with them
+
+- *"What's the strongest drink you make?"* → `sort: strongest`. Ti Punch, Monte Carlo,
+  Alaska, with figures.
+- *"Something light, I'm driving."* → `sort: lightest`, or `max_abv`. Radler and
+  Kolaweizen sit around 2–3%. Nothing on the menu is zero-proof, so she should also offer
+  a zero-proof build, which her prompt already allows.
+- *"How boozy is the Mai Tai?"* → the `strength` on its summary: *about 21%, nearly two
+  shots, a bit over five ounces in the glass*.
+- *"Is a Mojito strong?"* → *about 21% at most* (its soda is unmeasured), *roughly
+  a shot and a half*.
+- *"How strong is Smith and Cross?"* → the ingredient's own `abv`, 57%. Answer it if the
+  API exposes ingredients to her; otherwise skip it.
+
+### Done when
+
+- [ ] `php artisan house:import` against a build of `feat/ingredient-abv-and-updates`
+      re-syncs every cocktail, and `house:import --verify` passes.
+- [ ] `house_cocktails.abv` is non-null for all 156 drinks; `house_ingredients.abv` is
+      null for exactly the five bitters and `0` for every non-alcoholic ingredient.
+- [ ] The Mai Tai's chunk reads *"About 21% ABV …"*, and `house:embed --verify` passes.
+- [ ] Asked *"what's the strongest thing you pour?"*, Sasha names the Ti Punch and says it
+      is an estimate.
+- [ ] Asked *"something under 10%"*, Sasha names only drinks the tool returned under
+      `max_abv: 10`, and never quotes a cost.
+
+---
+
 ## Appendix — everything in one place
 
 **Endpoints** (base `http://localhost:9000`, header `X-Bar-Key`):
@@ -1843,6 +2099,8 @@ this build's static/data/manifest.json) }`
 
 **House export datasets** (checksum order): `cocktails`, `ingredients`, `recipes`,
 `bartenders`, `paths`, `tags`, `menus`, `collections`, plus `manifest.json` beside them.
+Cocktails carry `strength` (`abv` %, `shots`, `volume_oz`, caveats) and ingredients carry
+`abv` (%; `0` non-alcoholic, `null` unknown). No cost, ever.
 
 **Bartender keys:** `sasha` (default), `eddie`.
 
