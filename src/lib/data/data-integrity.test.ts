@@ -92,6 +92,13 @@ describe('cocktails', () => {
 		}
 	});
 
+	it('keeps cocktail images apart from the recipe images', () => {
+		for (const cocktail of allCocktails) {
+			expect(cocktail.imagePath).toContain('/images/cocktails/full-webp/');
+			expect(cocktail.thumbnailImagePath).toContain('/images/cocktails/thumbnail-webp/');
+		}
+	});
+
 	it('has no duplicate cocktail titles, which would make search results ambiguous', () => {
 		expect(duplicates(allCocktails.map((c) => c.title))).toEqual([]);
 	});
@@ -362,6 +369,20 @@ describe('recipes', () => {
 				Boolean(recipe.instructions) || Boolean(recipe.ingredients?.length),
 				`${recipe.slug} has neither ingredients nor instructions`
 			).toBe(true);
+		}
+	});
+
+	it('gives a recipe both image sizes or neither, kept apart from the cocktail images', () => {
+		for (const recipe of allRecipes) {
+			expect(
+				Boolean(recipe.imagePath),
+				`${recipe.slug} has only one of imagePath and thumbnailImagePath`
+			).toBe(Boolean(recipe.thumbnailImagePath));
+
+			if (recipe.imagePath) {
+				expect(recipe.imagePath).toContain('/images/recipes/full-webp/');
+				expect(recipe.thumbnailImagePath).toContain('/images/recipes/thumbnail-webp/');
+			}
 		}
 	});
 

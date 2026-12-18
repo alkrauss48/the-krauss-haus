@@ -4,6 +4,10 @@ const STONE_FRUIT_LIQUEUR: Recipe = {
 	name: 'Stone Fruit Liqueur',
 	slug: 'stone-fruit-liqueur',
 	description: 'A house liqueur with notes of ripe peach and apricot.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/stone-fruit-liqueur.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/stone-fruit-liqueur.webp',
 	ingredients: [
 		'450ml 50% ABV Vodka',
 		'250g peach, chopped, with skin',

@@ -4,6 +4,10 @@ const AQUAVIT: Recipe = {
 	name: 'Aquavit',
 	slug: 'aquavit',
 	description: 'Nordic spirit flavored with caraway, dill, and botanicals.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/aquavit.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/aquavit.webp',
 	ingredients: [
 		'9oz 40% ABV Vodka',
 		'1.25 tsp Caraway seed',

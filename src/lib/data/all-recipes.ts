@@ -31,7 +31,6 @@ import PEPPERMINT_VODKA from '$lib/data/recipes/peppermint-vodka';
 import PERSIAN_SPICE_LIQUEUR from '$lib/data/recipes/persian-spice-liqueur';
 import SPICED_TEA from '$lib/data/recipes/spiced-tea';
 import STONE_FRUIT_LIQUEUR from '$lib/data/recipes/stone-fruit-liqueur';
-import VANILLA_EXTRACT from '$lib/data/recipes/vanilla-extract';
 import CRANBERRY_CORDIAL from '$lib/data/recipes/cranberry-cordial';
 import EGGNOG from '$lib/data/recipes/eggnog';
 
@@ -66,8 +65,7 @@ export const infusions: Recipe[] = [
 	MAMA_JUANA,
 	PEPPERMINT_VODKA,
 	PERSIAN_SPICE_LIQUEUR,
-	STONE_FRUIT_LIQUEUR,
-	VANILLA_EXTRACT
+	STONE_FRUIT_LIQUEUR
 ];
 
 // Other recipes (special category for Caramel Syrup and Tom and Jerry Batter)

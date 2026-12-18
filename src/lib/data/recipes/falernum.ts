@@ -4,6 +4,10 @@ const FALERNUM: Recipe = {
 	name: 'Falernum',
 	slug: 'falernum',
 	description: 'A spiced liqueur with notes of ginger, clove, and lime.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/falernum.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/falernum.webp',
 	ingredients: [
 		'8 oz overproof rum (like Planteray OFTD)',
 		'12 limes zested (not juiced)',

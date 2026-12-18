@@ -4,6 +4,10 @@ const MAMA_JUANA: Recipe = {
 	name: 'Mama Juana',
 	slug: 'mama-juana',
 	description: 'A Dominican infusion of rum, red wine, and honey steeped over bark and spices.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/mama-juana.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/mama-juana.webp',
 	ingredients: [
 		'1 pack Don Ramon herbs and spices (750mL size)',
 		'8 oz dark rum (like Brugal Añejo)',

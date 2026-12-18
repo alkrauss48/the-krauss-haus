@@ -4,6 +4,10 @@ const CRANBERRY_CORDIAL: Recipe = {
 	name: 'Cranberry Cordial',
 	slug: 'cranberry-cordial',
 	description: 'Fresh cranberry cordial, lightly sweetened and tart.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/cranberry-cordial.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/cranberry-cordial.webp',
 	ingredients: [
 		'12oz package of cranberries',
 		'2C water',

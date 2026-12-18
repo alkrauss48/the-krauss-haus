@@ -5,6 +5,8 @@
 		"url": "/recipes/aquavit",
 		"category": "Infusions",
 		"description": "Nordic spirit flavored with caraway, dill, and botanicals.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/aquavit.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/aquavit.webp",
 		"ingredients": [
 			"9oz 40% ABV Vodka",
 			"1.25 tsp Caraway seed",
@@ -22,6 +24,8 @@
 		"url": "/recipes/caramel-syrup",
 		"category": "Syrups",
 		"description": "A thick, non-fat caramel syrup.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/caramel-syrup.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/caramel-syrup.webp",
 		"ingredients": [
 			"1/2 cup granulated sugar",
 			"1/2 cup water",
@@ -36,6 +40,8 @@
 		"url": "/recipes/caramel-vodka",
 		"category": "Infusions",
 		"description": "Vodka infused with homemade caramel syrup for a sweet, rich flavor.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/caramel-vodka.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/caramel-vodka.webp",
 		"ingredients": [
 			"3oz 40% ABV Vodka",
 			"1oz Caramel Syrup (see recipe)"
@@ -49,6 +55,8 @@
 		"url": "/recipes/cinnamon-syrup",
 		"category": "Syrups",
 		"description": "Infused with cinnamon for a warm, spicy sweetness.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/cinnamon-syrup.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/cinnamon-syrup.webp",
 		"ingredients": [
 			"1.5 cups granulated sugar",
 			"1 cup water",
@@ -63,6 +71,8 @@
 		"url": "/recipes/citron-vodka",
 		"category": "Infusions",
 		"description": "Vodka infused with lemon peel.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/citron-vodka.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/citron-vodka.webp",
 		"ingredients": [
 			"8oz 40% ABV Vodka",
 			"Peels of 1 lemon"
@@ -76,6 +86,8 @@
 		"url": "/recipes/cranberry-cordial",
 		"category": "Other",
 		"description": "Fresh cranberry cordial, lightly sweetened and tart.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/cranberry-cordial.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/cranberry-cordial.webp",
 		"ingredients": [
 			"12oz package of cranberries",
 			"2C water",
@@ -91,6 +103,8 @@
 		"url": "/recipes/creme-de-cacao",
 		"category": "Infusions",
 		"description": "A chocolate-flavored liqueur made from cacao nibs.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/creme-de-cacao.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/creme-de-cacao.webp",
 		"ingredients": [
 			"4oz (by weight) Cacao nibs",
 			"12oz 50% ABV Vodka",
@@ -106,6 +120,8 @@
 		"url": "/recipes/demerara-syrup",
 		"category": "Syrups",
 		"description": "Made with demerara sugar for a rich, molasses-like sweetness.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/demerara-syrup.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/demerara-syrup.webp",
 		"ingredients": [
 			"2 parts (by weight) demerara sugar",
 			"1 part (by weight) water"
@@ -119,6 +135,8 @@
 		"url": "/recipes/dry-curacao",
 		"category": "Infusions",
 		"description": "Bright, dry orange liqueur with subtle bitterness.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/dry-curacao.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/dry-curacao.webp",
 		"ingredients": [
 			"Peels from 4 navel oranges, unwaxed (no white pith)",
 			"Peels from 1/2 lemon, unwaxed (no white pith)",
@@ -139,6 +157,8 @@
 		"url": "/recipes/eggnog",
 		"category": "Other",
 		"description": "A rich, boozy aged eggnog with rum, cognac, and bourbon.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/eggnog.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/eggnog.webp",
 		"ingredients": [
 			"12 large egg yolks",
 			"1lb granulated sugar",
@@ -160,6 +180,8 @@
 		"url": "/recipes/falernum",
 		"category": "Infusions",
 		"description": "A spiced liqueur with notes of ginger, clove, and lime.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/falernum.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/falernum.webp",
 		"ingredients": [
 			"8 oz overproof rum (like Planteray OFTD)",
 			"12 limes zested (not juiced)",
@@ -179,6 +201,8 @@
 		"url": "/recipes/fassionola",
 		"category": "Syrups",
 		"description": "A tropical fruit syrup with a complex blend of flavors.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/fassionola.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/fassionola.webp",
 		"ingredients": [
 			"1 lb strawberries, cut in small pieces (~415g)",
 			"1 pint blueberries, lightly muddled (~318g)",
@@ -196,6 +220,8 @@
 		"url": "/recipes/grenadine",
 		"category": "Syrups",
 		"description": "A pomegranate-based syrup with a deep red color and tart sweetness.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/grenadine.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/grenadine.webp",
 		"ingredients": [
 			"1 cup pomegranate juice",
 			"1 cup granulated sugar",
@@ -211,6 +237,8 @@
 		"url": "/recipes/honey-ginger-syrup",
 		"category": "Syrups",
 		"description": "Honey syrup infused with fresh ginger for a spicy kick.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/honey-ginger-syrup.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/honey-ginger-syrup.webp",
 		"ingredients": [
 			"1/2 cup honey",
 			"1/2 cup water",
@@ -225,6 +253,8 @@
 		"url": "/recipes/honey-syrup",
 		"category": "Syrups",
 		"description": "A blend of honey and water for a floral sweetness.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/honey-syrup.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/honey-syrup.webp",
 		"ingredients": [
 			"1 part (by volume) honey",
 			"1 part (by volume) water"
@@ -238,6 +268,8 @@
 		"url": "/recipes/house-dark-berry-creme",
 		"category": "Infusions",
 		"description": "A rich berry liqueur infused with vodka, lemon peel, and Ceylon black tea.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/dark-berry-liqueur.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/dark-berry-liqueur.webp",
 		"ingredients": [
 			"250g blueberries",
 			"250g blackberries",
@@ -257,6 +289,8 @@
 		"url": "/recipes/jalapeno-tequila",
 		"category": "Infusions",
 		"description": "Tequila infused with fresh jalapeño for a spicy kick.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/jalapeno-tequila.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/jalapeno-tequila.webp",
 		"ingredients": [
 			"4oz blanco tequila",
 			"1 medium jalapeño, sliced w/ half seeds"
@@ -270,6 +304,8 @@
 		"url": "/recipes/lavender-liqueur",
 		"category": "Infusions",
 		"description": "A floral liqueur made by infusing lavender into grain alcohol.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/lavender-liqueur.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/lavender-liqueur.webp",
 		"ingredients": [
 			"5oz 40% ABV Vodka",
 			"1.5 tsp dried culinary lavender petals (or 1 tbsp fresh)",
@@ -284,6 +320,8 @@
 		"url": "/recipes/limoncello",
 		"category": "Infusions",
 		"description": "A classic Italian liqueur made from lemons.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/limoncello.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/limoncello.webp",
 		"ingredients": [
 			"Peels from 5 lemons, washed, unwaxed (no white pithe)",
 			"1C 95% ABV Grain Liquor",
@@ -299,6 +337,8 @@
 		"url": "/recipes/mama-juana",
 		"category": "Infusions",
 		"description": "A Dominican infusion of rum, red wine, and honey steeped over bark and spices.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/mama-juana.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/mama-juana.webp",
 		"ingredients": [
 			"1 pack Don Ramon herbs and spices (750mL size)",
 			"8 oz dark rum (like Brugal Añejo)",
@@ -314,6 +354,8 @@
 		"url": "/recipes/mint-syrup",
 		"category": "Syrups",
 		"description": "Simple syrup infused with fresh mint.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/mint-syrup.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/mint-syrup.webp",
 		"ingredients": [
 			"20g spearmint, including leaves and stems (bottom half of stems removed)",
 			"240g hot water (heated to 190F)",
@@ -328,6 +370,8 @@
 		"url": "/recipes/orgeat",
 		"category": "Syrups",
 		"description": "An almond-flavored syrup with notes of rose and orange blossom water.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/orgeat.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/orgeat.webp",
 		"ingredients": [
 			"2 cups unsweetened oat milk",
 			"3 cups granulated sugar",
@@ -344,6 +388,8 @@
 		"url": "/recipes/passionfruit-syrup",
 		"category": "Syrups",
 		"description": "Made from passionfruit for a tart, tropical sweetness.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/passionfruit-syrup.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/passionfruit-syrup.webp",
 		"ingredients": [
 			"1 part (by weight) passionfruit puree",
 			"2 parts (by volume) rich simple syrup"
@@ -357,6 +403,8 @@
 		"url": "/recipes/peppermint-vodka",
 		"category": "Infusions",
 		"description": "Vodka infused with peppermint candies for a festive, minty spirit.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/peppermint-vodka.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/peppermint-vodka.webp",
 		"ingredients": [
 			"4oz 40% ABV Vodka",
 			"2 hard peppermint candies (the ones with the red swirls)"
@@ -370,6 +418,8 @@
 		"url": "/recipes/persian-spice-liqueur",
 		"category": "Infusions",
 		"description": "A spiced liqueur with notes of cardamom, rose, and vanilla.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/persian-spice-liqueur.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/persian-spice-liqueur.webp",
 		"ingredients": [
 			"2.5C 40% ABV Vodka",
 			"10g edible rose petals",
@@ -387,6 +437,8 @@
 		"url": "/recipes/raspberry-syrup",
 		"category": "Syrups",
 		"description": "A bright, jammy syrup made from fresh raspberries.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/raspberry-syrup.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/raspberry-syrup.webp",
 		"ingredients": [
 			"12oz carton of raspberries",
 			"400g granulated sugar",
@@ -402,6 +454,8 @@
 		"url": "/recipes/rich-simple-syrup",
 		"category": "Syrups",
 		"description": "A 2:1 ratio of sugar to water, creating a more concentrated sweetness.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/rich-simple-syrup.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/rich-simple-syrup.webp",
 		"ingredients": [
 			"2 parts (by weight) granulated sugar",
 			"1 part (by weight) water"
@@ -415,6 +469,8 @@
 		"url": "/recipes/spiced-tea",
 		"category": "Other",
 		"description": "A simply-spiced black tea.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/spiced-tea.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/spiced-tea.webp",
 		"ingredients": [
 			"20oz hot water",
 			"5g Ceylon black tea",
@@ -430,6 +486,8 @@
 		"url": "/recipes/stone-fruit-liqueur",
 		"category": "Infusions",
 		"description": "A house liqueur with notes of ripe peach and apricot.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/stone-fruit-liqueur.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/stone-fruit-liqueur.webp",
 		"ingredients": [
 			"450ml 50% ABV Vodka",
 			"250g peach, chopped, with skin",
@@ -449,24 +507,13 @@
 		"url": "/recipes/tom-and-jerry-batter",
 		"category": "Other",
 		"description": "A batter made with egg and sugar for a rich, creamy flavor.",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/tom-and-jerry-batter.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/tom-and-jerry-batter.webp",
 		"ingredients": [
 			"6 eggs",
 			"1lb powdered sugar"
 		],
 		"instructions": "Separate eggs. Beat egg yolks, gradually adding sugar, until thick & creamy. Beat egg whites and until stiff peaks form. Combine yolks and beat until light and creamy.",
 		"notes": "You can freeze the batter and scoop it straight from the freezer."
-	},
-	{
-		"slug": "vanilla-extract",
-		"name": "Vanilla Extract",
-		"url": "/recipes/vanilla-extract",
-		"category": "Infusions",
-		"description": "Homemade vanilla extract from vodka and split vanilla beans.",
-		"ingredients": [
-			"4oz vodka",
-			"4 vanilla beans, split and scraped"
-		],
-		"instructions": "Infuse for 6 months. Strain through a coffee filter.",
-		"notes": "To make vanilla syrup or vodka, add 1 dash (1/8 teaspoon) of vanilla extract per 1/2oz of syrup or vodka."
 	}
 ]

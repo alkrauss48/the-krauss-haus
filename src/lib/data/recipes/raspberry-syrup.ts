@@ -4,6 +4,10 @@ const RASPBERRY_SYRUP: Recipe = {
 	name: 'Raspberry Syrup',
 	slug: 'raspberry-syrup',
 	description: 'A bright, jammy syrup made from fresh raspberries.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/raspberry-syrup.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/raspberry-syrup.webp',
 	ingredients: [
 		'12oz carton of raspberries',
 		'400g granulated sugar',

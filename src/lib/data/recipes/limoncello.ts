@@ -4,6 +4,10 @@ const LIMONCELLO: Recipe = {
 	name: 'Limoncello',
 	slug: 'limoncello',
 	description: 'A classic Italian liqueur made from lemons.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/limoncello.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/limoncello.webp',
 	ingredients: [
 		'Peels from 5 lemons, washed, unwaxed (no white pithe)',
 		'1C 95% ABV Grain Liquor',

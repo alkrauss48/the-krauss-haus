@@ -55,6 +55,9 @@ static/                # Static assets
 - **Tailwind-only styling** — No CSS modules or scoped styles
 - **Montserrat font**
 - **Images hosted on DigitalOcean CDN** at `personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/`
+- **Cocktail and recipe images are kept separate** — `images/cocktails/` vs `images/recipes/` on
+  the CDN, `pngs/<kind>/` and `dist/<kind>/` locally. Recipe images are optional (both or neither).
+  `npm run images:prompt[:recipe]`, `images:webp`, `images:upload`; see README "Image Generation".
 
 ## Data Model
 

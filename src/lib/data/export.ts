@@ -107,6 +107,8 @@ export interface ExportedRecipe {
 	url: string;
 	category: string | null;
 	description: string | null;
+	image_url: string | null;
+	thumbnail_url: string | null;
 	ingredients: string[];
 	instructions: string | null;
 	notes: string | null;
@@ -339,6 +341,8 @@ function buildRecipes(allRecipes: Recipe[], recipeCategories: RecipeCategory[]):
 		url: `/recipes/${recipe.slug}`,
 		category: categoryBySlug.get(recipe.slug) ?? null,
 		description: recipe.description ?? null,
+		image_url: recipe.imagePath ?? null,
+		thumbnail_url: recipe.thumbnailImagePath ?? null,
 		ingredients: recipe.ingredients ?? [],
 		instructions: recipe.instructions ?? null,
 		notes: recipe.notes ?? null

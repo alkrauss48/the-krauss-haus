@@ -64,7 +64,10 @@
 						</p>
 					</div>
 					<div class="p-8">
-						<RecipeList recipes={syrups} />
+						<RecipeList
+							recipes={syrups}
+							thumbnailClass="bg-gradient-to-br from-amber-100 to-yellow-50 border-amber-200"
+						/>
 					</div>
 				</div>
 			</section>
@@ -110,7 +113,10 @@
 						</p>
 					</div>
 					<div class="p-8">
-						<RecipeList recipes={infusions} />
+						<RecipeList
+							recipes={infusions}
+							thumbnailClass="bg-gradient-to-br from-purple-100 to-indigo-50 border-purple-200"
+						/>
 					</div>
 				</div>
 			</section>
@@ -148,7 +154,10 @@
 						</p>
 					</div>
 					<div class="p-8">
-						<RecipeList recipes={other} />
+						<RecipeList
+							recipes={other}
+							thumbnailClass="bg-gradient-to-br from-gray-100 to-slate-50 border-gray-200"
+						/>
 					</div>
 				</div>
 			</section>
