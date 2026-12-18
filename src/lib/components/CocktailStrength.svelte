@@ -82,22 +82,28 @@
 				</div>
 			{/if}
 		</dl>
-		<p class="mt-2 text-xs text-gray-500 leading-relaxed">
-			Estimated.
-			{#if strength.waterOz > 0}
-				Counts about {formatVolume(strength.waterOz)} of melted ice{strength.topperOz > 0 || topped
-					? ', with the bubbly part left undiluted'
-					: ''}.
-			{:else if cocktail.method}
-				No melted ice counted.
-			{/if}
-			{#if topped}
-				Leaves out the {list(strength.unmeasuredToppers)}, poured to taste, which makes it bigger
-				and weaker.
-			{/if}
-			{#if strength.unknownAbv.length > 0}
-				Leaves the {list(strength.unknownAbv)} out of the alcohol, as we don't know its ABV.
-			{/if}
-		</p>
+		<!-- A set volume is the house's own figure, so there's no estimate to explain. -->
+		{#if !strength.volumeSet || strength.unknownAbv.length > 0}
+			<p class="mt-2 text-xs text-gray-500 leading-relaxed">
+				{#if !strength.volumeSet}
+					Estimated.
+					{#if strength.waterOz > 0}
+						Counts about {formatVolume(strength.waterOz)} of melted ice{strength.topperOz > 0 ||
+						topped
+							? ', with the bubbly part left undiluted'
+							: ''}.
+					{:else if cocktail.method}
+						No melted ice counted.
+					{/if}
+				{/if}
+				{#if topped}
+					Leaves out the {list(strength.unmeasuredToppers)}, poured to taste, which makes it bigger
+					and weaker.
+				{/if}
+				{#if strength.unknownAbv.length > 0}
+					Leaves the {list(strength.unknownAbv)} out of the alcohol, as we don't know its ABV.
+				{/if}
+			</p>
+		{/if}
 	</div>
 {/if}

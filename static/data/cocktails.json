@@ -1715,7 +1715,7 @@
 		"slug": "canelazo",
 		"title": "Canelazo",
 		"subtitle": null,
-		"description": "Aquavit, orange, cinnamon, clove, star anise, brown sugar, hot water.",
+		"description": "Cachaça, orange, cinnamon, clove, star anise, brown sugar, hot water.",
 		"url": "/cocktails/canelazo",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/canelazo.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/canelazo.webp",
@@ -1723,15 +1723,15 @@
 		"served_in": "Mug",
 		"ice": "Hot",
 		"has_straw": false,
-		"servings": 4,
+		"servings": 5,
 		"strength": {
-			"abv": 4.2,
-			"shots": 0.7,
-			"volume_oz": 9.5,
+			"abv": 5.9,
+			"shots": 0.8,
+			"volume_oz": 8.1,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
-		"notes": "Simmer (do not boil) for 15 minutes without Aquavit. Remove from heat, strain, then add aquavit.",
+		"notes": "Simmer (do not boil) for 15 minutes without Cachaça. Remove from heat, strain, then add Cachaça. Or optionally, allow each guest to add their own Cachaça to the drink.",
 		"bartender_slug": null,
 		"ingredients": [
 			{
@@ -1740,8 +1740,8 @@
 			},
 			{
 				"kind": "ingredient",
-				"slug": "aquavit",
-				"amount": "4oz",
+				"slug": "leblon",
+				"amount": "6oz",
 				"label": null
 			},
 			{
@@ -1752,9 +1752,15 @@
 			},
 			{
 				"kind": "ingredient",
+				"slug": "lime",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
 				"slug": "cinnamon",
 				"amount": null,
-				"label": "2 cinnamon sticks"
+				"label": "3 cinnamon sticks"
 			},
 			{
 				"kind": "ingredient",
@@ -1764,7 +1770,7 @@
 			},
 			{
 				"kind": "text",
-				"text": "2 whole star anise pods"
+				"text": "1 whole star anise pod"
 			},
 			{
 				"kind": "ingredient",
@@ -8012,9 +8018,9 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 30.7,
-			"shots": 1.9,
-			"volume_oz": 3.7,
+			"abv": 35,
+			"shots": 2.1,
+			"volume_oz": 3.6,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -8024,19 +8030,19 @@
 			{
 				"kind": "ingredient",
 				"slug": "tanqueray",
-				"amount": "2oz",
+				"amount": "2.5oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
 				"slug": "dolin-vermouth-dry",
-				"amount": "1oz",
+				"amount": ".5oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
 				"slug": "orange-bitters",
-				"amount": "2 dashes",
+				"amount": "1 dash",
 				"label": null
 			},
 			{
@@ -8079,23 +8085,6 @@
 			}
 		],
 		"variations": [
-			{
-				"name": "5:1",
-				"ingredients": [
-					{
-						"kind": "ingredient",
-						"slug": "tanqueray",
-						"amount": null,
-						"label": "Increase gin to 2.5oz."
-					},
-					{
-						"kind": "ingredient",
-						"slug": "dolin-vermouth-dry",
-						"amount": null,
-						"label": "Reduce dry vermouth to .5oz."
-					}
-				]
-			},
 			{
 				"name": "Dirty",
 				"ingredients": [
@@ -8579,9 +8568,9 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 14.7,
+			"abv": 4.6,
 			"shots": 0.9,
-			"volume_oz": 3.8,
+			"volume_oz": 12,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -10597,9 +10586,9 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 11.6,
+			"abv": 5.7,
 			"shots": 1.3,
-			"volume_oz": 6.9,
+			"volume_oz": 14,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},

@@ -147,6 +147,40 @@ describe('getCocktailStrength', () => {
 		expect(strength.topperOz).toBe(0);
 	});
 
+	it('takes a set volume in place of the dilution estimate', () => {
+		const blended = cocktail({ ...daiquiri, method: CocktailMethod.Blended, volumeOz: 8 });
+		const strength = getCocktailStrength(blended);
+		expect(strength.volumeSet).toBe(true);
+		expect(strength.volumeOz).toBe(8);
+		expect(strength.alcoholOz).toBeCloseTo(0.94);
+		expect(strength.abv).toBeCloseTo((0.94 / 8) * 100);
+		expect(strength.waterOz).toBeCloseTo(8 - 3.25);
+		expect(strength.dilution).toBeCloseTo((8 - 3.25) / 3.25);
+		expect(getCocktailStrength(daiquiri).volumeSet).toBe(false);
+	});
+
+	it('reads a set volume per serving', () => {
+		const punch = cocktail({ ...daiquiri, servings: 4, volumeOz: 2 });
+		const strength = getCocktailStrength(punch);
+		expect(strength.volumeOz).toBe(2);
+		expect(strength.abv).toBeCloseTo((0.94 / 8) * 100);
+	});
+
+	it('counts a topper poured to taste as inside a set volume', () => {
+		const highball = cocktail({
+			method: CocktailMethod.Built,
+			ice: Ice.SmallCubes,
+			volumeOz: 10,
+			ingredients: [
+				{ amount: '2oz', ingredient: Ingredients.BaseSpirits.PROBITAS },
+				{ label: 'Soda water (to top)', ingredient: Ingredients.Mixers.SODA_WATER }
+			]
+		});
+		const strength = getCocktailStrength(highball);
+		expect(strength.unmeasuredToppers).toEqual([]);
+		expect(strength.abv).toBeCloseTo((0.94 / 10) * 100);
+	});
+
 	it('has no ABV when nothing measurable goes in', () => {
 		expect(getCocktailStrength(cocktail({ ingredients: ['A splash of something'] })).abv).toBe(
 			null

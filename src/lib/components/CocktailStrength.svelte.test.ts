@@ -73,6 +73,16 @@ describe('CocktailStrength', () => {
 		expect(screen.getByText(/Leaves out the soda water \(to top\)/)).toBeInTheDocument();
 	});
 
+	it('drops the estimate note for a set volume', () => {
+		render(CocktailStrength, {
+			cocktail: cocktail({ ...neat, method: CocktailMethod.Blended, volumeOz: 10 })
+		});
+		setPrefs(true, true);
+		expect(screen.getByText('10 oz')).toBeInTheDocument();
+		expect(screen.queryByText(/Estimated/)).not.toBeInTheDocument();
+		expect(screen.queryByText(/melted ice/)).not.toBeInTheDocument();
+	});
+
 	it('calls a drink with no alcohol non-alcoholic rather than 0 shots', () => {
 		const mocktail = cocktail({
 			ingredients: [{ amount: '4oz', ingredient: Ingredients.Mixers.SODA_WATER }]
