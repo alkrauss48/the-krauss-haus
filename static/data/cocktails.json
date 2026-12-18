@@ -8018,9 +8018,9 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 30.7,
-			"shots": 1.9,
-			"volume_oz": 3.7,
+			"abv": 35,
+			"shots": 2.1,
+			"volume_oz": 3.6,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -8030,19 +8030,19 @@
 			{
 				"kind": "ingredient",
 				"slug": "tanqueray",
-				"amount": "2oz",
+				"amount": "2.5oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
 				"slug": "dolin-vermouth-dry",
-				"amount": "1oz",
+				"amount": ".5oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
 				"slug": "orange-bitters",
-				"amount": "2 dashes",
+				"amount": "1 dash",
 				"label": null
 			},
 			{
@@ -8085,23 +8085,6 @@
 			}
 		],
 		"variations": [
-			{
-				"name": "5:1",
-				"ingredients": [
-					{
-						"kind": "ingredient",
-						"slug": "tanqueray",
-						"amount": null,
-						"label": "Increase gin to 2.5oz."
-					},
-					{
-						"kind": "ingredient",
-						"slug": "dolin-vermouth-dry",
-						"amount": null,
-						"label": "Reduce dry vermouth to .5oz."
-					}
-				]
-			},
 			{
 				"name": "Dirty",
 				"ingredients": [

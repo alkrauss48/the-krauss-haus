@@ -19,34 +19,20 @@ const MARTINI: Cocktail = {
 	hasStraw: false,
 	ingredients: [
 		{
-			amount: '2oz',
+			amount: '2.5oz',
 			ingredient: Ingredients.BaseSpirits.TANQUERAY
 		},
 		{
-			amount: '1oz',
+			amount: '.5oz',
 			ingredient: Ingredients.BeerAndWine.DOLIN_VERMOUTH_DRY
 		},
 		{
-			amount: '2 dashes',
+			amount: '1 dash',
 			ingredient: Ingredients.Bitters.ORANGE
 		},
 		'Garnish: 3 Olives'
 	],
 	variations: [
-		{
-			name: '5:1',
-			ingredients: [
-				{
-					label: 'Increase gin to 2.5oz.',
-					ingredient: Ingredients.BaseSpirits.TANQUERAY
-				},
-				{
-					label: 'Reduce dry vermouth to .5oz.',
-					ingredient: Ingredients.BeerAndWine.DOLIN_VERMOUTH_DRY
-				}
-			],
-			images: []
-		},
 		{
 			name: 'Dirty',
 			ingredients: ['Add .5oz of olive brine.'],
