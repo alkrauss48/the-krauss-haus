@@ -83,6 +83,10 @@ export interface CocktailStrength {
 	mixOz: number;
 	/** Melted ice, as a share of the still mix. */
 	dilution: number;
+	/**
+	 * Melted ice in one serving. With a set volume, everything that volume holds beyond the
+	 * measured pours: mostly ice, but also any fruit blended in.
+	 */
 	waterOz: number;
 	/** Carbonated ingredients: added at service, so outside the dilution. */
 	topperOz: number;
@@ -93,12 +97,15 @@ export interface CocktailStrength {
 	 * volume is a floor and the ABV a ceiling.
 	 */
 	unmeasuredToppers: string[];
+	/** The volume is the cocktail's own `volumeOz`, not an estimate. */
+	volumeSet: boolean;
 }
 
 /**
  * How strong, and how big, one serving of a cocktail's main spec is once it's mixed. Garnishes
  * and amounts that aren't a liquid measure (leaves, a whole orange) are left out; a recipe that
- * yields several servings is divided across them.
+ * yields several servings is divided across them. A cocktail with its own `volumeOz` takes that
+ * as the finished volume, in place of the dilution estimate, toppers included.
  */
 export function getCocktailStrength(cocktail: Cocktail): CocktailStrength {
 	let alcoholOz = 0;
@@ -136,9 +143,16 @@ export function getCocktailStrength(cocktail: Cocktail): CocktailStrength {
 	}
 
 	const servings = cocktail.servings ?? 1;
-	const dilution = dilutionShare(cocktail);
-	const waterOz = mixOz * dilution;
-	const totalOz = mixOz + waterOz + topperOz;
+	const volumeSet = cocktail.volumeOz !== undefined;
+	let waterOz: number;
+	let totalOz: number;
+	if (volumeSet) {
+		totalOz = cocktail.volumeOz! * servings;
+		waterOz = Math.max(0, totalOz - mixOz - topperOz);
+	} else {
+		waterOz = mixOz * dilutionShare(cocktail);
+		totalOz = mixOz + waterOz + topperOz;
+	}
 
 	return {
 		alcoholOz: alcoholOz / servings,
@@ -146,11 +160,13 @@ export function getCocktailStrength(cocktail: Cocktail): CocktailStrength {
 		abv: totalOz > 0 ? (alcoholOz / totalOz) * 100 : null,
 		volumeOz: totalOz / servings,
 		mixOz: mixOz / servings,
-		dilution,
+		dilution: mixOz > 0 ? waterOz / mixOz : 0,
 		waterOz: waterOz / servings,
 		topperOz: topperOz / servings,
 		unknownAbv,
-		unmeasuredToppers
+		// A set volume is the whole glass, so a topper poured to taste is already in it.
+		unmeasuredToppers: volumeSet ? [] : unmeasuredToppers,
+		volumeSet
 	};
 }
 

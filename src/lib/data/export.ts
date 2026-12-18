@@ -50,8 +50,9 @@ export type ExportedIngredientEntry =
 /**
  * How strong and how big one serving of a cocktail's main spec is, as the site's display
  * preferences show it (`getCocktailStrength`). Estimates, not lab figures: amounts are summed
- * against each ingredient's ABV and diluted by the drink's method and ice. Variations are not
- * measured.
+ * against each ingredient's ABV and diluted by the drink's method and ice, unless the cocktail
+ * sets its own finished volume (`volumeOz`, for blended drinks), which is used as is. Variations
+ * are not measured.
  */
 export interface ExportedStrength {
 	/** Finished ABV after dilution, as a percentage to one decimal (`18.4` is 18.4%). */

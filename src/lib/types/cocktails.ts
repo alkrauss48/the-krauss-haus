@@ -25,6 +25,12 @@ export interface Cocktail {
 	ice?: Ice;
 	hasStraw?: boolean;
 	servings?: number;
+	/**
+	 * What one serving holds once it's made, in fl oz, ice and all. Set it only when the estimate
+	 * from the spec would be wrong: a blended drink, say, whose ice is weighed out rather than
+	 * left to the usual dilution. Strength is then worked out against this volume.
+	 */
+	volumeOz?: number;
 	variations?: CocktailVariant[];
 	notes?: string;
 	tags?: Tag[];
