@@ -1,6 +1,5 @@
 import { IngredientType } from '$lib/enums/ingredientType';
 import type { IngredientCategory, Ingredient } from '$lib/types/ingredients';
-import VANILLA_EXTRACT_RECIPE from '$lib/data/recipes/vanilla-extract';
 
 const BASIL: Ingredient = {
 	title: 'Basil',
@@ -29,8 +28,7 @@ const ROSEMARY: Ingredient = {
 };
 const VANILLA_EXTRACT: Ingredient = {
 	title: 'Vanilla Extract',
-	slug: 'vanilla-extract',
-	recipe: VANILLA_EXTRACT_RECIPE
+	slug: 'vanilla-extract'
 };
 
 export const HERBS_AND_SPICES: IngredientCategory = {

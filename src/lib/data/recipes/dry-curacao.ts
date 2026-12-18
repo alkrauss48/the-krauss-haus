@@ -4,6 +4,10 @@ const DRY_CURACAO: Recipe = {
 	name: 'Dry Curaçao',
 	slug: 'dry-curacao',
 	description: 'Bright, dry orange liqueur with subtle bitterness.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/dry-curacao.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/dry-curacao.webp',
 	ingredients: [
 		'Peels from 4 navel oranges, unwaxed (no white pith)',
 		'Peels from 1/2 lemon, unwaxed (no white pith)',

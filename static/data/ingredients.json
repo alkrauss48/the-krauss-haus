@@ -1437,7 +1437,7 @@
 		"category": "Herbs & Spices",
 		"subcategory": "Default",
 		"type": "Non-Alcoholic",
-		"recipe_slug": "vanilla-extract",
+		"recipe_slug": null,
 		"abv": 0
 	},
 	{

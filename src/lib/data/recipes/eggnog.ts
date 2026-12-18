@@ -4,6 +4,10 @@ const EGGNOG: Recipe = {
 	name: 'Eggnog',
 	slug: 'eggnog',
 	description: 'A rich, boozy aged eggnog with rum, cognac, and bourbon.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/eggnog.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/eggnog.webp',
 	ingredients: [
 		'12 large egg yolks',
 		'1lb granulated sugar',

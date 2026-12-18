@@ -50,6 +50,7 @@ function recipeItems(): SearchableItem[] {
 		title: r.name,
 		description: r.description,
 		href: `/recipes/${r.slug}`,
+		imagePath: r.thumbnailImagePath || r.imagePath,
 		keywords: r.ingredients
 	}));
 }

@@ -15,6 +15,9 @@
 	<meta name="description" content={recipe.description || `Recipe for ${recipe.name}`} />
 	<meta property="og:title" content="{recipe.name} Recipe - The Krauss Haus" />
 	<meta property="og:description" content={recipe.description || `Recipe for ${recipe.name}`} />
+	{#if recipe.imagePath}
+		<meta property="og:image" content={recipe.imagePath} />
+	{/if}
 </svelte:head>
 
 <main
@@ -30,6 +33,17 @@
 				class="bg-white rounded-lg shadow-lg overflow-hidden"
 				in:fly={{ y: 20, duration: 400, delay: 400 }}
 			>
+				{#if recipe.imagePath}
+					<!-- Hero Image Section -->
+					<div class="relative h-96 bg-orange-50 bg-gradient-to-br from-amber-50 to-orange-50">
+						<img
+							src={recipe.imagePath}
+							alt={recipe.name}
+							class="w-full h-full object-contain p-8"
+						/>
+					</div>
+				{/if}
+
 				<!-- Content Section -->
 				<div class="p-8">
 					<!-- Header -->

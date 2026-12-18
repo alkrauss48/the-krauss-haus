@@ -4,6 +4,10 @@ const PERSIAN_SPICE_LIQUEUR: Recipe = {
 	name: 'Persian Spice Liqueur',
 	slug: 'persian-spice-liqueur',
 	description: 'A spiced liqueur with notes of cardamom, rose, and vanilla.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/persian-spice-liqueur.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/persian-spice-liqueur.webp',
 	ingredients: [
 		'2.5C 40% ABV Vodka',
 		'10g edible rose petals',

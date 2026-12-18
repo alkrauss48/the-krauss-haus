@@ -4,6 +4,10 @@ const ORGEAT: Recipe = {
 	name: 'Orgeat',
 	slug: 'orgeat',
 	description: 'An almond-flavored syrup with notes of rose and orange blossom water.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/orgeat.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/orgeat.webp',
 	ingredients: [
 		'2 cups unsweetened oat milk',
 		'3 cups granulated sugar',

@@ -4,6 +4,10 @@ const HOUSE_DARK_BERRY_CREME: Recipe = {
 	name: 'Dark Berry Liqueur',
 	slug: 'house-dark-berry-creme',
 	description: 'A rich berry liqueur infused with vodka, lemon peel, and Ceylon black tea.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/dark-berry-liqueur.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/dark-berry-liqueur.webp',
 	ingredients: [
 		'250g blueberries',
 		'250g blackberries',

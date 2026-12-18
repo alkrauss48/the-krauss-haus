@@ -4,6 +4,10 @@ const DEMERARA_SYRUP: Recipe = {
 	name: 'Demerara Syrup',
 	slug: 'demerara-syrup',
 	description: 'Made with demerara sugar for a rich, molasses-like sweetness.',
+	imagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/full-webp/demerara-syrup.webp',
+	thumbnailImagePath:
+		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/recipes/thumbnail-webp/demerara-syrup.webp',
 	ingredients: ['2 parts (by weight) demerara sugar', '1 part (by weight) water'],
 	instructions:
 		'Combine demerara sugar and water in a saucepan. Heat over medium heat, stirring occasionally, until sugar dissolves completely. Do not boil. Let cool and store in an airtight container in the refrigerator.',

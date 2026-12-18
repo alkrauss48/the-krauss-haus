@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /**
- * Builds a ChatGPT image-generation prompt for a single cocktail.
+ * Builds a ChatGPT image-generation prompt for a single cocktail or recipe.
  *
- * The prompt template is read from the "Image Generation" section of README.md, and the selected
- * cocktail's fully resolved data (ingredients, tags, bartender, etc.) is appended as JSON.
+ * The prompt template is read from the "Image Generation" section of README.md (its "Cocktail
+ * Prompt" or "Recipe Prompt" subsection), and the selected item's fully resolved data
+ * (ingredients, tags, bartender, recipe category, etc.) is appended as JSON.
  *
  * Usage:
- *   npm run images:prompt              # interactive, type-to-search picker
- *   npm run images:prompt -- mai-tai   # skip the picker by passing a slug/title
+ *   npm run images:prompt                       # cocktails, interactive type-to-search picker
+ *   npm run images:prompt -- mai-tai            # skip the picker by passing a slug/title
+ *   npm run images:prompt:recipe                # the same, for recipes
+ *   npm run images:prompt:recipe -- grenadine
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -16,7 +19,6 @@ import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const COCKTAILS_DIR = path.join(ROOT, 'src/lib/data/cocktails');
 const README = path.join(ROOT, 'README.md');
 const MAX_RESULTS = 10;
 
@@ -29,9 +31,35 @@ function fail(message) {
 }
 
 /**
- * Pulls the first fenced code block out of the README's "## Image Generation" section.
+ * Everything that differs between a cocktail prompt and a recipe prompt. Cocktails and recipes
+ * keep separate templates, data folders and (see scripts/images.sh) image folders throughout.
  */
-function readPromptTemplate() {
+const KINDS = {
+	cocktails: {
+		noun: 'cocktail',
+		dir: 'src/lib/data/cocktails',
+		titleField: 'title',
+		heading: 'Cocktail Prompt',
+		dataHeading: 'Cocktail Data',
+		example: 'mai-tai',
+		load: loadCocktail
+	},
+	recipes: {
+		noun: 'recipe',
+		dir: 'src/lib/data/recipes',
+		titleField: 'name',
+		heading: 'Recipe Prompt',
+		dataHeading: 'Recipe Data',
+		example: 'grenadine',
+		load: loadRecipe
+	}
+};
+
+/**
+ * Pulls the first fenced code block under the given "###" heading of the README's
+ * "## Image Generation" section.
+ */
+function readPromptTemplate(heading) {
 	const readme = fs.readFileSync(README, 'utf8');
 	const section = readme.split(/^##\s+Image Generation\s*$/m)[1];
 
@@ -39,27 +67,38 @@ function readPromptTemplate() {
 		fail('Could not find an "## Image Generation" section in README.md.');
 	}
 
-	const block = section.match(/^```[^\n]*\n([\s\S]*?)^```\s*$/m);
+	const subsection = section.split(new RegExp(`^###\\s+${heading}\\s*$`, 'm'))[1];
+
+	if (!subsection) {
+		fail(`Could not find a "### ${heading}" heading in the README's "Image Generation" section.`);
+	}
+
+	const block = subsection.match(/^```[^\n]*\n([\s\S]*?)^```\s*$/m);
 
 	if (!block) {
-		fail('Could not find a fenced prompt block in the README\'s "Image Generation" section.');
+		fail(`Could not find a fenced prompt block under the README's "### ${heading}" heading.`);
 	}
 
 	return block[1].trim();
 }
 
 /**
- * Lists every cocktail file with the title declared inside it, for searching and display.
+ * Lists every data file of a kind with the title (or recipe name) declared inside it, for
+ * searching and display.
  */
-function readCocktails() {
+function readItems(kind) {
+	const dir = path.join(ROOT, kind.dir);
+
 	return fs
-		.readdirSync(COCKTAILS_DIR)
+		.readdirSync(dir)
 		.filter((file) => file.endsWith('.ts') && !file.endsWith('.test.ts'))
 		.map((file) => {
 			const slug = file.replace(/\.ts$/, '');
-			const contents = fs.readFileSync(path.join(COCKTAILS_DIR, file), 'utf8');
+			const contents = fs.readFileSync(path.join(dir, file), 'utf8');
 			// Titles containing an apostrophe are written with double quotes, so match either.
-			const title = contents.match(/^\ttitle: (?:'([^']*)'|"([^"]*)")/m);
+			const title = contents.match(
+				new RegExp(`^\\t${kind.titleField}: (?:'([^']*)'|"([^"]*)")`, 'm')
+			);
 
 			return {
 				slug,
@@ -71,15 +110,15 @@ function readCocktails() {
 }
 
 /**
- * Scores a cocktail against a query: exact and prefix matches beat substrings, which beat
+ * Scores an item against a query: exact and prefix matches beat substrings, which beat
  * subsequence ("fuzzy") matches. Returns null when the query doesn't match at all.
  */
-function score(query, cocktail) {
+function score(query, item) {
 	const needle = query.toLowerCase();
-	const haystack = `${cocktail.title} ${cocktail.slug}`.toLowerCase();
+	const haystack = `${item.title} ${item.slug}`.toLowerCase();
 
 	if (!needle) return 0;
-	if (cocktail.title.toLowerCase() === needle || cocktail.slug === needle) return 0;
+	if (item.title.toLowerCase() === needle || item.slug === needle) return 0;
 
 	const index = haystack.indexOf(needle);
 
@@ -105,23 +144,23 @@ function score(query, cocktail) {
 	return 100 - boundaries * 10 + (cursor - start) / 100;
 }
 
-function search(cocktails, query) {
+function search(items, query) {
 	return (
-		cocktails
-			.map((cocktail) => ({ cocktail, rank: score(query, cocktail) }))
+		items
+			.map((item) => ({ item, rank: score(query, item) }))
 			.filter((result) => result.rank !== null)
 			// Equal ranks favor the shorter name, so "Mai Tai" beats "Aulani Tropical Mai Tai".
-			.sort((a, b) => a.rank - b.rank || a.cocktail.title.length - b.cocktail.title.length)
-			.map((result) => result.cocktail)
+			.sort((a, b) => a.rank - b.rank || a.item.title.length - b.item.title.length)
+			.map((result) => result.item)
 	);
 }
 
 /**
- * Type-to-search picker. Resolves with the chosen cocktail, or exits on ctrl-c / escape.
+ * Type-to-search picker. Resolves with the chosen item, or exits on ctrl-c / escape.
  */
-function pick(cocktails) {
+function pick(kind, items) {
 	if (!process.stdin.isTTY) {
-		fail('No TTY available. Pass a cocktail slug instead: npm run images:prompt -- mai-tai');
+		fail(`No TTY available. Pass a ${kind.noun} slug instead: ${command(kind)} -- ${kind.example}`);
 	}
 
 	return new Promise((resolve) => {
@@ -132,9 +171,11 @@ function pick(cocktails) {
 		const render = () => {
 			if (lines > 0) ui(`\x1b[${lines}A\x1b[0J`);
 
-			const matches = search(cocktails, query);
+			const matches = search(items, query);
 			const visible = matches.slice(0, MAX_RESULTS);
-			const out = [`\x1b[1mSearch cocktails\x1b[0m (↑/↓ to move, enter to select, esc to quit)`];
+			const out = [
+				`\x1b[1mSearch ${kind.noun}s\x1b[0m (↑/↓ to move, enter to select, esc to quit)`
+			];
 
 			out.push(`> ${query}`);
 
@@ -142,11 +183,11 @@ function pick(cocktails) {
 				out.push('  \x1b[2mno matches\x1b[0m');
 			}
 
-			visible.forEach((cocktail, index) => {
+			visible.forEach((item, index) => {
 				const marker = index === selected ? '\x1b[36m❯\x1b[0m' : ' ';
-				const title = index === selected ? `\x1b[36m${cocktail.title}\x1b[0m` : cocktail.title;
+				const title = index === selected ? `\x1b[36m${item.title}\x1b[0m` : item.title;
 
-				out.push(`${marker} ${title} \x1b[2m(${cocktail.slug})\x1b[0m`);
+				out.push(`${marker} ${title} \x1b[2m(${item.slug})\x1b[0m`);
 			});
 
 			if (matches.length > visible.length) {
@@ -166,7 +207,7 @@ function pick(cocktails) {
 		};
 
 		const onKeypress = (char, key) => {
-			const visible = search(cocktails, query).slice(0, MAX_RESULTS);
+			const visible = search(items, query).slice(0, MAX_RESULTS);
 
 			if (key.name === 'return' || key.name === 'enter') {
 				if (!visible[selected]) return;
@@ -209,11 +250,16 @@ function pick(cocktails) {
 	});
 }
 
+/** The npm script that builds prompts for a kind, for messages. */
+function command(kind) {
+	return kind.noun === 'recipe' ? 'npm run images:prompt:recipe' : 'npm run images:prompt';
+}
+
 /**
- * Loads a cocktail module through Vite so `$lib` imports, enums, and shared ingredient/tag objects
- * all resolve into a single plain object.
+ * Loads modules through Vite so `$lib` imports, enums, and shared ingredient/tag objects all
+ * resolve into plain objects.
  */
-async function loadCocktail(file) {
+async function withVite(callback) {
 	// Vite and its deps log straight to the console; keep that off stdout.
 	const log = console.log;
 	console.log = (...args) => console.error(...args);
@@ -229,9 +275,7 @@ async function loadCocktail(file) {
 		});
 
 		try {
-			const module = await server.ssrLoadModule(`/src/lib/data/cocktails/${file}`);
-
-			return module.default;
+			return await callback((id) => server.ssrLoadModule(id));
 		} finally {
 			await server.close();
 		}
@@ -240,45 +284,78 @@ async function loadCocktail(file) {
 	}
 }
 
-const cocktails = readCocktails();
-const requested = process.argv.slice(2).join(' ').trim();
-let cocktail;
-
-if (requested) {
-	cocktail = search(cocktails, requested)[0];
-
-	if (!cocktail) fail(`No cocktail matched "${requested}".`);
-} else {
-	cocktail = await pick(cocktails);
-}
-
-ui(`\nBuilding prompt for \x1b[1m${cocktail.title}\x1b[0m…\n`);
-
-const data = await loadCocktail(cocktail.file);
-
-if (!data) fail(`${cocktail.file} has no default export.`);
-
 /**
- * Drops fields that would only mislead an image generator: the CDN paths of the image we're about
- * to replace, and the UI colors attached to each tag's category.
+ * Drops the CDN paths of the image we're about to replace, which would only mislead an image
+ * generator.
  */
-function forPrompt(cocktail) {
-	const data = { ...cocktail };
+function withoutImages(record) {
+	const data = { ...record };
 
 	delete data.imagePath;
 	delete data.thumbnailImagePath;
 
-	if (data.tags) data.tags = data.tags.map((tag) => tag.label);
-
 	return data;
 }
 
-const prompt = `${readPromptTemplate()}
+async function loadCocktail(item) {
+	return withVite(async (load) => {
+		const cocktail = (await load(`/src/lib/data/cocktails/${item.file}`)).default;
 
-## Cocktail Data
+		if (!cocktail) return null;
+
+		const data = withoutImages(cocktail);
+
+		// Tags carry UI colors for their category; the label is all the illustrator needs.
+		if (data.tags) data.tags = data.tags.map((tag) => tag.label);
+
+		return data;
+	});
+}
+
+/**
+ * Recipes are loaded through the aggregator rather than their own file, so the prompt can say
+ * which category (Syrups, Infusions, Other) the recipe sits in. That steers the choice of vessel.
+ */
+async function loadRecipe(item) {
+	return withVite(async (load) => {
+		const { recipesBySlug, RECIPE_CATEGORIES } = await load('/src/lib/data/all-recipes.ts');
+		const recipe = recipesBySlug.get(item.slug);
+
+		if (!recipe) return null;
+
+		const category = RECIPE_CATEGORIES.find((c) => c.recipes.includes(recipe));
+
+		return { ...withoutImages(recipe), category: category?.label ?? null };
+	});
+}
+
+const args = process.argv.slice(2);
+// The npm scripts pass the kind first. Anything else is the search, for cocktails.
+const kind = KINDS[args[0]] ? KINDS[args.shift()] : KINDS.cocktails;
+const items = readItems(kind);
+const requested = args.join(' ').trim();
+let item;
+
+if (requested) {
+	item = search(items, requested)[0];
+
+	if (!item) fail(`No ${kind.noun} matched "${requested}".`);
+} else {
+	item = await pick(kind, items);
+}
+
+ui(`\nBuilding prompt for \x1b[1m${item.title}\x1b[0m…\n`);
+
+const data = await kind.load(item);
+
+if (!data) fail(`Could not load the ${kind.noun} in ${kind.dir}/${item.file}.`);
+
+const prompt = `${readPromptTemplate(kind.heading)}
+
+## ${kind.dataHeading}
 
 \`\`\`json
-${JSON.stringify(forPrompt(data), null, 2)}
+${JSON.stringify(data, null, 2)}
 \`\`\`
 `;
 
