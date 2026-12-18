@@ -19,6 +19,7 @@ const MISSIONARYS_DOWNFALL: Cocktail = {
 	servedIn: ServedIn.HighballGlass,
 	ice: Ice.Crushed,
 	hasStraw: true,
+	volumeOz: 12,
 	ingredients: [
 		{
 			amount: '1oz',

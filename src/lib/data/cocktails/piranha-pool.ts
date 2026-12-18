@@ -17,6 +17,7 @@ const PIRANHA_POOL: Cocktail = {
 	servedIn: ServedIn.TikiMug,
 	ice: Ice.Crushed,
 	hasStraw: true,
+	volumeOz: 14,
 	ingredients: [
 		{
 			amount: '1.5oz',

@@ -8579,9 +8579,9 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 14.7,
+			"abv": 4.6,
 			"shots": 0.9,
-			"volume_oz": 3.8,
+			"volume_oz": 12,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -10597,9 +10597,9 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 11.6,
+			"abv": 5.7,
 			"shots": 1.3,
-			"volume_oz": 6.9,
+			"volume_oz": 14,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
