@@ -45,6 +45,7 @@ import EL_DIABLO from '$lib/data/cocktails/el-diablo';
 import EL_PRESIDENTE from '$lib/data/cocktails/el-presidente';
 import ESPRESSO_MARTINI from '$lib/data/cocktails/espresso-martini';
 import FANCY_FREE from '$lib/data/cocktails/fancy-free';
+import FAST_AND_FESTIVE from '$lib/data/cocktails/fast-and-festive';
 import FERNET_CON_COCA from '$lib/data/cocktails/fernet-con-coca';
 import FORBIDDEN_FRUIT from '$lib/data/cocktails/forbidden-fruit';
 import FOREST_SPIRIT from '$lib/data/cocktails/forest-spirit';
@@ -204,6 +205,7 @@ export const allCocktails: Cocktail[] = [
 	EL_PRESIDENTE,
 	ESPRESSO_MARTINI,
 	FANCY_FREE,
+	FAST_AND_FESTIVE,
 	FERNET_CON_COCA,
 	FOXY_BABY,
 	FRENCH_75,

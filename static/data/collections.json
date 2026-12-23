@@ -77,7 +77,8 @@
 			"hex-appeal",
 			"jingle-bird",
 			"sippin-santa",
-			"yule-tide"
+			"yule-tide",
+			"fast-and-festive"
 		],
 		"groups": [
 			{
@@ -104,7 +105,8 @@
 				"cocktail_slugs": [
 					"jingle-bird",
 					"sippin-santa",
-					"yule-tide"
+					"yule-tide",
+					"fast-and-festive"
 				]
 			}
 		]

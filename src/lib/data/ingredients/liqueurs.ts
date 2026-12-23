@@ -2,6 +2,7 @@ import { IngredientType } from '$lib/enums/ingredientType';
 import type { IngredientCategory, Ingredient } from '$lib/types/ingredients';
 import CREME_DE_CACAO_RECIPE from '$lib/data/recipes/creme-de-cacao';
 import LIMONCELLO_RECIPE from '$lib/data/recipes/limoncello';
+import EGGNOG_RECIPE from '$lib/data/recipes/eggnog';
 import FALERNUM_RECIPE from '$lib/data/recipes/falernum';
 import PERSIAN_SPICE_LIQUEUR_RECIPE from '$lib/data/recipes/persian-spice-liqueur';
 import DRY_CURACAO_RECIPE from '$lib/data/recipes/dry-curacao';
@@ -155,6 +156,13 @@ const LAZZARONI: Ingredient = {
 	abv: 24,
 	costPerOz: 30 / 25
 };
+const EGGNOG: Ingredient = {
+	title: 'Eggnog',
+	slug: 'eggnog',
+	recipe: EGGNOG_RECIPE,
+	abv: 11,
+	costPerOz: 27 / 95
+};
 const FALERNUM: Ingredient = {
 	title: 'Falernum',
 	slug: 'falernum',
@@ -245,7 +253,7 @@ export const LIQUEURS: IngredientCategory = {
 		},
 		{
 			label: 'Nut & Spice',
-			ingredients: [ALLSPICE_DRAM, FALERNUM, FRANGELICO, LAZZARONI, LICOR_43, MAMA_JUANA]
+			ingredients: [ALLSPICE_DRAM, EGGNOG, FALERNUM, FRANGELICO, LAZZARONI, LICOR_43, MAMA_JUANA]
 		},
 		{
 			label: 'Floral, Coffee & Specialty',
@@ -287,6 +295,7 @@ export const INGREDIENTS = {
 
 	// Nut & Spice
 	ALLSPICE_DRAM,
+	EGGNOG,
 	FALERNUM,
 	FRANGELICO,
 	LAZZARONI,
