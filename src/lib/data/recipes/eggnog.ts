@@ -23,7 +23,7 @@ const EGGNOG: Recipe = {
 	instructions:
 		'Beat the egg yolks with the sugar and nutmeg in a large mixing bowl until the mixture lightens in color and falls off the whisk in a solid ribbon. Combine everything else in a second bowl or pitcher, then slowly beat it into the egg mixture. Store in jars in the fridge for a minimum of 2 weeks; longer is even better.',
 	notes:
-		"Serve in mugs or cups topped with a little extra nutmeg grated on top. This is originally Alton Brown's recipe, but with specific liquor bottles called out."
+		"Makes ~2.8L at 11% ABV. Serve in mugs or cups topped with a little extra nutmeg grated on top. This is originally Alton Brown's recipe, but with specific liquor bottles called out."
 };
 
 export default EGGNOG;

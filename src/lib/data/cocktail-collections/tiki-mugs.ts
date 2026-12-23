@@ -10,6 +10,7 @@ import AULANI_TROPICAL_MAI_TAI from '$lib/data/cocktails/aulani-tropical-mai-tai
 import JINGLE_BIRD from '$lib/data/cocktails/jingle-bird';
 import SIPPIN_SANTA from '$lib/data/cocktails/sippin-santa';
 import YULE_TIDE from '$lib/data/cocktails/yule-tide';
+import FAST_AND_FESTIVE from '$lib/data/cocktails/fast-and-festive';
 import MIDNIGHT_CARRIAGE from '$lib/data/cocktails/midnight-carriage';
 import HEX_APPEAL from '$lib/data/cocktails/hex-appeal';
 
@@ -42,7 +43,7 @@ const TIKI_MUGS: CocktailCollection = {
 		},
 		{
 			heading: 'Christmas',
-			cocktails: [JINGLE_BIRD, SIPPIN_SANTA, YULE_TIDE]
+			cocktails: [JINGLE_BIRD, SIPPIN_SANTA, YULE_TIDE, FAST_AND_FESTIVE]
 		}
 	]
 };

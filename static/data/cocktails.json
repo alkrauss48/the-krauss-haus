@@ -4183,6 +4183,136 @@
 		"variations": []
 	},
 	{
+		"slug": "fast-and-festive",
+		"title": "Fast and Festive",
+		"subtitle": null,
+		"description": "Homemade eggnog, spiced rum, peppermint vodka, crème de cacao, allspice dram, chocolate bitters, sea salt.",
+		"url": "/cocktails/fast-and-festive",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/fast-and-festive.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/fast-and-festive.webp",
+		"method": "Flash Blended",
+		"served_in": "Tiki Mug",
+		"ice": "Crushed",
+		"has_straw": true,
+		"servings": 3,
+		"strength": {
+			"abv": 16.7,
+			"shots": 1.4,
+			"volume_oz": 5.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
+		"notes": "Served in the 28oz Santa's Supercharged Sleigh tiki mug by Derek Yaniger from Tiki Farm.",
+		"bartender_slug": "aaron-krauss",
+		"ingredients": [
+			{
+				"kind": "ingredient",
+				"slug": "eggnog",
+				"amount": "8oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "kraken-black-spiced-rum",
+				"amount": "2oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "peppermint-vodka",
+				"amount": "1oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "creme-de-cacao",
+				"amount": "1oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "allspice-dram",
+				"amount": ".25oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "xocolatl-bitters",
+				"amount": "4 dashes",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "salt",
+				"amount": null,
+				"label": "Small pinch of sea salt"
+			},
+			{
+				"kind": "ingredient",
+				"slug": "mint",
+				"amount": null,
+				"label": "Garnish: Mint sprig"
+			},
+			{
+				"kind": "ingredient",
+				"slug": "nutmeg",
+				"amount": null,
+				"label": "Garnish: Freshly grated nutmeg"
+			},
+			{
+				"kind": "text",
+				"text": "Garnish: Candy cane"
+			}
+		],
+		"tags": [
+			{
+				"label": "Rum",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Vodka",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Original",
+				"category": "Origin"
+			},
+			{
+				"label": "Creamy",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Spiced",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Decadent",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Flash Blended",
+				"category": "Technique"
+			},
+			{
+				"label": "Tiki",
+				"category": "Style"
+			},
+			{
+				"label": "Tiki Mug",
+				"category": "Served In"
+			},
+			{
+				"label": "Exclusive Drinkware",
+				"category": "Served In"
+			},
+			{
+				"label": "Complex Prep",
+				"category": "Prep Time"
+			}
+		],
+		"variations": []
+	},
+	{
 		"slug": "fernet-con-coca",
 		"title": "Fernet con Coca",
 		"subtitle": null,
@@ -8298,7 +8428,7 @@
 		"slug": "midnight-carriage",
 		"title": "Midnight Carriage",
 		"subtitle": null,
-		"description": "Cachaça, blended rum, apple strudel liqueur, lemon, honey-ginger syrup, black walnut.",
+		"description": "Cachaça, jamaican rum, apple strudel liqueur, overproof blended rum, lemon, honey-ginger syrup, black walnut.",
 		"url": "/cocktails/midnight-carriage",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/pumpkin-buggy.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/pumpkin-buggy.webp",

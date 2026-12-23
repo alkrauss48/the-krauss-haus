@@ -9,7 +9,7 @@ import AARON_KRAUSS from '$lib/data/bartenders/aaron-krauss';
 const MIDNIGHT_CARRIAGE: Cocktail = {
 	title: 'Midnight Carriage',
 	description:
-		'Cachaça, blended rum, apple strudel liqueur, lemon, honey-ginger syrup, black walnut.',
+		'Cachaça, jamaican rum, apple strudel liqueur, overproof blended rum, lemon, honey-ginger syrup, black walnut.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/pumpkin-buggy.webp',
 	thumbnailImagePath:

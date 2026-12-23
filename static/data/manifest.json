@@ -1,8 +1,8 @@
 {
-	"generated_at": "2026-12-18T22:15:45.419Z",
+	"generated_at": "2026-12-23T21:06:16.790Z",
 	"counts": {
-		"cocktails": 156,
-		"ingredients": 135,
+		"cocktails": 157,
+		"ingredients": 136,
 		"recipes": 30,
 		"bartenders": 10,
 		"paths": 10,
@@ -11,5 +11,5 @@
 		"menus": 3,
 		"collections": 2
 	},
-	"checksum": "8da5637d17a54e6835ba5417ddb7e1ff04b2e6fee1cdb44904cdf70c20894dba"
+	"checksum": "8e3b90c536a997608ed29b1bbbc98f96956d8eee09734a3b039ee90aa316b0c8"
 }
