@@ -1,3 +1,4 @@
+import { Ice } from '$lib/enums/ice';
 import { CocktailMethod } from '$lib/enums/methods';
 import type { Cocktail } from '$lib/types/cocktails';
 import type { IngredientItem } from '$lib/types/ingredients';
@@ -13,6 +14,19 @@ import { ML_PER_FL_OZ } from '$lib/utils/spirit-dilution';
  */
 export const SHAKEN_DILUTION = 0.25;
 export const DEFAULT_DILUTION = 0.2;
+
+/**
+ * Where a batch is kept, which decides its dilution water. A freezer batch is poured straight
+ * from the bottle, so it takes all of it; a refrigerator batch still meets ice when each drink is
+ * prepared, so it takes a share and leaves the rest to that.
+ */
+export type BatchStorage = 'none' | 'refrigerator' | 'freezer';
+
+const STORAGE_DILUTION_SHARE: Record<BatchStorage, number> = {
+	none: 0,
+	refrigerator: 0.5,
+	freezer: 1
+};
 
 /** Methods that thrash the drink against ice, and so take the heavier dilution. */
 const SHAKEN_LIKE_METHODS = new Set<CocktailMethod>([
@@ -48,6 +62,7 @@ export interface Batch {
 	other: BatchOther[];
 	batchOz: number;
 	batchMl: number;
+	/** The water added, as a share of the batch: 0 when it isn't diluted. */
 	dilutionPct: number;
 	waterOz: number;
 	waterMl: number;
@@ -62,8 +77,15 @@ export interface Batch {
 	servedMl: number;
 }
 
+/** Full dilution for a drink. A hot drink never meets ice, so it takes none. */
 export function dilutionFor(cocktail: Cocktail): number {
+	if (cocktail.ice === Ice.Hot) return 0;
 	return isShakenLike(cocktail) ? SHAKEN_DILUTION : DEFAULT_DILUTION;
+}
+
+/** The share of water to add to a batch, given where it's kept. */
+export function batchDilutionFor(cocktail: Cocktail, storage: BatchStorage): number {
+	return dilutionFor(cocktail) * STORAGE_DILUTION_SHARE[storage];
 }
 
 export function isShakenLike(cocktail: Cocktail): boolean {
@@ -147,7 +169,7 @@ function toLiquid(item: IngredientItem, name: string, factor: number): BatchLiqu
 export function buildBatch(
 	cocktail: Cocktail,
 	servings: number,
-	options: { freezerDilution?: boolean } = {}
+	options: { storage?: BatchStorage } = {}
 ): Batch {
 	const factor = servings / (cocktail.servings ?? 1);
 	const liquids: BatchLiquid[] = [];
@@ -186,10 +208,9 @@ export function buildBatch(
 
 	const batchOz = liquids.reduce((sum, line) => sum + line.totalOz, 0);
 	const batchMl = liquids.reduce((sum, line) => sum + line.totalMl, 0);
-	const dilutionPct = dilutionFor(cocktail);
-	const waterShare = options.freezerDilution ? dilutionPct : 0;
-	const waterOz = batchOz * waterShare;
-	const waterMl = batchMl * waterShare;
+	const dilutionPct = batchDilutionFor(cocktail, options.storage ?? 'none');
+	const waterOz = batchOz * dilutionPct;
+	const waterMl = batchMl * dilutionPct;
 	const totalOz = batchOz + waterOz;
 	const totalMl = batchMl + waterMl;
 	const toppersOz = toppers.reduce((sum, line) => sum + line.totalOz, 0);

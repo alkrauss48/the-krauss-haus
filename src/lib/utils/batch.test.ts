@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { Ice } from '$lib/enums/ice';
 import { CocktailMethod } from '$lib/enums/methods';
 import { Ingredients } from '$lib/data/all-ingredients';
 import type { Cocktail } from '$lib/types/cocktails';
@@ -50,7 +51,7 @@ describe('buildBatch', () => {
 	});
 
 	it('adds 25% water to a shaken freezer batch', () => {
-		const batch = buildBatch(daiquiri, 10, { freezerDilution: true });
+		const batch = buildBatch(daiquiri, 10, { storage: 'freezer' });
 		expect(batch.dilutionPct).toBe(0.25);
 		expect(batch.waterOz).toBeCloseTo(8.125);
 		expect(batch.totalOz).toBeCloseTo(40.625);
@@ -59,19 +60,37 @@ describe('buildBatch', () => {
 	it('adds 25% water to a flash-blended or fully blended freezer batch', () => {
 		for (const method of [CocktailMethod.FlashBlended, CocktailMethod.Blended]) {
 			const blended = cocktail({ ...daiquiri, method });
-			expect(buildBatch(blended, 10, { freezerDilution: true }).dilutionPct, method).toBe(0.25);
+			expect(buildBatch(blended, 10, { storage: 'freezer' }).dilutionPct, method).toBe(0.25);
 		}
 	});
 
 	it('adds 20% water to anything that is not shaken or blended', () => {
 		const stirred = cocktail({ ...daiquiri, method: CocktailMethod.Stirred });
-		const batch = buildBatch(stirred, 10, { freezerDilution: true });
+		const batch = buildBatch(stirred, 10, { storage: 'freezer' });
 		expect(batch.dilutionPct).toBe(0.2);
 		expect(batch.waterOz).toBeCloseTo(6.5);
 	});
 
+	it('adds half the freezer water to a refrigerator batch', () => {
+		const shaken = buildBatch(daiquiri, 10, { storage: 'refrigerator' });
+		expect(shaken.dilutionPct).toBe(0.125);
+		expect(shaken.waterOz).toBeCloseTo(32.5 / 8);
+
+		const stirred = cocktail({ ...daiquiri, method: CocktailMethod.Stirred });
+		expect(buildBatch(stirred, 10, { storage: 'refrigerator' }).dilutionPct).toBe(0.1);
+	});
+
+	it('never adds water to a hot drink', () => {
+		const hot = cocktail({ ...daiquiri, method: CocktailMethod.Built, ice: Ice.Hot });
+		for (const storage of ['refrigerator', 'freezer'] as const) {
+			const batch = buildBatch(hot, 10, { storage });
+			expect(batch.waterOz, storage).toBe(0);
+			expect(batch.totalOz, storage).toBe(batch.batchOz);
+		}
+	});
+
 	it('keeps carbonated toppers out of the batch and its dilution', () => {
-		const batch = buildBatch(highball, 4, { freezerDilution: true });
+		const batch = buildBatch(highball, 4, { storage: 'freezer' });
 
 		expect(batch.toppers).toHaveLength(1);
 		expect(batch.toppers[0]).toMatchObject({ name: 'Ginger Beer', totalOz: 16 });
@@ -81,7 +100,7 @@ describe('buildBatch', () => {
 	});
 
 	it('totals the batch, its water and the toppers poured at service', () => {
-		const batch = buildBatch(highball, 4, { freezerDilution: true });
+		const batch = buildBatch(highball, 4, { storage: 'freezer' });
 		expect(batch.toppersOz).toBe(16);
 		expect(batch.servedOz).toBeCloseTo(28);
 		expect(buildBatch(daiquiri, 10).toppersOz).toBe(0);
@@ -108,7 +127,7 @@ describe('buildBatch', () => {
 				{ amount: '2oz', ingredient: Ingredients.BaseSpirits.CORUBA }
 			]
 		});
-		const batch = buildBatch(mulled, 8, { freezerDilution: true });
+		const batch = buildBatch(mulled, 8, { storage: 'freezer' });
 		expect(batch.liquids[0].totalMl).toBe(1500);
 		expect(batch.liquids[0].totalOz).toBeCloseTo(1500 / 29.575);
 		expect(batch.batchMl).toBeCloseTo(1500 + 4 * 29.575);

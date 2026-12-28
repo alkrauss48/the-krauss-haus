@@ -1,6 +1,13 @@
 <script lang="ts">
 	import type { Cocktail } from '$lib/types/cocktails';
-	import { buildBatch, dilutionFor, formatNumber, isShakenLike } from '$lib/utils/batch';
+	import {
+		batchDilutionFor,
+		buildBatch,
+		dilutionFor,
+		formatNumber,
+		isShakenLike,
+		type BatchStorage
+	} from '$lib/utils/batch';
 
 	let { cocktail }: { cocktail: Cocktail } = $props();
 
@@ -8,7 +15,7 @@
 	const MAX_SERVINGS = 500;
 
 	let servingsInput = $state<number | null>(8);
-	let freezerDilution = $state(false);
+	let storage = $state<BatchStorage>('none');
 
 	// An empty or out-of-range box keeps the last sensible count rather than blanking the table.
 	let servings = $derived(
@@ -16,10 +23,28 @@
 			? Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, Math.round(servingsInput)))
 			: MIN_SERVINGS
 	);
-	let batch = $derived(buildBatch(cocktail, servings, { freezerDilution }));
-	let dilutionLabel = $derived(
-		`+${Math.round(dilutionFor(cocktail) * 100)}%${isShakenLike(cocktail) ? `, ${cocktail.method!.toLowerCase()}` : ''}`
-	);
+	let batch = $derived(buildBatch(cocktail, servings, { storage }));
+
+	// A hot drink never meets ice, so there's no dilution to offer.
+	let canDilute = $derived(dilutionFor(cocktail) > 0);
+	let diluted = $derived(batch.dilutionPct > 0);
+	let methodNote = $derived(isShakenLike(cocktail) ? `, ${cocktail.method!.toLowerCase()}` : '');
+	const percent = (share: number) => `${formatNumber(share * 100)}%`;
+	const dilutionLabel = (kept: BatchStorage) =>
+		`+${percent(batchDilutionFor(cocktail, kept))}${methodNote}`;
+
+	let storageOptions = $derived<{ value: BatchStorage; label: string }[]>([
+		{ value: 'none', label: 'None' },
+		{ value: 'refrigerator', label: `Refrigerator batch (${dilutionLabel('refrigerator')})` },
+		{ value: 'freezer', label: `Freezer batch (${dilutionLabel('freezer')})` }
+	]);
+
+	const storageHelp: Record<BatchStorage, string> = {
+		none: 'No water added. Shake, stir or build each drink with ice as usual.',
+		refrigerator:
+			'Half the water of a freezer batch, because each drink should still be shaken, stirred or poured over ice when you prepare it, which dilutes it the rest of the way.',
+		freezer: 'Fully diluted, so it can be poured straight from the pitcher.'
+	};
 
 	// A punch's spec is for the whole recipe, not one drink.
 	let recipeYield = $derived(cocktail.servings && cocktail.servings > 1 ? cocktail.servings : null);
@@ -28,9 +53,7 @@
 
 	// What "Total with service additions" adds up, and which toppers it can't measure ("Top with soda").
 	let servedNote = $derived.by(() => {
-		const parts = freezerDilution
-			? 'The batch, its water and the toppers'
-			: 'The batch and the toppers';
+		const parts = diluted ? 'The batch, its water and the toppers' : 'The batch and the toppers';
 		const unmeasured = batch.toppers.filter((line) => line.totalOz === 0).map((line) => line.name);
 		if (unmeasured.length === 0) return `${parts}, poured together.`;
 		const verb = unmeasured.length === 1 ? 'has' : 'have';
@@ -58,11 +81,32 @@
 				class="w-28 px-3 py-2 rounded-lg border border-gray-200 text-base focus:outline-none focus:border-amber-400"
 			/>
 		</div>
-		<label class="flex items-center gap-2 text-sm text-gray-700 sm:pb-2.5 cursor-pointer">
-			<input type="checkbox" bind:checked={freezerDilution} class="w-4 h-4 accent-amber-600" />
-			Add dilution for a freezer batch ({dilutionLabel})
-		</label>
 	</div>
+
+	{#if canDilute}
+		<fieldset aria-describedby="batch-dilution-help">
+			<legend class="text-sm font-medium text-gray-700 mb-2">Add dilution</legend>
+			<div class="flex flex-col sm:flex-row sm:flex-wrap gap-x-5 gap-y-2">
+				{#each storageOptions as option (option.value)}
+					<label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
+						<input
+							type="radio"
+							name="batch-storage"
+							value={option.value}
+							bind:group={storage}
+							class="w-4 h-4 accent-amber-600"
+						/>
+						{option.label}
+					</label>
+				{/each}
+			</div>
+			<p id="batch-dilution-help" class="text-xs text-gray-500 mt-2" aria-live="polite">
+				{storageHelp[storage]}
+			</p>
+		</fieldset>
+	{:else}
+		<p class="text-xs text-gray-500">Served hot, so there's no dilution water to add.</p>
+	{/if}
 
 	<div class="overflow-x-auto">
 		<table class="w-full text-sm">
@@ -95,10 +139,10 @@
 					<td class="pt-3 px-3 text-right whitespace-nowrap">{oz(batch.batchOz)}</td>
 					<td class="pt-3 pl-3 text-right whitespace-nowrap">{ml(batch.batchMl)}</td>
 				</tr>
-				{#if freezerDilution}
+				{#if diluted}
 					<tr class="text-blue-800" data-testid="batch-water">
 						<td class="pt-1 pr-3" colspan="2">
-							Water ({Math.round(batch.dilutionPct * 100)}% dilution)
+							Water ({percent(batch.dilutionPct)} dilution)
 						</td>
 						<td class="pt-1 px-3 text-right whitespace-nowrap">{oz(batch.waterOz)}</td>
 						<td class="pt-1 pl-3 text-right whitespace-nowrap">{ml(batch.waterMl)}</td>
