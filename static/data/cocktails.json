@@ -807,8 +807,10 @@
 				"label": null
 			},
 			{
-				"kind": "text",
-				"text": "3.5oz Purified Water"
+				"kind": "ingredient",
+				"slug": "water",
+				"amount": "3.5oz",
+				"label": null
 			},
 			{
 				"kind": "ingredient",
@@ -1735,8 +1737,10 @@
 		"bartender_slug": null,
 		"ingredients": [
 			{
-				"kind": "text",
-				"text": "4 cups water"
+				"kind": "ingredient",
+				"slug": "water",
+				"amount": "4 cups",
+				"label": null
 			},
 			{
 				"kind": "ingredient",
@@ -5662,8 +5666,10 @@
 				"label": null
 			},
 			{
-				"kind": "text",
-				"text": "3oz Hot water"
+				"kind": "ingredient",
+				"slug": "water",
+				"amount": "3oz",
+				"label": "3oz Hot water"
 			},
 			{
 				"kind": "ingredient",
@@ -13952,8 +13958,10 @@
 				"label": null
 			},
 			{
-				"kind": "text",
-				"text": "5oz Hot water"
+				"kind": "ingredient",
+				"slug": "water",
+				"amount": "5oz",
+				"label": "5oz Hot water"
 			},
 			{
 				"kind": "ingredient",

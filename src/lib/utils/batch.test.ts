@@ -158,6 +158,32 @@ describe('buildBatch', () => {
 			{ name: 'Pinch of salt', perDrink: null, total: null }
 		]);
 	});
+
+	it('batches water with the other liquids, without repeating its amount in the name', () => {
+		const toddy = cocktail({
+			method: CocktailMethod.Built,
+			ice: Ice.Hot,
+			ingredients: [
+				{ amount: '2oz', ingredient: Ingredients.BaseSpirits.CORUBA },
+				{ amount: '5oz', label: '5oz Hot water', ingredient: Ingredients.Other.WATER }
+			]
+		});
+		const batch = buildBatch(toddy, 4);
+		expect(batch.liquids[1]).toMatchObject({ name: 'Hot water', perDrink: '5oz', totalOz: 20 });
+		expect(batch.batchOz).toBe(28);
+	});
+
+	it('measures water written in cups', () => {
+		const punch = cocktail({
+			servings: 5,
+			ingredients: [{ amount: '4 cups', ingredient: Ingredients.Other.WATER }]
+		});
+		expect(buildBatch(punch, 10).liquids[0]).toMatchObject({
+			name: 'Water',
+			totalOz: 64,
+			totalCount: '8 cups'
+		});
+	});
 });
 
 describe('canBatch', () => {

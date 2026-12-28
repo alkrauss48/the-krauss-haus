@@ -144,6 +144,16 @@ export function parseMl(amount: string): number | null {
 	return match ? parseFloat(match[1]) : null;
 }
 
+/**
+ * A label is what the guest reads on the page, so it names the line here too. One that repeats the
+ * amount (`5oz Hot water`) drops it, since the amount has its own column.
+ */
+function lineName(item: IngredientItem): string {
+	const { amount, label } = item;
+	if (amount && label?.startsWith(`${amount} `)) return label.slice(amount.length).trim();
+	return getIngredientDisplayName(item);
+}
+
 function toLiquid(item: IngredientItem, name: string, factor: number): BatchLiquid | null {
 	const amount = item.amount ?? '';
 	const perDrinkOz = parseAmountToOz(amount);
@@ -179,8 +189,7 @@ export function buildBatch(
 	for (const item of cocktail.ingredients ?? []) {
 		if (typeof item === 'string' || !item.ingredient || isGarnish(item)) continue;
 
-		// A label is what the guest reads on the page, so it names the line here too.
-		const name = item.label ?? getIngredientDisplayName(item);
+		const name = lineName(item);
 
 		if (item.ingredient.carbonated) {
 			toppers.push(

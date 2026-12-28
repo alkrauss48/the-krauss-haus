@@ -57,8 +57,6 @@ export function ingredientAbv(ingredient: Ingredient): number | null {
 function amountToOz(amount: string): number {
 	const ml = parseMl(amount);
 	if (ml !== null) return ml / ML_PER_FL_OZ;
-	const cups = amount.match(/^\s*([\d.]+)\s*(?:c|cups?)\b/i);
-	if (cups) return parseFloat(cups[1]) * 8;
 	return parseAmountToOz(amount);
 }
 

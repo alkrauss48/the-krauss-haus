@@ -30,7 +30,11 @@ const TOM_AND_JERRY: Cocktail = {
 			amount: '2 tbsp',
 			ingredient: Ingredients.Other.TOM_AND_JERRY_BATTER
 		},
-		'5oz Hot water',
+		{
+			amount: '5oz',
+			label: '5oz Hot water',
+			ingredient: Ingredients.Other.WATER
+		},
 		{
 			label: 'Garnish: Freshly grated nutmeg',
 			ingredient: Ingredients.HerbsAndSpices.NUTMEG

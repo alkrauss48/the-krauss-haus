@@ -62,6 +62,10 @@ const TOM_AND_JERRY_BATTER: Ingredient = {
 	recipe: TOM_AND_JERRY_BATTER_RECIPE,
 	costPerOz: 0.35
 };
+const WATER: Ingredient = {
+	title: 'Water',
+	slug: 'water'
+};
 
 export const OTHER: IngredientCategory = {
 	label: 'Other',
@@ -82,7 +86,8 @@ export const OTHER: IngredientCategory = {
 				SALT,
 				STRAWBERRY,
 				SUGAR,
-				TOM_AND_JERRY_BATTER
+				TOM_AND_JERRY_BATTER,
+				WATER
 			]
 		}
 	]
@@ -100,5 +105,6 @@ export const INGREDIENTS = {
 	SALT,
 	STRAWBERRY,
 	SUGAR,
-	TOM_AND_JERRY_BATTER
+	TOM_AND_JERRY_BATTER,
+	WATER
 };

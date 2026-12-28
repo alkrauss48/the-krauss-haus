@@ -1463,6 +1463,17 @@
 		"abv": 40
 	},
 	{
+		"slug": "water",
+		"title": "Water",
+		"url": "/ingredients",
+		"group": null,
+		"category": "Other",
+		"subcategory": "Default",
+		"type": "Non-Alcoholic",
+		"recipe_slug": null,
+		"abv": 0
+	},
+	{
 		"slug": "wray-and-nephew",
 		"title": "Wray and Nephew",
 		"url": "/ingredients",

@@ -32,7 +32,11 @@ const HIGHLAND_COFFEE: Cocktail = {
 			amount: '.75oz',
 			ingredient: Ingredients.Syrups.DEMERARA_SYRUP
 		},
-		'3oz Hot water',
+		{
+			amount: '3oz',
+			label: '3oz Hot water',
+			ingredient: Ingredients.Other.WATER
+		},
 		{
 			label: 'Top with lightly whipped heavy cream',
 			ingredient: Ingredients.Other.HEAVY_CREAM

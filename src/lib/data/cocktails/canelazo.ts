@@ -19,7 +19,10 @@ const CANELAZO: Cocktail = {
 	hasStraw: false,
 	servings: 5,
 	ingredients: [
-		'4 cups water',
+		{
+			amount: '4 cups',
+			ingredient: Ingredients.Other.WATER
+		},
 		{
 			amount: '6oz',
 			ingredient: Ingredients.BaseSpirits.LEBLON

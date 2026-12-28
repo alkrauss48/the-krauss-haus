@@ -63,6 +63,12 @@ describe('parseAmountToOz', () => {
 		expect(parseAmountToOz('2 tbsp')).toBe(1);
 	});
 
+	it('converts cups at 8 oz', () => {
+		expect(parseAmountToOz('1 cup')).toBe(8);
+		expect(parseAmountToOz('4 cups')).toBe(32);
+		expect(parseAmountToOz('2C')).toBe(16);
+	});
+
 	it('converts ml at 30 per oz, case-insensitively', () => {
 		// Batched recipes are written as both "750ml" and "750mL".
 		expect(parseAmountToOz('750ml')).toBe(25);

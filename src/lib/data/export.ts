@@ -39,7 +39,7 @@ export type DatasetName = (typeof DATASET_NAMES)[number];
 
 /**
  * `(string | IngredientItem)[]` is a real union in the source data — `'Garnish: 3 Olives'` and
- * `'4 cups water'` sit beside measured pours — so the export tags each entry and keeps the order
+ * `'1 whole star anise pod'` sit beside measured pours — so the export tags each entry and keeps the order
  * rather than collapsing the two. Flattening the free text into an ingredient would invent a
  * catalog member the site does not have.
  */
