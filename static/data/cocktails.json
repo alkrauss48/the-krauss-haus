@@ -15048,7 +15048,7 @@
 		"slug": "wray-and-ting",
 		"title": "Wray and Ting",
 		"subtitle": null,
-		"description": "Overproof jamaican rum, grapefruit, rich simple, soda water, salt.",
+		"description": "Overproof jamaican rum, grapefruit, lime, rich simple, soda water, salt.",
 		"url": "/cocktails/wray-and-ting",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/wray-and-ting.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/wray-and-ting.webp",
@@ -15058,9 +15058,9 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 15.5,
+			"abv": 12.1,
 			"shots": 1.6,
-			"volume_oz": 6.1,
+			"volume_oz": 7.8,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -15076,7 +15076,13 @@
 			{
 				"kind": "ingredient",
 				"slug": "grapefruit",
-				"amount": "1oz",
+				"amount": "1.5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "lime",
+				"amount": ".5oz",
 				"label": null
 			},
 			{
@@ -15088,7 +15094,7 @@
 			{
 				"kind": "ingredient",
 				"slug": "soda-water",
-				"amount": "2.5oz",
+				"amount": "3oz",
 				"label": null
 			},
 			{

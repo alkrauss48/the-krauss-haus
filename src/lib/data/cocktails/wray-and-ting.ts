@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const WRAY_AND_TING: Cocktail = {
 	title: 'Wray and Ting',
-	description: 'Overproof jamaican rum, grapefruit, rich simple, soda water, salt.',
+	description: 'Overproof jamaican rum, grapefruit, lime, rich simple, soda water, salt.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/wray-and-ting.webp',
 	thumbnailImagePath:
@@ -23,15 +23,19 @@ const WRAY_AND_TING: Cocktail = {
 			ingredient: Ingredients.BaseSpirits.WRAY_AND_NEPHEW
 		},
 		{
-			amount: '1oz',
+			amount: '1.5oz',
 			ingredient: Ingredients.Citrus.GRAPEFRUIT
+		},
+		{
+			amount: '.5oz',
+			ingredient: Ingredients.Citrus.LIME
 		},
 		{
 			amount: '.5oz',
 			ingredient: Ingredients.Syrups.RICH_SIMPLE_SYRUP
 		},
 		{
-			amount: '2.5oz',
+			amount: '3oz',
 			ingredient: Ingredients.Mixers.SODA_WATER
 		},
 		{
