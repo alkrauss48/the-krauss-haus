@@ -17,6 +17,8 @@
 	import { formatVariantIngredients } from '$lib/utils/ingredients';
 	import { fuzzyScore, fuzzyTarget, tokenize } from '$lib/utils/fuzzy';
 	import { getDisplayCost, getDisplayCostPerOz, formatCost } from '$lib/utils/cost';
+	import { writeTableView } from '$lib/utils/table-view';
+	import type { CostUnit, SortDirection, SortKey } from '$lib/utils/table-view';
 	import { displayPrefs, showCost } from '$lib/stores/displayPrefs';
 	import type { DisplayPref } from '$lib/stores/displayPrefs';
 	import {
@@ -35,14 +37,15 @@
 	export let initialSelectedTags: Tag[] = [];
 	export let initialSelectedIngredients: Ingredient[] = [];
 	export let initialLogicMode: LogicMode = 'AND';
+	export let initialSort: SortKey | null = null;
+	export let initialSortDirection: SortDirection = 'asc';
+	export let initialCostUnit: CostUnit = 'cocktail';
 
 	let searchTerm = initialSearchTerm;
 	let selectedTags: Tag[] = initialSelectedTags;
 	let selectedIngredients: Ingredient[] = initialSelectedIngredients;
 	let logicMode: LogicMode = initialLogicMode;
 	let isFilterSidebarOpen = false;
-	type SortKey = 'abv' | 'shots' | 'volume' | 'cost';
-	type SortDirection = 'asc' | 'desc';
 
 	interface MetricColumn {
 		key: SortKey;
@@ -125,12 +128,18 @@
 		}
 	}
 
-	let sortColumn: SortKey | null = null;
-	let sortDirection: SortDirection = 'asc';
-	let costUnit: 'cocktail' | 'oz' = 'cocktail';
+	let sortColumn: SortKey | null = initialSort;
+	let sortDirection: SortDirection = initialSortDirection;
+	let costUnit: CostUnit = initialCostUnit;
 
 	function flipDirection(): void {
 		sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+		updateViewURL();
+	}
+
+	function setCostUnit(unit: CostUnit): void {
+		costUnit = unit;
+		updateViewURL();
 	}
 
 	function toggleSort(key: SortKey): void {
@@ -139,6 +148,7 @@
 		} else {
 			sortColumn = key;
 			sortDirection = 'asc';
+			updateViewURL();
 		}
 	}
 
@@ -153,6 +163,7 @@
 		costUnit = value === COST_PER_OZ ? 'oz' : 'cocktail';
 		sortColumn = value === COST_PER_OZ ? 'cost' : value ? (value as SortKey) : null;
 		sortDirection = 'asc';
+		updateViewURL();
 	}
 
 	$: visibleColumns = METRIC_COLUMNS.filter((column) => $displayPrefs[column.pref]);
@@ -280,16 +291,26 @@
 		return categoryLabel.toLowerCase().replace(/&/g, 'and').replace(/\s+/g, '-');
 	}
 
-	function updateURL(): void {
-		if (!showFilters) return;
-
-		const url = new URL($page.url);
-
+	/**
+	 * updateViewURL() changes the address bar behind SvelteKit's back, so $page.url can be out of
+	 * date on these params: every URL update has to write them all again.
+	 */
+	function writeViewParams(url: URL): void {
 		if (searchTerm.trim()) {
 			url.searchParams.set('search', searchTerm.trim());
 		} else {
 			url.searchParams.delete('search');
 		}
+
+		writeTableView(url.searchParams, { sort: sortColumn, direction: sortDirection, costUnit });
+	}
+
+	function updateURL(): void {
+		if (!showFilters) return;
+
+		const url = new URL($page.url);
+
+		writeViewParams(url);
 
 		allTagCategories.forEach((category) => {
 			const categoryKey = categoryToUrlKey(category.label);
@@ -350,23 +371,16 @@
 		});
 	}
 
-	function updateSearchURL(): void {
+	/** For changes that only rearrange what's loaded, so there's no navigation to run. */
+	function updateViewURL(): void {
 		if (!browser || !showSearch) return;
 
 		const url = new URL($page.url);
-		if (searchTerm.trim()) {
-			url.searchParams.set('search', searchTerm.trim());
-		} else {
-			url.searchParams.delete('search');
-		}
+		writeViewParams(url);
 
 		const newUrl = `${url.pathname}${url.search}`;
 		const currentState = window.history.state || {};
 		window.history.replaceState(currentState, '', newUrl);
-	}
-
-	function handleSearchInput(): void {
-		updateSearchURL();
 	}
 </script>
 
@@ -386,7 +400,7 @@
 								id="cocktail-search"
 								type="text"
 								bind:value={searchTerm}
-								on:input={handleSearchInput}
+								on:input={updateViewURL}
 								placeholder="Search by name or description..."
 								class="w-full px-4 py-3 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent bg-white shadow-sm"
 							/>
@@ -554,7 +568,7 @@
 				? 'bg-green-700 text-white'
 				: 'bg-white text-gray-600 hover:bg-gray-100'}"
 			aria-pressed={costUnit === 'cocktail'}
-			on:click={() => (costUnit = 'cocktail')}
+			on:click={() => setCostUnit('cocktail')}
 		>
 			cocktail
 		</button>
@@ -564,7 +578,7 @@
 				? 'bg-green-700 text-white'
 				: 'bg-white text-gray-600 hover:bg-gray-100'}"
 			aria-pressed={costUnit === 'oz'}
-			on:click={() => (costUnit = 'oz')}
+			on:click={() => setCostUnit('oz')}
 		>
 			oz
 		</button>

@@ -278,5 +278,47 @@ describe('CocktailsTable', () => {
 			await tick();
 			expect(visibleTitles()).toEqual(['Mai Tai', 'Strong', 'Mild']);
 		});
+
+		it('starts from the sort and cost unit supplied by the URL', () => {
+			displayPrefs.set('volume', true);
+			displayPrefs.set('cost', true);
+			render(CocktailsTable, {
+				cocktails: [UNKNOWN, STRONG, MILD],
+				initialSort: 'volume',
+				initialSortDirection: 'desc',
+				initialCostUnit: 'oz'
+			});
+			expect(visibleTitles()).toEqual(['Mild', 'Strong', 'Mai Tai']);
+			expect(screen.getByRole('button', { name: 'oz' })).toHaveAttribute('aria-pressed', 'true');
+		});
+
+		it('keeps the sort, cost unit and search together in the URL', async () => {
+			window.history.replaceState({}, '', '/cocktails');
+			displayPrefs.set('cost', true);
+			renderMetricTable();
+
+			const header = screen.getByRole('button', { name: /^Cost/ });
+			await fireEvent.click(header);
+			expect(window.location.search).toBe('?sort=cost');
+			await fireEvent.click(header);
+			expect(window.location.search).toBe('?sort=cost&order=desc');
+			await fireEvent.click(screen.getByRole('button', { name: 'oz' }));
+			expect(window.location.search).toBe('?sort=cost&order=desc&cost=oz');
+			await search('strong');
+			expect(window.location.search).toBe('?search=strong&sort=cost&order=desc&cost=oz');
+
+			await fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'cost-oz' } });
+			expect(window.location.search).toBe('?search=strong&sort=cost&cost=oz');
+			await fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: '' } });
+			expect(window.location.search).toBe('?search=strong');
+		});
+
+		it('leaves the URL alone when embedded without a search box', async () => {
+			window.history.replaceState({}, '', '/bartenders/eddie');
+			displayPrefs.set('cost', true);
+			render(CocktailsTable, { cocktails: COCKTAILS, showSearch: false, showFilters: false });
+			await fireEvent.click(screen.getByRole('button', { name: /^Cost/ }));
+			expect(window.location.search).toBe('');
+		});
 	});
 });

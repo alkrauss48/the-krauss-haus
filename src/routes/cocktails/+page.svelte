@@ -34,6 +34,9 @@
 				initialSelectedTags={data.selectedTags}
 				initialSelectedIngredients={data.selectedIngredients}
 				initialLogicMode={data.logicMode}
+				initialSort={data.tableView.sort}
+				initialSortDirection={data.tableView.direction}
+				initialCostUnit={data.tableView.costUnit}
 			/>
 		</div>
 	</div>
