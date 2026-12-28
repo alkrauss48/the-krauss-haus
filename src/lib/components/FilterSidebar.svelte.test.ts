@@ -93,4 +93,21 @@ describe('FilterSidebar', () => {
 		expect(lemon).toBeDisabled();
 		expect(screen.getByRole('button', { name: /^Citrus/ })).toHaveTextContent('(1)');
 	});
+
+	it('leaves hidden ingredients out of the ingredient filter', async () => {
+		const { ICE, SUGAR, WATER } = Ingredients.Other;
+		render(FilterSidebar, {
+			cocktails: [
+				cocktail('slush', {
+					ingredients: [ICE, SUGAR, WATER].map((ingredient) => ({ ingredient }))
+				})
+			],
+			isOpen: true
+		});
+		await fireEvent.click(screen.getByRole('button', { name: 'By Ingredients' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Other/ }));
+
+		expect(pill('Sugar')).toBeInTheDocument();
+		expect(screen.queryByRole('button', { name: /^(Ice|Water) \d+$/ })).toBeNull();
+	});
 });

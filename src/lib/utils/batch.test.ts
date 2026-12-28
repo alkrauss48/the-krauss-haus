@@ -57,10 +57,17 @@ describe('buildBatch', () => {
 		expect(batch.totalOz).toBeCloseTo(40.625);
 	});
 
-	it('adds 25% water to a flash-blended or fully blended freezer batch', () => {
-		for (const method of [CocktailMethod.FlashBlended, CocktailMethod.Blended]) {
-			const blended = cocktail({ ...daiquiri, method });
-			expect(buildBatch(blended, 10, { storage: 'freezer' }).dilutionPct, method).toBe(0.25);
+	it('adds 25% water to a flash-blended freezer batch', () => {
+		const flashBlended = cocktail({ ...daiquiri, method: CocktailMethod.FlashBlended });
+		expect(buildBatch(flashBlended, 10, { storage: 'freezer' }).dilutionPct).toBe(0.25);
+	});
+
+	it('never adds water to a fully blended drink, whose ice is in the spec', () => {
+		const blended = cocktail({ ...daiquiri, method: CocktailMethod.Blended, ice: Ice.Crushed });
+		for (const storage of ['refrigerator', 'freezer'] as const) {
+			const batch = buildBatch(blended, 10, { storage });
+			expect(batch.waterOz, storage).toBe(0);
+			expect(batch.totalOz, storage).toBe(batch.batchOz);
 		}
 	});
 
@@ -171,6 +178,19 @@ describe('buildBatch', () => {
 		const batch = buildBatch(toddy, 4);
 		expect(batch.liquids[1]).toMatchObject({ name: 'Hot water', perDrink: '5oz', totalOz: 20 });
 		expect(batch.batchOz).toBe(28);
+	});
+
+	it('scales ice by weight as a prep-by-hand item, outside the batch volume', () => {
+		const frozen = cocktail({
+			method: CocktailMethod.Blended,
+			ingredients: [
+				{ amount: '2oz', ingredient: Ingredients.BaseSpirits.CORUBA },
+				{ amount: '210g', label: '210g (1 cup) Crushed ice', ingredient: Ingredients.Other.ICE }
+			]
+		});
+		const batch = buildBatch(frozen, 8);
+		expect(batch.other).toEqual([{ name: 'Crushed ice', perDrink: '210g', total: '1680g' }]);
+		expect(batch.batchOz).toBe(16);
 	});
 
 	it('measures water written in cups', () => {

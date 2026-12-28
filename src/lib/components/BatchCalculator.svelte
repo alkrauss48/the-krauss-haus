@@ -1,9 +1,9 @@
 <script lang="ts">
+	import { Ice } from '$lib/enums/ice';
 	import type { Cocktail } from '$lib/types/cocktails';
 	import {
 		batchDilutionFor,
 		buildBatch,
-		dilutionFor,
 		formatNumber,
 		isShakenLike,
 		type BatchStorage
@@ -25,8 +25,13 @@
 	);
 	let batch = $derived(buildBatch(cocktail, servings, { storage }));
 
-	// A hot drink never meets ice, so there's no dilution to offer.
-	let canDilute = $derived(dilutionFor(cocktail) > 0);
+	// A hot drink never meets ice and a blended one has it in the spec, so neither is offered any.
+	let canDilute = $derived(batchDilutionFor(cocktail, 'freezer') > 0);
+	let noDilutionNote = $derived(
+		cocktail.ice === Ice.Hot
+			? "Served hot, so there's no dilution water to add."
+			: "Blended with its ice, so there's no dilution water to add."
+	);
 	let diluted = $derived(batch.dilutionPct > 0);
 	let methodNote = $derived(isShakenLike(cocktail) ? `, ${cocktail.method!.toLowerCase()}` : '');
 	const percent = (share: number) => `${formatNumber(share * 100)}%`;
@@ -105,7 +110,7 @@
 			</p>
 		</fieldset>
 	{:else}
-		<p class="text-xs text-gray-500">Served hot, so there's no dilution water to add.</p>
+		<p class="text-xs text-gray-500">{noDilutionNote}</p>
 	{/if}
 
 	<div class="overflow-x-auto">
@@ -192,10 +197,11 @@
 			<ul class="text-sm text-gray-700 space-y-1">
 				{#each batch.other as line, i (i)}
 					<li>
-						{#if line.perDrink}
-							{line.name}: {line.perDrink}
-							{per}{#if line.total}
-								<span class="text-gray-500"> ({line.total} in all)</span>{/if}
+						{#if line.perDrink && line.total}
+							{line.total}
+							{line.name} <span class="text-gray-500">({line.perDrink} {per})</span>
+						{:else if line.perDrink}
+							{line.name}: {line.perDrink} <span class="text-gray-500">{per}</span>
 						{:else if line.total}
 							{line.total} <span class="text-gray-500">({line.name} {per})</span>
 						{:else}

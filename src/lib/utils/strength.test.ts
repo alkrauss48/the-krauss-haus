@@ -206,7 +206,7 @@ describe('dilutionShare', () => {
 		);
 	});
 
-	it('matches the batch calculator: 25% for shaken and blended drinks, 20% for the rest', () => {
+	it('estimates melted ice at 25% for shaken and blended drinks, 20% for the rest', () => {
 		for (const method of [
 			CocktailMethod.Shaken,
 			CocktailMethod.FlashBlended,

@@ -8750,8 +8750,10 @@
 				"label": null
 			},
 			{
-				"kind": "text",
-				"text": "158g (3/4 cup) crushed ice"
+				"kind": "ingredient",
+				"slug": "ice",
+				"amount": "158g",
+				"label": "158g (3/4 cup) Crushed ice"
 			}
 		],
 		"tags": [
@@ -10768,8 +10770,10 @@
 				"label": null
 			},
 			{
-				"kind": "text",
-				"text": "210g (1 cup) crushed ice"
+				"kind": "ingredient",
+				"slug": "ice",
+				"amount": "210g",
+				"label": "210g (1 cup) Crushed ice"
 			}
 		],
 		"tags": [

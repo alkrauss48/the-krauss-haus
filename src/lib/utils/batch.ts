@@ -83,8 +83,12 @@ export function dilutionFor(cocktail: Cocktail): number {
 	return isShakenLike(cocktail) ? SHAKEN_DILUTION : DEFAULT_DILUTION;
 }
 
-/** The share of water to add to a batch, given where it's kept. */
+/**
+ * The share of water to add to a batch, given where it's kept. A fully blended drink takes none:
+ * its ice is an ingredient that goes in the blender, so the spec already holds all its water.
+ */
 export function batchDilutionFor(cocktail: Cocktail, storage: BatchStorage): number {
+	if (cocktail.method === CocktailMethod.Blended) return 0;
 	return dilutionFor(cocktail) * STORAGE_DILUTION_SHARE[storage];
 }
 
@@ -146,11 +150,17 @@ export function parseMl(amount: string): number | null {
 
 /**
  * A label is what the guest reads on the page, so it names the line here too. One that repeats the
- * amount (`5oz Hot water`) drops it, since the amount has its own column.
+ * amount (`5oz Hot water`) drops it, since the amount has its own column, along with any equivalent
+ * in parentheses (`210g (1 cup) Crushed ice`), which would sit unscaled beside the batch total.
  */
 function lineName(item: IngredientItem): string {
 	const { amount, label } = item;
-	if (amount && label?.startsWith(`${amount} `)) return label.slice(amount.length).trim();
+	if (amount && label?.startsWith(`${amount} `)) {
+		return label
+			.slice(amount.length)
+			.replace(/^\s*\([^)]*\)/, '')
+			.trim();
+	}
 	return getIngredientDisplayName(item);
 }
 

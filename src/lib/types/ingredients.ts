@@ -27,6 +27,11 @@ export interface Ingredient {
 	abv?: number;
 	/** Fizzy (soda, beer, sparkling wine): added at service, never batched or frozen. */
 	carbonated?: boolean;
+	/**
+	 * Left off the ingredients page and the cocktail ingredient filter (water, ice). Site display
+	 * only, so the data export doesn't carry it.
+	 */
+	hidden?: boolean;
 }
 
 export interface IngredientItem {

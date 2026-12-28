@@ -748,6 +748,17 @@
 		"abv": 24
 	},
 	{
+		"slug": "ice",
+		"title": "Ice",
+		"url": "/ingredients",
+		"group": null,
+		"category": "Other",
+		"subcategory": "Default",
+		"type": "Non-Alcoholic",
+		"recipe_slug": null,
+		"abv": 0
+	},
+	{
 		"slug": "italicus",
 		"title": "Italicus",
 		"url": "/ingredients",

@@ -65,6 +65,12 @@ describe('BatchCalculator', () => {
 		expect(screen.getByText(/served hot/i)).toBeInTheDocument();
 	});
 
+	it('offers no dilution for a fully blended drink', () => {
+		render(BatchCalculator, { cocktail: { ...highball, method: CocktailMethod.Blended } });
+		expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+		expect(screen.getByText(/blended with its ice/i)).toBeInTheDocument();
+	});
+
 	it('names the method behind the heavier dilution', () => {
 		render(BatchCalculator, { cocktail: { ...highball, method: CocktailMethod.FlashBlended } });
 		expect(
@@ -92,5 +98,20 @@ describe('BatchCalculator', () => {
 		const sour: Cocktail = { ...highball, ingredients: [highball.ingredients![0]] };
 		render(BatchCalculator, { cocktail: sour });
 		expect(screen.queryByTestId('batch-served')).not.toBeInTheDocument();
+	});
+
+	it('leads prep-by-hand lines with the batch amount, then the amount per drink', () => {
+		const frozen: Cocktail = {
+			...highball,
+			ingredients: [
+				highball.ingredients![0],
+				{ label: '4 Strawberries', ingredient: Ingredients.Other.STRAWBERRY },
+				{ amount: '210g', label: '210g (1 cup) Crushed ice', ingredient: Ingredients.Other.ICE }
+			]
+		};
+		render(BatchCalculator, { cocktail: frozen });
+		const lines = screen.getAllByRole('listitem');
+		expect(lines[0]).toHaveTextContent('32 Strawberries (4 Strawberries per drink)');
+		expect(lines[1]).toHaveTextContent('1680g Crushed ice (210g per drink)');
 	});
 });

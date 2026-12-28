@@ -9,7 +9,7 @@
 	} from '$lib/types/ingredients';
 	import type { Cocktail } from '$lib/types/cocktails';
 	import type { LogicMode } from '$lib/types/filters';
-	import { allIngredientCategories } from '$lib/data/all-ingredients';
+	import { visibleIngredientCategories } from '$lib/data/all-ingredients';
 	import { matchesIngredientsLogic } from '$lib/utils/filterLogic';
 	import {
 		filterIngredientCategoriesBySearch,
@@ -46,7 +46,7 @@
 	// Pre-compute ingredients per subcategory (computed once when cocktails change)
 	$: ingredientsBySubcategory = (() => {
 		const map = new SvelteMap<string, Ingredient[]>();
-		for (const category of allIngredientCategories) {
+		for (const category of visibleIngredientCategories) {
 			for (const subcategory of category.subcategories) {
 				const key = `${category.label}-${subcategory.label}`;
 				const ingredients = subcategory.ingredients.filter((ingredient) =>
@@ -61,7 +61,7 @@
 	let searchTerm = '';
 
 	// Categories to render: matching the search, pruned to ingredients used in cocktails
-	$: visibleCategories = filterIngredientCategoriesBySearch(allIngredientCategories, searchTerm)
+	$: visibleCategories = filterIngredientCategoriesBySearch(visibleIngredientCategories, searchTerm)
 		.map((category) => ({
 			...category,
 			subcategories: category.subcategories
@@ -101,7 +101,7 @@
 		const result = new SvelteSet<string>(manuallyExpandedCategories);
 
 		// Add categories that have selected ingredients
-		for (const category of allIngredientCategories) {
+		for (const category of visibleIngredientCategories) {
 			for (const subcategory of category.subcategories) {
 				const ingredients = getIngredientsForSubcategory(category, subcategory);
 				const hasSelected = ingredients.some((ingredient) =>
@@ -210,7 +210,7 @@
 	// Expand/Collapse All functionality
 	function expandAllCategories(): void {
 		const newSet = new SvelteSet<string>();
-		allIngredientCategories.forEach((category) => {
+		visibleIngredientCategories.forEach((category) => {
 			const hasIngredients = category.subcategories.some(
 				(sub) => getIngredientsForSubcategory(category, sub).length > 0
 			);
@@ -224,7 +224,7 @@
 	function collapseAllCategories(): void {
 		// Keep only categories with selected ingredients
 		const newSet = new SvelteSet<string>();
-		for (const category of allIngredientCategories) {
+		for (const category of visibleIngredientCategories) {
 			for (const subcategory of category.subcategories) {
 				const ingredients = getIngredientsForSubcategory(category, subcategory);
 				const hasSelected = ingredients.some((ingredient) =>

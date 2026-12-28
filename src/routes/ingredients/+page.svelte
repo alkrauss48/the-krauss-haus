@@ -6,7 +6,7 @@
 	import { fade, fly } from 'svelte/transition';
 	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import ScrollToTop from '$lib/components/ScrollToTop.svelte';
-	import { allIngredientCategories } from '$lib/data/all-ingredients';
+	import { visibleIngredientCategories } from '$lib/data/all-ingredients';
 	import { allCocktails } from '$lib/data/all-cocktails';
 	import { IngredientType } from '$lib/enums/ingredientType';
 	import type { IngredientCategory } from '$lib/types/ingredients';
@@ -81,7 +81,7 @@
 
 	// Find which category an ingredient belongs to
 	function findIngredientCategory(ingredientSlug: string): IngredientCategory | null {
-		for (const category of allIngredientCategories) {
+		for (const category of visibleIngredientCategories) {
 			for (const subcategory of category.subcategories) {
 				if (subcategory.ingredients.some((i) => i.slug === ingredientSlug)) {
 					return category;
@@ -111,7 +111,7 @@
 	$: typeFilteredCategories = (() => {
 		if (selectedType === 'homemade') {
 			// Filter for categories that have ingredients with recipes
-			return allIngredientCategories
+			return visibleIngredientCategories
 				.map((category) => {
 					const filteredSubcategories = category.subcategories
 						.map((subcategory) => ({
@@ -132,9 +132,9 @@
 				})
 				.filter((category): category is IngredientCategory => category !== null);
 		} else if (selectedType) {
-			return allIngredientCategories.filter((category) => category.type === selectedType);
+			return visibleIngredientCategories.filter((category) => category.type === selectedType);
 		}
-		return allIngredientCategories;
+		return visibleIngredientCategories;
 	})();
 
 	// Then filter by search term

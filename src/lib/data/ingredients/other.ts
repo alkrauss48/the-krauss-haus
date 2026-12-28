@@ -29,6 +29,11 @@ const HEAVY_CREAM: Ingredient = {
 	slug: 'heavy-cream',
 	costPerOz: 4 / 16
 };
+const ICE: Ingredient = {
+	title: 'Ice',
+	slug: 'ice',
+	hidden: true
+};
 const MARASCHINO_CHERRY: Ingredient = {
 	title: 'Maraschino Cherry',
 	slug: 'maraschino-cherry',
@@ -64,7 +69,8 @@ const TOM_AND_JERRY_BATTER: Ingredient = {
 };
 const WATER: Ingredient = {
 	title: 'Water',
-	slug: 'water'
+	slug: 'water',
+	hidden: true
 };
 
 export const OTHER: IngredientCategory = {
@@ -81,6 +87,7 @@ export const OTHER: IngredientCategory = {
 				EGG,
 				ESPRESSO,
 				HEAVY_CREAM,
+				ICE,
 				MARASCHINO_CHERRY,
 				ORANGE_BLOSSOM_WATER,
 				SALT,
@@ -100,6 +107,7 @@ export const INGREDIENTS = {
 	EGG,
 	ESPRESSO,
 	HEAVY_CREAM,
+	ICE,
 	MARASCHINO_CHERRY,
 	ORANGE_BLOSSOM_WATER,
 	SALT,

@@ -187,3 +187,18 @@ export function filterIngredientCategoriesBySearch(
 		})
 		.filter((category): category is IngredientCategory => category !== null);
 }
+
+/** Drop ingredients marked `hidden`, along with any subcategory or category left empty. */
+export function withoutHiddenIngredients(categories: IngredientCategory[]): IngredientCategory[] {
+	return categories
+		.map((category) => ({
+			...category,
+			subcategories: category.subcategories
+				.map((subcategory) => ({
+					...subcategory,
+					ingredients: subcategory.ingredients.filter((ingredient) => !ingredient.hidden)
+				}))
+				.filter((subcategory) => subcategory.ingredients.length > 0)
+		}))
+		.filter((category) => category.subcategories.length > 0);
+}
