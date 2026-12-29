@@ -142,10 +142,8 @@
 	<meta property="og:image" content="https://thekrausshaus.com/images/open-graph/og-root.jpg" />
 </svelte:head>
 
-<!-- No scroll anchoring: the outgoing page sits above this one while it fades out, and removing it
-     would otherwise shift the scroll position SvelteKit just restored on back. -->
 <main
-	class="flex-1 p-6 bg-[#f8f9fa] overflow-y-auto [overflow-anchor:none]"
+	class="flex-1 p-6 bg-[#f8f9fa] overflow-y-auto"
 	in:fly={{ y: 20, duration: 400, delay: 200 }}
 	out:fade={{ duration: 200 }}
 >
