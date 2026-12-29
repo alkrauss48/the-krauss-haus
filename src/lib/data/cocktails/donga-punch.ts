@@ -8,7 +8,7 @@ import DONN_THE_BEACHCOMBER from '$lib/data/bartenders/donn-beach';
 
 const DONGA_PUNCH: Cocktail = {
 	title: 'Donga Punch',
-	description: 'Aged rhum agricole, grapefruit, cinnamon syrup, lime.',
+	description: 'Aged rhum agricole, grapefruit, cinnamon syrup, lime, grapefruit bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/donga-punch.webp',
 	thumbnailImagePath:
@@ -35,6 +35,10 @@ const DONGA_PUNCH: Cocktail = {
 		{
 			amount: '.75oz',
 			ingredient: Ingredients.Citrus.LIME
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.GRAPEFRUIT
 		}
 	],
 	tags: [

@@ -55,7 +55,6 @@ const CHARTREUSE_SWIZZLE: Cocktail = {
 		Tags.Technique.SWIZZLED,
 		Tags.Style.TIKI,
 		Tags.Origin.MODERN,
-		Tags.AlcoholLevel.HIGH,
 		Tags.ServedIn.HIGHBALL_GLASS
 	]
 };

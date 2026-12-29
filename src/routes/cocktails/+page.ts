@@ -2,6 +2,7 @@ import type { PageLoad } from './$types';
 import { allCocktails } from '$lib/data/all-cocktails';
 import { Tags, allTagCategories } from '$lib/data/all-tags';
 import { allIngredientCategories } from '$lib/data/all-ingredients';
+import { readTableView } from '$lib/utils/table-view';
 import type { Tag } from '$lib/types/tags';
 import type { Ingredient } from '$lib/types/ingredients';
 import type { LogicMode } from '$lib/types/filters';
@@ -55,7 +56,8 @@ export const load: PageLoad = ({ url }) => {
 		selectedTags,
 		selectedIngredients,
 		logicMode,
-		searchTerm
+		searchTerm,
+		tableView: readTableView(url.searchParams)
 	};
 };
 

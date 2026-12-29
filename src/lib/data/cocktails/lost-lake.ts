@@ -8,7 +8,7 @@ import { Ice } from '$lib/enums/ice';
 const LOST_LAKE: Cocktail = {
 	title: 'Lost Lake',
 	description:
-		'Jamaican rum blend, maraschino liqueur, campari, passion fruit syrup, lime, pineapple, maraschino cherry.',
+		'Jamaican rum blend, maraschino liqueur, campari, passion fruit syrup, lime, pineapple, grapefruit bitters, maraschino cherry.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/lost-lake.webp',
 	thumbnailImagePath:
@@ -48,6 +48,10 @@ const LOST_LAKE: Cocktail = {
 			ingredient: Ingredients.Citrus.PINEAPPLE
 		},
 		{
+			amount: '1 dash',
+			ingredient: Ingredients.Bitters.GRAPEFRUIT
+		},
+		{
 			label: 'Garnish: Pineapple fronds',
 			ingredient: Ingredients.Citrus.PINEAPPLE_GARNISH
 		},
@@ -65,7 +69,6 @@ const LOST_LAKE: Cocktail = {
 		Tags.FlavorProfile.FRUITY,
 		Tags.FlavorProfile.HERBAL,
 		Tags.FlavorProfile.BITTER,
-		Tags.AlcoholLevel.HIGH,
 		Tags.Technique.SHAKEN,
 		Tags.PrepTime.COMPLEX_PREP,
 		Tags.Origin.MODERN,

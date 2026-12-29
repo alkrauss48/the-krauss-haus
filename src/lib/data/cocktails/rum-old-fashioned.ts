@@ -27,7 +27,7 @@ const RUM_OLD_FASHIONED: Cocktail = {
 			ingredient: Ingredients.Syrups.DEMERARA_SYRUP
 		},
 		{
-			amount: '2 dashes',
+			amount: '1 dash',
 			ingredient: Ingredients.Bitters.ANGOSTURA
 		},
 		{

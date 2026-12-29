@@ -124,4 +124,12 @@ describe('/cocktails load', () => {
 			expect(run('?search=').searchTerm).toBe('');
 		});
 	});
+
+	it('reads the sort order and cost unit', () => {
+		expect(run('?sort=cost&order=desc&cost=oz').tableView).toEqual({
+			sort: 'cost',
+			direction: 'desc',
+			costUnit: 'oz'
+		});
+	});
 });

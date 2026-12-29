@@ -8,7 +8,7 @@ import BRIAN_MILLER from '$lib/data/bartenders/brian-miller';
 
 const GILDA: Cocktail = {
 	title: 'Gilda',
-	description: 'Blanco tequila, cinnamon syrup, lime, pineapple.',
+	description: 'Blanco tequila, cinnamon syrup, lime, pineapple, grapefruit bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/gilda.webp',
 	thumbnailImagePath:
@@ -35,6 +35,10 @@ const GILDA: Cocktail = {
 		{
 			amount: '.5oz',
 			ingredient: Ingredients.Citrus.PINEAPPLE
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.GRAPEFRUIT
 		},
 		{
 			label: 'Garnish: Lime wheel',

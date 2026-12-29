@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const NEGRONI_BIANCO_BERGAMOTTO: Cocktail = {
 	title: 'Negroni Bianco Bergamotto',
-	description: 'Gin, italicus, dry vermouth, lemon twist.',
+	description: 'Gin, italicus, dry vermouth, orange bitters, lemon twist.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/negroni-bianco-bergamotto.webp',
 	thumbnailImagePath:
@@ -29,6 +29,10 @@ const NEGRONI_BIANCO_BERGAMOTTO: Cocktail = {
 		{
 			amount: '1oz',
 			ingredient: Ingredients.BeerAndWine.DOLIN_VERMOUTH_DRY
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.ORANGE
 		},
 		{
 			label: 'Garnish: Lemon twist',

@@ -51,6 +51,7 @@ const BLACK_FOREST_CAKE: Cocktail = {
 		Tags.FlavorProfile.CREAMY,
 		Tags.FlavorProfile.FRUITY,
 		Tags.FlavorProfile.DECADENT,
+		Tags.AlcoholLevel.LOW,
 		Tags.Technique.SHAKEN,
 		Tags.Origin.ORIGINAL,
 		Tags.ServedIn.COUPE_GLASS

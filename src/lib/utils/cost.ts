@@ -25,6 +25,10 @@ export function parseAmountToOz(amount: string): number {
 	const tbspMatch = a.match(/^([\d.]+)\s*tbsp/i);
 	if (tbspMatch) return parseFloat(tbspMatch[1]) * (1 / 2);
 
+	// cups: e.g. "1 cup", "4 cups", "2C"
+	const cupMatch = a.match(/^([\d.]+)\s*(?:c|cups?)\b/i);
+	if (cupMatch) return parseFloat(cupMatch[1]) * 8;
+
 	// ml: e.g. "1 ml", "2 ml"
 	const mlMatch = a.match(/^([\d.]+)\s*ml/i);
 	if (mlMatch) return parseFloat(mlMatch[1]) * (1 / 30);

@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const PAINKILLER: Cocktail = {
 	title: 'Painkiller',
-	description: 'Demerara rum, pineapple, cream of coconut, orange, nutmeg.',
+	description: 'Demerara rum, pineapple, cream of coconut, orange, tiki bitters, nutmeg.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/painkiller.webp',
 	thumbnailImagePath:
@@ -33,6 +33,10 @@ const PAINKILLER: Cocktail = {
 		{
 			amount: '1oz',
 			ingredient: Ingredients.Other.CREAM_OF_COCONUT
+		},
+		{
+			amount: '1 dash',
+			ingredient: Ingredients.Bitters.TIKI
 		},
 		{
 			label: 'Garnish: Freshly grated nutmeg',

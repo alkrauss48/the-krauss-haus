@@ -54,6 +54,7 @@ const GLUHWEIN: Cocktail = {
 		Tags.BaseAlcohol.BRANDY,
 		Tags.FlavorProfile.SPICED,
 		Tags.Temperature.HOT,
+		Tags.AlcoholLevel.HIGH,
 		Tags.Technique.BATCHED,
 		Tags.Origin.FOLK,
 		Tags.ServedIn.MUG,

@@ -173,7 +173,7 @@
 		"subcategory": "Default",
 		"type": "Alcoholic",
 		"recipe_slug": null,
-		"abv": null
+		"abv": 6.4
 	},
 	{
 		"slug": "bols",
@@ -239,7 +239,7 @@
 		"subcategory": "Default",
 		"type": "Alcoholic",
 		"recipe_slug": null,
-		"abv": null
+		"abv": 44
 	},
 	{
 		"slug": "champagne",
@@ -283,7 +283,7 @@
 		"subcategory": "Default",
 		"type": "Alcoholic",
 		"recipe_slug": null,
-		"abv": null
+		"abv": 46
 	},
 	{
 		"slug": "cimarron-blanco",
@@ -627,6 +627,17 @@
 		"abv": 0
 	},
 	{
+		"slug": "grapefruit-bitters",
+		"title": "Grapefruit Bitters",
+		"url": "/ingredients",
+		"group": null,
+		"category": "Bitters",
+		"subcategory": "Default",
+		"type": "Alcoholic",
+		"recipe_slug": null,
+		"abv": 53
+	},
+	{
 		"slug": "grapefruit-garnish",
 		"title": "Grapefruit Garnish",
 		"url": "/ingredients",
@@ -712,7 +723,7 @@
 		"subcategory": "Default",
 		"type": "Alcoholic",
 		"recipe_slug": null,
-		"abv": null
+		"abv": 57
 	},
 	{
 		"slug": "honey-ginger-syrup",
@@ -746,6 +757,17 @@
 		"type": "Alcoholic",
 		"recipe_slug": "house-dark-berry-creme",
 		"abv": 24
+	},
+	{
+		"slug": "ice",
+		"title": "Ice",
+		"url": "/ingredients",
+		"group": null,
+		"category": "Other",
+		"subcategory": "Default",
+		"type": "Non-Alcoholic",
+		"recipe_slug": null,
+		"abv": 0
 	},
 	{
 		"slug": "italicus",
@@ -1075,7 +1097,7 @@
 		"subcategory": "Default",
 		"type": "Alcoholic",
 		"recipe_slug": null,
-		"abv": null
+		"abv": 45
 	},
 	{
 		"slug": "orange-blossom-water",
@@ -1419,6 +1441,17 @@
 		"abv": 13.5
 	},
 	{
+		"slug": "tiki-bitters",
+		"title": "Tiki Bitters",
+		"url": "/ingredients",
+		"group": null,
+		"category": "Bitters",
+		"subcategory": "Default",
+		"type": "Alcoholic",
+		"recipe_slug": null,
+		"abv": 44
+	},
+	{
 		"slug": "tom-and-jerry-batter",
 		"title": "Tom and Jerry Batter",
 		"url": "/ingredients",
@@ -1461,6 +1494,17 @@
 		"type": "Alcoholic",
 		"recipe_slug": null,
 		"abv": 40
+	},
+	{
+		"slug": "water",
+		"title": "Water",
+		"url": "/ingredients",
+		"group": null,
+		"category": "Other",
+		"subcategory": "Default",
+		"type": "Non-Alcoholic",
+		"recipe_slug": null,
+		"abv": 0
 	},
 	{
 		"slug": "wray-and-nephew",

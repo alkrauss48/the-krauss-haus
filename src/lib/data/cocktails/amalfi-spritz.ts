@@ -43,7 +43,6 @@ const AMALFI_SPRITZ: Cocktail = {
 		Tags.BaseAlcohol.WINE,
 		Tags.FlavorProfile.CITRUS,
 		Tags.FlavorProfile.BUBBLY,
-		Tags.AlcoholLevel.LOW,
 		Tags.Technique.BUILT,
 		Tags.Origin.MODERN,
 		Tags.ServedIn.DOUBLE_ROCKS_GLASS,

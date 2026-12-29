@@ -8,7 +8,7 @@ import { Ice } from '$lib/enums/ice';
 const RUM_RUNNER: Cocktail = {
 	title: 'Rum Runner',
 	description:
-		'Light rum, dark rum, stone fruit liqueur, dark berry crème, pineapple, grenadine, lime, orange.',
+		'Light rum, dark rum, stone fruit liqueur, dark berry crème, pineapple, grenadine, lime, orange, tiki bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/rum-runner.webp',
 	thumbnailImagePath:
@@ -40,7 +40,7 @@ const RUM_RUNNER: Cocktail = {
 			ingredient: Ingredients.Citrus.PINEAPPLE
 		},
 		{
-			amount: '.25oz',
+			amount: '.5oz',
 			ingredient: Ingredients.Syrups.GRENADINE
 		},
 		{
@@ -50,6 +50,10 @@ const RUM_RUNNER: Cocktail = {
 		{
 			amount: '.5oz',
 			ingredient: Ingredients.Citrus.ORANGE
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.TIKI
 		},
 		{
 			label: 'Garnish: Orange wheel',

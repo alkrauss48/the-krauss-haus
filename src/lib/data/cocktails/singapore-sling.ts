@@ -71,7 +71,6 @@ const SINGAPORE_SLING: Cocktail = {
 		Tags.Technique.SHAKEN,
 		Tags.Style.TIKI,
 		Tags.Origin.CLASSIC,
-		Tags.AlcoholLevel.HIGH,
 		Tags.ServedIn.HIGHBALL_GLASS,
 		Tags.PrepTime.COMPLEX_PREP
 	]

@@ -60,6 +60,7 @@ const SHARKS_TOOTH: Cocktail = {
 		Tags.BaseAlcohol.RUM,
 		Tags.FlavorProfile.CITRUS,
 		Tags.FlavorProfile.FRUITY,
+		Tags.AlcoholLevel.LOW,
 		Tags.Technique.FLASH_BLENDED,
 		Tags.Style.TIKI,
 		Tags.Origin.CLASSIC,

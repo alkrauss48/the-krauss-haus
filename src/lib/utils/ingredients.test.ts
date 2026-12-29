@@ -4,7 +4,8 @@ import {
 	getCocktailIngredientSlugs,
 	getIngredientUsageCounts,
 	formatVariantIngredients,
-	filterIngredientCategoriesBySearch
+	filterIngredientCategoriesBySearch,
+	withoutHiddenIngredients
 } from './ingredients';
 import type { Cocktail, CocktailVariant } from '$lib/types/cocktails';
 import type { Ingredient, IngredientCategory, IngredientItem } from '$lib/types/ingredients';
@@ -191,5 +192,22 @@ describe('filterIngredientCategoriesBySearch', () => {
 
 	it('does not match the "Default" subcategory label', () => {
 		expect(filterIngredientCategoriesBySearch(CATEGORIES, 'default')).toEqual([]);
+	});
+});
+
+describe('withoutHiddenIngredients', () => {
+	const ICE: Ingredient = { title: 'Ice', slug: 'ice', hidden: true };
+	const category = (label: string, ingredients: Ingredient[]): IngredientCategory => ({
+		label,
+		type: IngredientType.NonAlcoholic,
+		color: '#000000',
+		subcategories: [{ label: 'Default', ingredients }]
+	});
+
+	it('drops hidden ingredients and any category left empty, without touching the source', () => {
+		const source = [category('Mixed', [LIME, ICE]), category('Only hidden', [ICE])];
+
+		expect(withoutHiddenIngredients(source)).toEqual([category('Mixed', [LIME])]);
+		expect(source[0].subcategories[0].ingredients).toEqual([LIME, ICE]);
 	});
 });

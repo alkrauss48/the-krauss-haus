@@ -35,7 +35,10 @@ const AZALEA: Cocktail = {
 			amount: '.75oz',
 			ingredient: Ingredients.Syrups.RICH_SIMPLE_SYRUP
 		},
-		'3.5oz Purified Water',
+		{
+			amount: '3.5oz',
+			ingredient: Ingredients.Other.WATER
+		},
 		{
 			label: 'Garnish: Maraschino cherry',
 			ingredient: Ingredients.Other.MARASCHINO_CHERRY

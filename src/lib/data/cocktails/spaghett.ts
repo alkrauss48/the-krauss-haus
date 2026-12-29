@@ -36,6 +36,7 @@ const SPAGHETT: Cocktail = {
 		Tags.FlavorProfile.BITTER,
 		Tags.FlavorProfile.BUBBLY,
 		Tags.FlavorProfile.CITRUS,
+		Tags.AlcoholLevel.LOW,
 		Tags.Technique.BUILT,
 		Tags.Origin.FOLK,
 		Tags.PrepTime.SIMPLE_PREP

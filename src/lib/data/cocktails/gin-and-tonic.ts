@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const GIN_AND_TONIC: Cocktail = {
 	title: 'Gin and Tonic',
-	description: 'Gin, tonic water, lime wedge.',
+	description: 'Gin, grapefruit bitters, tonic water, lime wedge.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/gin-and-tonic.webp',
 	thumbnailImagePath:
@@ -21,6 +21,10 @@ const GIN_AND_TONIC: Cocktail = {
 		{
 			amount: '1.5oz',
 			ingredient: Ingredients.BaseSpirits.TANQUERAY
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.GRAPEFRUIT
 		},
 		{
 			amount: '4oz',

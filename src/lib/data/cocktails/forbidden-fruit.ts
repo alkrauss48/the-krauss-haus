@@ -63,7 +63,6 @@ const FORBIDDEN_FRUIT: Cocktail = {
 		Tags.Technique.SHAKEN,
 		Tags.Style.HIGHBALL,
 		Tags.Origin.MODERN,
-		Tags.AlcoholLevel.LOW,
 		Tags.ServedIn.HIGHBALL_GLASS
 	]
 };

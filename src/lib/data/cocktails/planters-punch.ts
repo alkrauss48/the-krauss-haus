@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const PLANTERS_PUNCH: Cocktail = {
 	title: "Planter's Punch",
-	description: 'Jamaican rum, demerara syrup, lime, angostura bitters.',
+	description: 'Jamaican rum, demerara syrup, lime, tiki and angostura bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/planters-punch.webp',
 	thumbnailImagePath:
@@ -31,7 +31,11 @@ const PLANTERS_PUNCH: Cocktail = {
 			ingredient: Ingredients.Citrus.LIME
 		},
 		{
-			amount: '3 dashes',
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.TIKI
+		},
+		{
+			amount: '1 dash',
 			ingredient: Ingredients.Bitters.ANGOSTURA
 		},
 		{

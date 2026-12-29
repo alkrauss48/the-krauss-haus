@@ -42,7 +42,6 @@ const BRANDY_ALEXANDER: Cocktail = {
 		Tags.Technique.SHAKEN,
 		Tags.Origin.CLASSIC,
 		Tags.ServedIn.COUPE_GLASS,
-		Tags.AlcoholLevel.LOW,
 		Tags.PrepTime.SIMPLE_PREP
 	]
 };

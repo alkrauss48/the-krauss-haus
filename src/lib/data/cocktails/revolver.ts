@@ -42,6 +42,7 @@ const REVOLVER: Cocktail = {
 	notes: 'Originally made with Bulleit, a higher-rye bourbon, hence the name "Revolver".',
 	tags: [
 		Tags.BaseAlcohol.WHISKEY,
+		Tags.AlcoholLevel.HIGH,
 		Tags.Technique.STIRRED,
 		Tags.Style.SPIRIT_FORWARD,
 		Tags.Origin.MODERN,

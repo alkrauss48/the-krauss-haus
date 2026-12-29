@@ -1,4 +1,5 @@
 import type { IngredientCategory } from '$lib/types/ingredients';
+import { withoutHiddenIngredients } from '$lib/utils/ingredients';
 
 // Import all ingredient categories
 import {
@@ -45,3 +46,6 @@ export const allIngredientCategories: IngredientCategory[] = [
 	HERBS_AND_SPICES,
 	OTHER
 ];
+
+/** The categories as guests browse and filter them: without the ingredients marked `hidden`. */
+export const visibleIngredientCategories = withoutHiddenIngredients(allIngredientCategories);

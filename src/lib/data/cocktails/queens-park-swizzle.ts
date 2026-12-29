@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const QUEENS_PARK_SWIZZLE: Cocktail = {
 	title: "Queen's Park Swizzle",
-	description: 'Demerara rum, mint, lime, demerara syrup, angostura bitters.',
+	description: 'Demerara rum, mint, lime, demerara syrup, grapefruit bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/queens-park-swizzle.webp',
 	thumbnailImagePath:
@@ -36,7 +36,7 @@ const QUEENS_PARK_SWIZZLE: Cocktail = {
 		},
 		{
 			amount: '2 dashes',
-			ingredient: Ingredients.Bitters.ANGOSTURA
+			ingredient: Ingredients.Bitters.GRAPEFRUIT
 		},
 		{
 			label: 'Garnish: Mint sprig',

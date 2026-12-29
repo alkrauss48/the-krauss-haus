@@ -9,7 +9,7 @@ import JEFF_BEACHBUM_BERRY from '$lib/data/bartenders/jeff-beachbum-berry';
 const ANCIENT_MARINER: Cocktail = {
 	title: 'Ancient Mariner',
 	description:
-		'Demerara rum, blended light rum, blanc rhum agricole, allspice dram, lime, grapefruit, demerara syrup, mint.',
+		'Demerara rum, blended light rum, blanc rhum agricole, allspice dram, lime, grapefruit, demerara syrup, grapefruit bitters, mint.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/ancient-mariner.webp',
 	thumbnailImagePath:
@@ -48,6 +48,10 @@ const ANCIENT_MARINER: Cocktail = {
 		{
 			amount: '.5oz',
 			ingredient: Ingredients.Citrus.GRAPEFRUIT
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.GRAPEFRUIT
 		},
 		{
 			label: 'Garnish: Mint Sprig',

@@ -43,7 +43,11 @@ const PIRANHA_POOL: Cocktail = {
 			amount: '.5oz',
 			ingredient: Ingredients.Citrus.LIME
 		},
-		'210g (1 cup) crushed ice'
+		{
+			amount: '210g',
+			label: '210g (1 cup) Crushed ice',
+			ingredient: Ingredients.Other.ICE
+		}
 	],
 	notes:
 		"Served in the Piranha tiki mug from Trader Sam's Enchanted Tiki Bar at the Disneyland Hotel.",

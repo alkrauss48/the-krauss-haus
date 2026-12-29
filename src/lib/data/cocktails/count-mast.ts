@@ -42,8 +42,7 @@ const COUNT_MAST: Cocktail = {
 		Tags.FlavorProfile.HERBAL,
 		Tags.Technique.STIRRED,
 		Tags.Style.SPIRIT_FORWARD,
-		Tags.ServedIn.COUPE_GLASS,
-		Tags.AlcoholLevel.HIGH
+		Tags.ServedIn.COUPE_GLASS
 	]
 };
 

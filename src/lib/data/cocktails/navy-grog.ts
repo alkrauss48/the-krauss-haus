@@ -9,7 +9,7 @@ import DONN_BEACH from '$lib/data/bartenders/donn-beach';
 const NAVY_GROG: Cocktail = {
 	title: 'Navy Grog',
 	description:
-		'Jamaican rum, demerara rum, honey syrup, lime, grapefruit, angostura bitters, soda water.',
+		'Jamaican rum, demerara rum, honey syrup, lime, grapefruit, grapefruit bitters, soda water.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/navy-grog.webp',
 	thumbnailImagePath:
@@ -47,7 +47,7 @@ const NAVY_GROG: Cocktail = {
 		},
 		{
 			amount: '2 dashes',
-			ingredient: Ingredients.Bitters.ANGOSTURA
+			ingredient: Ingredients.Bitters.GRAPEFRUIT
 		},
 		{
 			amount: '1oz',

@@ -4,6 +4,7 @@ import { Ice } from '$lib/enums/ice';
 import { Ingredients } from '$lib/data/all-ingredients';
 import { allCocktails } from '$lib/data/all-cocktails';
 import type { Cocktail } from '$lib/types/cocktails';
+import type { Ingredient } from '$lib/types/ingredients';
 import {
 	dilutionShare,
 	formatAbv,
@@ -14,6 +15,9 @@ import {
 	ingredientAbv
 } from './strength';
 import { DEFAULT_DILUTION, SHAKEN_DILUTION } from './batch';
+
+// Every real bitters has an ABV, so the unknown case needs one with it taken off
+const UNKNOWN_ABV_BITTERS: Ingredient = { ...Ingredients.Bitters.ORANGE, abv: undefined };
 
 function cocktail(overrides: Partial<Cocktail>): Cocktail {
 	return {
@@ -106,13 +110,13 @@ describe('getCocktailStrength', () => {
 		const dashed = cocktail({
 			ingredients: [
 				{ amount: '2oz', ingredient: Ingredients.BaseSpirits.PROBITAS },
-				{ amount: '2 dashes', ingredient: Ingredients.Bitters.ORANGE }
+				{ amount: '2 dashes', ingredient: UNKNOWN_ABV_BITTERS }
 			]
 		});
 		expect(getCocktailStrength(dashed).unknownAbv).toEqual([]);
 
 		const poured = cocktail({
-			ingredients: [{ amount: '.5oz', ingredient: Ingredients.Bitters.ORANGE }]
+			ingredients: [{ amount: '.5oz', ingredient: UNKNOWN_ABV_BITTERS }]
 		});
 		expect(getCocktailStrength(poured).unknownAbv).toHaveLength(1);
 	});
@@ -206,7 +210,7 @@ describe('dilutionShare', () => {
 		);
 	});
 
-	it('matches the batch calculator: 25% for shaken and blended drinks, 20% for the rest', () => {
+	it('estimates melted ice at 25% for shaken and blended drinks, 20% for the rest', () => {
 		for (const method of [
 			CocktailMethod.Shaken,
 			CocktailMethod.FlashBlended,
@@ -241,7 +245,7 @@ describe('dilutionShare', () => {
 describe('ingredientAbv', () => {
 	it('reads an unset ABV as none outside the alcoholic categories and unknown inside them', () => {
 		expect(ingredientAbv(Ingredients.Citrus.LIME)).toBe(0);
-		expect(ingredientAbv(Ingredients.Bitters.ORANGE)).toBe(null);
+		expect(ingredientAbv(UNKNOWN_ABV_BITTERS)).toBe(null);
 		expect(ingredientAbv(Ingredients.BaseSpirits.PROBITAS)).toBe(47);
 	});
 });

@@ -45,7 +45,11 @@ const MISSIONARYS_DOWNFALL: Cocktail = {
 			amount: '.5oz',
 			ingredient: Ingredients.Citrus.LIME
 		},
-		'158g (3/4 cup) crushed ice'
+		{
+			amount: '158g',
+			label: '158g (3/4 cup) Crushed ice',
+			ingredient: Ingredients.Other.ICE
+		}
 	],
 	notes:
 		'Makes ~12 oz. Heat the pineapple for 1-2 minutes (this deactivates the bromelain, which is what gives pineapple its "bite"). Blend all ingredients without ice, until mint is shredded. Add ice and blend just enough to make it all smooth.',
