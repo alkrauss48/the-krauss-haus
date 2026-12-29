@@ -5,67 +5,35 @@ import type { LogicMode } from '$lib/types/filters';
 import { getCocktailIngredientSlugs } from '$lib/utils/ingredients';
 
 /**
- * Check if a cocktail matches tags based on logic mode
+ * Check if a cocktail matches the selected tags and ingredients. Both form a single pool that the
+ * logic mode applies to, so OR keeps a cocktail with any one of the tags or ingredients.
+ * Ingredients that only appear in a variant count too.
  */
-export function matchesTagsLogic(cocktail: Cocktail, tags: Tag[], mode: LogicMode): boolean {
-	if (tags.length === 0) return true;
-
-	const cocktailTagLabels = new Set((cocktail.tags || []).map((tag) => tag.label));
-	const selectedTagLabels = tags.map((tag) => tag.label);
-
-	switch (mode) {
-		case 'AND':
-			// All selected tags must be present
-			return selectedTagLabels.every((label) => cocktailTagLabels.has(label));
-		case 'OR':
-			// At least one selected tag must be present
-			return selectedTagLabels.some((label) => cocktailTagLabels.has(label));
-		case 'NOT AND':
-			// Exclude if all selected tags are present (include if at least one is missing)
-			return !selectedTagLabels.every((label) => cocktailTagLabels.has(label));
-		case 'NOT OR':
-			// Exclude if any selected tag is present
-			return !selectedTagLabels.some((label) => cocktailTagLabels.has(label));
-		default:
-			return true;
-	}
-}
-
-/**
- * Check if a cocktail matches ingredients based on logic mode.
- * Includes ingredients from both main cocktail ingredients and variants.
- */
-export function matchesIngredientsLogic(
+export function matchesFilters(
 	cocktail: Cocktail,
+	tags: Tag[],
 	ingredients: Ingredient[],
 	mode: LogicMode
 ): boolean {
-	if (ingredients.length === 0) return true;
+	if (tags.length === 0 && ingredients.length === 0) return true;
 
-	// Get all ingredient slugs from the cocktail (including variants)
-	const cocktailIngredientSlugs = getCocktailIngredientSlugs(cocktail);
-
-	// If cocktail has no ingredients (including variants), it can't match any selected ingredients
-	// For NOT modes, this means it should be included (doesn't match exclusion criteria)
-	if (cocktailIngredientSlugs.size === 0) {
-		return mode === 'NOT AND' || mode === 'NOT OR';
+	const present = tags.map((tag) => (cocktail.tags ?? []).some((t) => t.label === tag.label));
+	if (ingredients.length > 0) {
+		const slugs = getCocktailIngredientSlugs(cocktail);
+		present.push(...ingredients.map((ingredient) => slugs.has(ingredient.slug)));
 	}
-
-	const selectedIngredientSlugs = ingredients.map((ingredient) => ingredient.slug);
 
 	switch (mode) {
 		case 'AND':
-			// All selected ingredients must be present
-			return selectedIngredientSlugs.every((slug) => cocktailIngredientSlugs.has(slug));
+			return present.every(Boolean);
 		case 'OR':
-			// At least one selected ingredient must be present
-			return selectedIngredientSlugs.some((slug) => cocktailIngredientSlugs.has(slug));
+			return present.some(Boolean);
 		case 'NOT AND':
-			// Exclude if all selected ingredients are present (include if at least one is missing)
-			return !selectedIngredientSlugs.every((slug) => cocktailIngredientSlugs.has(slug));
+			// Exclude only if every selected filter is present
+			return !present.every(Boolean);
 		case 'NOT OR':
-			// Exclude if any selected ingredient is present
-			return !selectedIngredientSlugs.some((slug) => cocktailIngredientSlugs.has(slug));
+			// Exclude if any selected filter is present
+			return !present.some(Boolean);
 		default:
 			return true;
 	}

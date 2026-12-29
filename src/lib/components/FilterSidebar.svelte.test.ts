@@ -94,6 +94,52 @@ describe('FilterSidebar', () => {
 		expect(screen.getByRole('button', { name: /^Citrus/ })).toHaveTextContent('(1)');
 	});
 
+	it('keeps tags when switching to ingredients, and counts both together', async () => {
+		renderSidebar();
+		await fireEvent.click(pill('Rum'));
+		await fireEvent.click(screen.getByRole('button', { name: 'By Ingredients' }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Citrus/ }));
+
+		expect(screen.getByRole('button', { name: 'By Tags (1)' })).toBeInTheDocument();
+		expect(pill('Lime Juice')).toHaveTextContent('2');
+		// The only lemon drink has no rum tag
+		expect(pill('Lemon Juice')).toHaveTextContent('0');
+		expect(pill('Lemon Juice')).toBeDisabled();
+
+		await fireEvent.change(screen.getByLabelText('Filter Logic'), { target: { value: 'OR' } });
+		expect(pill('Lemon Juice')).toHaveTextContent('3');
+		expect(pill('Lemon Juice')).not.toBeDisabled();
+	});
+
+	it('counts tags against the selected ingredients', async () => {
+		render(FilterSidebar, { cocktails: COCKTAILS, isOpen: true, selectedIngredients: [LEMON] });
+		await fireEvent.click(screen.getByRole('button', { name: 'By Tags' }));
+
+		expect(pill('Gin')).toHaveTextContent('1');
+		expect(pill('Rum')).toHaveTextContent('0');
+		expect(pill('Rum')).toBeDisabled();
+	});
+
+	it('lists both kinds of active filter on either tab and clears them together', async () => {
+		render(FilterSidebar, {
+			cocktails: COCKTAILS,
+			isOpen: true,
+			selectedTags: [RUM],
+			selectedIngredients: [LIME]
+		});
+		// Chips carry just the name; pills carry a count too
+		const chips = () => screen.queryAllByRole('button', { name: /^(Rum|Lime Juice)$/ });
+
+		expect(chips()).toHaveLength(2);
+		await fireEvent.click(screen.getByRole('button', { name: 'By Ingredients (1)' }));
+		expect(chips()).toHaveLength(2);
+
+		await fireEvent.click(screen.getByRole('button', { name: 'Clear all filters (2)' }));
+		expect(chips()).toHaveLength(0);
+		expect(screen.getByRole('button', { name: 'By Tags' })).toBeInTheDocument();
+		expect(screen.getByRole('button', { name: 'By Ingredients' })).toBeInTheDocument();
+	});
+
 	it('leaves hidden ingredients out of the ingredient filter', async () => {
 		const { ICE, SUGAR, WATER } = Ingredients.Other;
 		render(FilterSidebar, {
