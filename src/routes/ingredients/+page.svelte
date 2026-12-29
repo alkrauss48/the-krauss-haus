@@ -10,29 +10,29 @@
 	import { allCocktails } from '$lib/data/all-cocktails';
 	import { IngredientType } from '$lib/enums/ingredientType';
 	import type { IngredientCategory } from '$lib/types/ingredients';
+	import { getIngredientUsageCounts } from '$lib/utils/ingredients';
 	import {
-		filterIngredientCategoriesBySearch,
-		getIngredientUsageCounts
-	} from '$lib/utils/ingredients';
+		filterIngredientCategories,
+		toUrlKey,
+		writeIngredientsView,
+		type IngredientsView
+	} from '$lib/utils/ingredients-view';
 	import { formatCost, applyTax } from '$lib/utils/cost';
 	import { showAlcohol, showCost } from '$lib/stores/displayPrefs';
 	import { resolve } from '$app/paths';
 
 	export let data: PageData;
 
-	let selectedType: IngredientType | 'homemade' | null = null;
-	let searchTerm = data.searchTerm;
+	// Restored from the URL, so coming back to this page picks up where the guest left off
+	let selectedType = data.view.type;
+	let searchTerm = data.view.search;
 
-	// Keep ?search= in sync with the search bar, without adding history entries
-	function updateSearchURL(term: string): void {
+	// Keep the query string in sync with the page, without adding history entries
+	function updateURL(view: IngredientsView): void {
 		if (!browser) return;
 
 		const url = new URL(window.location.href);
-		if (term.trim()) {
-			url.searchParams.set('search', term.trim());
-		} else {
-			url.searchParams.delete('search');
-		}
+		writeIngredientsView(url.searchParams, view, visibleIngredientCategories);
 
 		const newUrl = `${url.pathname}${url.search}${url.hash}`;
 		if (newUrl === `${window.location.pathname}${window.location.search}${window.location.hash}`) {
@@ -42,11 +42,8 @@
 		window.history.replaceState(currentState, '', newUrl);
 	}
 
-	// Runs on typing and on the clear button
-	$: updateSearchURL(searchTerm);
-
 	// Track which categories are expanded
-	let expandedCategories = new SvelteSet<string>();
+	let expandedCategories = new SvelteSet<string>(data.view.expanded);
 
 	function toggleCategory(categoryLabel: string): void {
 		if (expandedCategories.has(categoryLabel)) {
@@ -91,60 +88,29 @@
 		return null;
 	}
 
-	// Convert category label to URL-friendly key
-	// Handles special characters like & by converting to "and"
-	function categoryToUrlKey(categoryLabel: string): string {
-		return categoryLabel.toLowerCase().replace(/&/g, 'and').replace(/\s+/g, '-');
-	}
-
 	// Generate URL for ingredient filter on cocktails page
 	function getIngredientFilterQuery(ingredientSlug: string): string {
 		const category = findIngredientCategory(ingredientSlug);
 		if (!category) {
 			return '';
 		}
-		const categoryKey = categoryToUrlKey(category.label);
+		const categoryKey = toUrlKey(category.label);
 		return `?ingredient-${categoryKey}=${encodeURIComponent(ingredientSlug)}`;
 	}
 
-	// Filter categories by selected type or homemade filter
-	$: typeFilteredCategories = (() => {
-		if (selectedType === 'homemade') {
-			// Filter for categories that have ingredients with recipes
-			return visibleIngredientCategories
-				.map((category) => {
-					const filteredSubcategories = category.subcategories
-						.map((subcategory) => ({
-							...subcategory,
-							ingredients: subcategory.ingredients.filter(
-								(ingredient) => ingredient.recipe !== undefined
-							)
-						}))
-						.filter((subcategory) => subcategory.ingredients.length > 0);
-
-					if (filteredSubcategories.length > 0) {
-						return {
-							...category,
-							subcategories: filteredSubcategories
-						};
-					}
-					return null;
-				})
-				.filter((category): category is IngredientCategory => category !== null);
-		} else if (selectedType) {
-			return visibleIngredientCategories.filter((category) => category.type === selectedType);
-		}
-		return visibleIngredientCategories;
-	})();
-
-	// Then filter by search term
-	$: filteredCategories = filterIngredientCategoriesBySearch(typeFilteredCategories, searchTerm);
+	// Filter categories by selected type or homemade filter, then by search term
+	$: filteredCategories = filterIngredientCategories(
+		visibleIngredientCategories,
+		selectedType,
+		searchTerm
+	);
 
 	// Calculate ingredient usage counts (computed once)
 	const ingredientUsageCounts = getIngredientUsageCounts(allCocktails);
 
-	// Track previous search term to detect when search is cleared
-	let previousSearchTerm = '';
+	// Track previous search term to detect when search is cleared. Starts at the restored term so
+	// that the restored expansions are not overwritten on load.
+	let previousSearchTerm = searchTerm;
 
 	// Auto-expand/collapse based on search state (only when search changes, not when tabs change)
 	$: {
@@ -165,6 +131,9 @@
 
 		previousSearchTerm = searchTerm;
 	}
+
+	// Must stay below the auto-expand block so it sees the settled state
+	$: updateURL({ type: selectedType, search: searchTerm, expanded: [...expandedCategories] });
 </script>
 
 <svelte:head>
@@ -173,8 +142,10 @@
 	<meta property="og:image" content="https://thekrausshaus.com/images/open-graph/og-root.jpg" />
 </svelte:head>
 
+<!-- No scroll anchoring: the outgoing page sits above this one while it fades out, and removing it
+     would otherwise shift the scroll position SvelteKit just restored on back. -->
 <main
-	class="flex-1 p-6 bg-[#f8f9fa] overflow-y-auto"
+	class="flex-1 p-6 bg-[#f8f9fa] overflow-y-auto [overflow-anchor:none]"
 	in:fly={{ y: 20, duration: 400, delay: 200 }}
 	out:fade={{ duration: 200 }}
 >
