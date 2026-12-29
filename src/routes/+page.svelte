@@ -27,7 +27,7 @@
 </svelte:head>
 
 <main
-	class="flex-1 flex flex-col items-center gap-10 p-6 sm:p-4 md:p-6 font-['Montserrat'] bg-[#f8f9fa] md:justify-center"
+	class="relative flex-1 flex flex-col items-center gap-10 p-6 sm:p-4 md:p-6 font-['Montserrat'] bg-[#f8f9fa] md:justify-center"
 >
 	<header
 		class="text-center p-6 bg-white rounded-xl shadow-sm relative overflow-hidden w-full max-w-[320px] sm:max-w-[400px]"
@@ -141,6 +141,8 @@
 				>Lucas</a
 			>)
 		</p>
+		<!-- Under the credits on small screens; in the page's lower left corner once there's room -->
+		<p class="mt-6 text-xs md:absolute md:bottom-4 md:left-4 md:mt-0">v{__APP_VERSION__}</p>
 	</footer>
 </main>
 
