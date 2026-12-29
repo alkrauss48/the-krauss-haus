@@ -41,6 +41,7 @@ const FANCY_FREE: Cocktail = {
 	],
 	tags: [
 		Tags.BaseAlcohol.WHISKEY,
+		Tags.AlcoholLevel.HIGH,
 		Tags.Technique.STIRRED,
 		Tags.Style.SPIRIT_FORWARD,
 		Tags.Origin.CLASSIC,

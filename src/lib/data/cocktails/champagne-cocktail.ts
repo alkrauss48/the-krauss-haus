@@ -45,6 +45,7 @@ const CHAMPAGNE_COCKTAIL: Cocktail = {
 		Tags.BaseAlcohol.WINE,
 		Tags.BaseAlcohol.BRANDY,
 		Tags.FlavorProfile.BUBBLY,
+		Tags.AlcoholLevel.LOW,
 		Tags.Technique.BUILT,
 		Tags.Origin.CLASSIC,
 		Tags.ServedIn.FLUTE_GLASS,

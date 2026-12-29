@@ -67,7 +67,6 @@ const TIA_MIA: Cocktail = {
 		Tags.FlavorProfile.CITRUS,
 		Tags.Technique.SHAKEN,
 		Tags.Origin.MODERN,
-		Tags.AlcoholLevel.HIGH,
 		Tags.ServedIn.DOUBLE_ROCKS_GLASS
 	]
 };

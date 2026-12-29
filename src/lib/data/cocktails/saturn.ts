@@ -55,7 +55,6 @@ const SATURN: Cocktail = {
 		Tags.FlavorProfile.FRUITY,
 		Tags.FlavorProfile.HERBAL,
 		Tags.FlavorProfile.SPICED,
-		Tags.AlcoholLevel.LOW,
 		Tags.Technique.SHAKEN,
 		Tags.Style.TIKI,
 		Tags.Origin.CLASSIC,

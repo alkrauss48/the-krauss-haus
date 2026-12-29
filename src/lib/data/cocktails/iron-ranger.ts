@@ -58,6 +58,7 @@ const IRON_RANGER: Cocktail = {
 		Tags.FlavorProfile.CITRUS,
 		Tags.FlavorProfile.FRUITY,
 		Tags.FlavorProfile.SPICED,
+		Tags.AlcoholLevel.HIGH,
 		Tags.Technique.SHAKEN,
 		Tags.Style.TIKI,
 		Tags.Origin.MODERN,

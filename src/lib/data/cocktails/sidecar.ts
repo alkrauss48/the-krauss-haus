@@ -42,7 +42,6 @@ const SIDECAR: Cocktail = {
 	tags: [
 		Tags.BaseAlcohol.BRANDY,
 		Tags.FlavorProfile.CITRUS,
-		Tags.AlcoholLevel.HIGH,
 		Tags.Technique.SHAKEN,
 		Tags.Style.SOUR,
 		Tags.Origin.CLASSIC,

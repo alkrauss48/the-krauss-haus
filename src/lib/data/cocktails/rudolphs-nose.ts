@@ -60,6 +60,7 @@ const RUDOLPHS_NOSE: Cocktail = {
 		Tags.FlavorProfile.CITRUS,
 		Tags.FlavorProfile.SPICED,
 		Tags.FlavorProfile.DECADENT,
+		Tags.AlcoholLevel.LOW,
 		Tags.Technique.SHAKEN,
 		Tags.Style.SOUR,
 		Tags.Style.TIKI,

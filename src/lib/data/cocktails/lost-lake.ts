@@ -65,7 +65,6 @@ const LOST_LAKE: Cocktail = {
 		Tags.FlavorProfile.FRUITY,
 		Tags.FlavorProfile.HERBAL,
 		Tags.FlavorProfile.BITTER,
-		Tags.AlcoholLevel.HIGH,
 		Tags.Technique.SHAKEN,
 		Tags.PrepTime.COMPLEX_PREP,
 		Tags.Origin.MODERN,

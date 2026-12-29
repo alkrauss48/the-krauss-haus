@@ -49,6 +49,7 @@ const BITTER_GIUSEPPE: Cocktail = {
 		Tags.BaseAlcohol.WINE,
 		Tags.FlavorProfile.BITTER,
 		Tags.FlavorProfile.HERBAL,
+		Tags.AlcoholLevel.LOW,
 		Tags.Technique.STIRRED,
 		Tags.Style.SPIRIT_FORWARD,
 		Tags.Origin.MODERN,

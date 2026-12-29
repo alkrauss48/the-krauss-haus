@@ -65,7 +65,6 @@ const JUNGLE_BIRD: Cocktail = {
 		Tags.Style.TIKI,
 		Tags.FlavorProfile.CITRUS,
 		Tags.Origin.CLASSIC,
-		Tags.AlcoholLevel.LOW,
 		Tags.ServedIn.DOUBLE_ROCKS_GLASS
 	]
 };

@@ -48,7 +48,6 @@ const KIRSCHWASSER_PUNCH: Cocktail = {
 		Tags.Technique.BUILT,
 		Tags.Style.SPIRIT_FORWARD,
 		Tags.Origin.CLASSIC,
-		Tags.AlcoholLevel.HIGH,
 		Tags.ServedIn.DOUBLE_ROCKS_GLASS
 	]
 };

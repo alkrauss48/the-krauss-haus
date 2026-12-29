@@ -41,6 +41,7 @@ const NAKED_AND_FAMOUS: Cocktail = {
 		Tags.BaseAlcohol.MEZCAL,
 		Tags.FlavorProfile.CITRUS,
 		Tags.FlavorProfile.HERBAL,
+		Tags.AlcoholLevel.LOW,
 		Tags.Technique.SHAKEN,
 		Tags.Style.SOUR,
 		Tags.Origin.MODERN,

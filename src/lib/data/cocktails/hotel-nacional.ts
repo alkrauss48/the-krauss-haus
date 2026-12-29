@@ -50,8 +50,7 @@ const HOTEL_NACIONAL: Cocktail = {
 		Tags.Technique.SHAKEN,
 		Tags.Style.SOUR,
 		Tags.Origin.CLASSIC,
-		Tags.ServedIn.COUPE_GLASS,
-		Tags.AlcoholLevel.LOW
+		Tags.ServedIn.COUPE_GLASS
 	]
 };
 

@@ -46,8 +46,7 @@ const WIDOWS_KISS: Cocktail = {
 		Tags.Technique.STIRRED,
 		Tags.Style.SPIRIT_FORWARD,
 		Tags.Origin.CLASSIC,
-		Tags.ServedIn.NICK_AND_NORA_GLASS,
-		Tags.AlcoholLevel.HIGH
+		Tags.ServedIn.NICK_AND_NORA_GLASS
 	]
 };
 

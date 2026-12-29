@@ -14,9 +14,10 @@ import { allParties, partiesBySlug } from './all-parties';
 import { allBartenders, bartendersBySlug } from './all-bartenders';
 import { allIngredientCategories } from './all-ingredients';
 import { IngredientType } from '$lib/enums/ingredientType';
-import { allTagCategories, tagCategoriesByLabel } from './all-tags';
+import { allTagCategories, tagCategoriesByLabel, Tags } from './all-tags';
 import { menuConfig } from './menu-config';
 import { getCocktailIngredientSlugs } from '$lib/utils/ingredients';
+import { getCocktailStrength } from '$lib/utils/strength';
 import { isCocktailSlot } from '$lib/types/party';
 import type { Cocktail } from '$lib/types/cocktails';
 import type { Ingredient } from '$lib/types/ingredients';
@@ -127,6 +128,29 @@ describe('cocktails', () => {
 				).toBe(true);
 			}
 		}
+	});
+
+	it('tags alcohol level by shots: lower under 1.25, higher over 1.75, neither between', () => {
+		const wrong: string[] = [];
+		for (const cocktail of allCocktails) {
+			// Rounded so float noise can't push a drink sitting exactly on a threshold over it.
+			const shots = Number(getCocktailStrength(cocktail).shots.toFixed(6));
+			const expected =
+				shots < 1.25
+					? [Tags.AlcoholLevel.LOW.label]
+					: shots > 1.75
+						? [Tags.AlcoholLevel.HIGH.label]
+						: [];
+			const actual = (cocktail.tags ?? [])
+				.filter((tag) => tag.category.label === Tags.AlcoholLevel.LOW.category.label)
+				.map((tag) => tag.label);
+			if (actual.join() !== expected.join()) {
+				wrong.push(
+					`${cocktail.slug} (${shots} shots): has "${actual.join()}", needs "${expected.join()}"`
+				);
+			}
+		}
+		expect(wrong).toEqual([]);
 	});
 
 	it('credits only bartenders that have their own page', () => {

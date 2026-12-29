@@ -56,6 +56,7 @@ const MIDNIGHT_CARRIAGE: Cocktail = {
 		Tags.FlavorProfile.FRUITY,
 		Tags.FlavorProfile.CITRUS,
 		Tags.FlavorProfile.SPICED,
+		Tags.AlcoholLevel.HIGH,
 		Tags.Technique.SHAKEN,
 		Tags.Style.TIKI,
 		Tags.Origin.ORIGINAL,

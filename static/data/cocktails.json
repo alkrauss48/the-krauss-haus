@@ -253,10 +253,6 @@
 				"category": "Flavor Profile"
 			},
 			{
-				"label": "Lower Alcohol",
-				"category": "Alcohol Level"
-			},
-			{
 				"label": "Built in Glass",
 				"category": "Technique"
 			},
@@ -1155,6 +1151,10 @@
 				"category": "Flavor Profile"
 			},
 			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
+			},
+			{
 				"label": "Stirred",
 				"category": "Technique"
 			},
@@ -1253,6 +1253,10 @@
 			{
 				"label": "Decadent",
 				"category": "Flavor Profile"
+			},
+			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
 			},
 			{
 				"label": "Shaken",
@@ -1425,6 +1429,10 @@
 				"category": "Flavor Profile"
 			},
 			{
+				"label": "Higher Alcohol",
+				"category": "Alcohol Level"
+			},
+			{
 				"label": "Shaken",
 				"category": "Technique"
 			},
@@ -1515,10 +1523,6 @@
 			{
 				"label": "Coupe Glass",
 				"category": "Served In"
-			},
-			{
-				"label": "Lower Alcohol",
-				"category": "Alcohol Level"
 			},
 			{
 				"label": "Simple Prep",
@@ -2133,6 +2137,10 @@
 				"category": "Flavor Profile"
 			},
 			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
+			},
+			{
 				"label": "Built in Glass",
 				"category": "Technique"
 			},
@@ -2245,10 +2253,6 @@
 			{
 				"label": "Modern",
 				"category": "Origin"
-			},
-			{
-				"label": "Higher Alcohol",
-				"category": "Alcohol Level"
 			},
 			{
 				"label": "Highball Glass",
@@ -2909,10 +2913,6 @@
 			{
 				"label": "Coupe Glass",
 				"category": "Served In"
-			},
-			{
-				"label": "Higher Alcohol",
-				"category": "Alcohol Level"
 			}
 		],
 		"variations": []
@@ -4164,6 +4164,10 @@
 				"category": "Base Alcohol"
 			},
 			{
+				"label": "Higher Alcohol",
+				"category": "Alcohol Level"
+			},
+			{
 				"label": "Stirred",
 				"category": "Technique"
 			},
@@ -4488,10 +4492,6 @@
 			{
 				"label": "Modern",
 				"category": "Origin"
-			},
-			{
-				"label": "Lower Alcohol",
-				"category": "Alcohol Level"
 			},
 			{
 				"label": "Highball Glass",
@@ -5238,6 +5238,10 @@
 			{
 				"label": "Hot",
 				"category": "Temperature"
+			},
+			{
+				"label": "Higher Alcohol",
+				"category": "Alcohol Level"
 			},
 			{
 				"label": "Batched",
@@ -6008,10 +6012,6 @@
 			{
 				"label": "Coupe Glass",
 				"category": "Served In"
-			},
-			{
-				"label": "Lower Alcohol",
-				"category": "Alcohol Level"
 			}
 		],
 		"variations": []
@@ -6374,6 +6374,10 @@
 			{
 				"label": "Spiced",
 				"category": "Flavor Profile"
+			},
+			{
+				"label": "Higher Alcohol",
+				"category": "Alcohol Level"
 			},
 			{
 				"label": "Shaken",
@@ -6886,10 +6890,6 @@
 				"category": "Origin"
 			},
 			{
-				"label": "Lower Alcohol",
-				"category": "Alcohol Level"
-			},
-			{
 				"label": "Double Rocks Glass",
 				"category": "Served In"
 			}
@@ -7182,10 +7182,6 @@
 			{
 				"label": "Classic",
 				"category": "Origin"
-			},
-			{
-				"label": "Higher Alcohol",
-				"category": "Alcohol Level"
 			},
 			{
 				"label": "Double Rocks Glass",
@@ -7677,10 +7673,6 @@
 				"category": "Flavor Profile"
 			},
 			{
-				"label": "Higher Alcohol",
-				"category": "Alcohol Level"
-			},
-			{
 				"label": "Shaken",
 				"category": "Technique"
 			},
@@ -8130,10 +8122,6 @@
 				"category": "Origin"
 			},
 			{
-				"label": "Higher Alcohol",
-				"category": "Alcohol Level"
-			},
-			{
 				"label": "Nick & Nora Glass",
 				"category": "Served In"
 			}
@@ -8512,6 +8500,10 @@
 			{
 				"label": "Spiced",
 				"category": "Flavor Profile"
+			},
+			{
+				"label": "Higher Alcohol",
+				"category": "Alcohol Level"
 			},
 			{
 				"label": "Shaken",
@@ -8962,6 +8954,10 @@
 				"category": "Flavor Profile"
 			},
 			{
+				"label": "Higher Alcohol",
+				"category": "Alcohol Level"
+			},
+			{
 				"label": "Stirred",
 				"category": "Technique"
 			},
@@ -9202,6 +9198,10 @@
 			{
 				"label": "Herbal",
 				"category": "Flavor Profile"
+			},
+			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
 			},
 			{
 				"label": "Shaken",
@@ -11456,6 +11456,10 @@
 				"category": "Base Alcohol"
 			},
 			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
+			},
+			{
 				"label": "Folk",
 				"category": "Origin"
 			},
@@ -11548,6 +11552,10 @@
 			{
 				"label": "Whiskey",
 				"category": "Base Alcohol"
+			},
+			{
+				"label": "Higher Alcohol",
+				"category": "Alcohol Level"
 			},
 			{
 				"label": "Stirred",
@@ -11752,6 +11760,10 @@
 			{
 				"label": "Decadent",
 				"category": "Flavor Profile"
+			},
+			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
 			},
 			{
 				"label": "Shaken",
@@ -12512,10 +12524,6 @@
 				"category": "Flavor Profile"
 			},
 			{
-				"label": "Lower Alcohol",
-				"category": "Alcohol Level"
-			},
-			{
 				"label": "Shaken",
 				"category": "Technique"
 			},
@@ -12820,6 +12828,10 @@
 				"category": "Flavor Profile"
 			},
 			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
+			},
+			{
 				"label": "Flash Blended",
 				"category": "Technique"
 			},
@@ -12900,10 +12912,6 @@
 			{
 				"label": "Citrus",
 				"category": "Flavor Profile"
-			},
-			{
-				"label": "Higher Alcohol",
-				"category": "Alcohol Level"
 			},
 			{
 				"label": "Shaken",
@@ -13040,10 +13048,6 @@
 			{
 				"label": "Classic",
 				"category": "Origin"
-			},
-			{
-				"label": "Higher Alcohol",
-				"category": "Alcohol Level"
 			},
 			{
 				"label": "Highball Glass",
@@ -13310,6 +13314,10 @@
 			{
 				"label": "Citrus",
 				"category": "Flavor Profile"
+			},
+			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
 			},
 			{
 				"label": "Built in Glass",
@@ -13784,10 +13792,6 @@
 			{
 				"label": "Modern",
 				"category": "Origin"
-			},
-			{
-				"label": "Higher Alcohol",
-				"category": "Alcohol Level"
 			},
 			{
 				"label": "Double Rocks Glass",
@@ -14952,10 +14956,6 @@
 			{
 				"label": "Nick & Nora Glass",
 				"category": "Served In"
-			},
-			{
-				"label": "Higher Alcohol",
-				"category": "Alcohol Level"
 			}
 		],
 		"variations": []
