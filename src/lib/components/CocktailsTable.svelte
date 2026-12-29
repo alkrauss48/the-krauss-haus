@@ -13,7 +13,7 @@
 	import type { Tag } from '$lib/types/tags';
 	import type { Ingredient } from '$lib/types/ingredients';
 	import type { LogicMode } from '$lib/types/filters';
-	import { matchesTagsLogic, matchesIngredientsLogic } from '$lib/utils/filterLogic';
+	import { matchesFilters } from '$lib/utils/filterLogic';
 	import { formatVariantIngredients } from '$lib/utils/ingredients';
 	import { fuzzyScore, fuzzyTarget, tokenize } from '$lib/utils/fuzzy';
 	import { getDisplayCost, getDisplayCostPerOz, formatCost } from '$lib/utils/cost';
@@ -205,12 +205,10 @@
 			score: searchTokens.length ? fuzzyScore(searchTokens, searchTargets.get(cocktail)!) : 1
 		}))
 		.filter(({ cocktail, score }) => {
-			const matchesTags = showFilters ? matchesTagsLogic(cocktail, selectedTags, logicMode) : true;
-			const matchesIngredients = showFilters
-				? matchesIngredientsLogic(cocktail, selectedIngredients, logicMode)
-				: true;
+			const matchesSelection =
+				!showFilters || matchesFilters(cocktail, selectedTags, selectedIngredients, logicMode);
 
-			return score > 0 && matchesTags && matchesIngredients;
+			return score > 0 && matchesSelection;
 		})
 		.sort((a, b) => b.score - a.score)
 		.map(({ cocktail }) => cocktail);

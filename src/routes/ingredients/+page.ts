@@ -1,10 +1,7 @@
 import type { PageLoad } from './$types';
+import { visibleIngredientCategories } from '$lib/data/all-ingredients';
+import { readIngredientsView } from '$lib/utils/ingredients-view';
 
-export const load: PageLoad = ({ url }) => {
-	// Parse search term from URL query params
-	const searchTerm = url.searchParams.get('search') || '';
-
-	return {
-		searchTerm
-	};
-};
+export const load: PageLoad = ({ url }) => ({
+	view: readIngredientsView(url.searchParams, visibleIngredientCategories)
+});

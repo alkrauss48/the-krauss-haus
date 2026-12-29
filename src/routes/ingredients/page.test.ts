@@ -6,14 +6,14 @@ const run = (search = '') => (load as any)({ url: new URL(`https://x.test/ingred
 
 describe('/ingredients load', () => {
 	it('defaults to an empty search term', () => {
-		expect(run().searchTerm).toBe('');
+		expect(run().view.search).toBe('');
 	});
 
 	it('passes the search term through', () => {
-		expect(run('?search=lime%20juice').searchTerm).toBe('lime juice');
+		expect(run('?search=lime%20juice').view.search).toBe('lime juice');
 	});
 
 	it('treats an empty search param as no search', () => {
-		expect(run('?search=').searchTerm).toBe('');
+		expect(run('?search=').view.search).toBe('');
 	});
 });

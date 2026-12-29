@@ -7,10 +7,11 @@
 		IngredientCategory,
 		IngredientSubcategory
 	} from '$lib/types/ingredients';
+	import type { Tag } from '$lib/types/tags';
 	import type { Cocktail } from '$lib/types/cocktails';
 	import type { LogicMode } from '$lib/types/filters';
 	import { visibleIngredientCategories } from '$lib/data/all-ingredients';
-	import { matchesIngredientsLogic } from '$lib/utils/filterLogic';
+	import { matchesFilters } from '$lib/utils/filterLogic';
 	import {
 		filterIngredientCategoriesBySearch,
 		getCocktailIngredientSlugs
@@ -18,6 +19,8 @@
 
 	export let cocktails: Cocktail[] = [];
 	export let selectedIngredients: Ingredient[] = [];
+	/** Picked on the other tab; only affects the counts here. */
+	export let selectedTags: Tag[] = [];
 	export let logicMode: LogicMode = 'AND';
 
 	const dispatch = createEventDispatcher<{
@@ -120,7 +123,7 @@
 
 	// Cocktails matching the current selection: the count shown on every selected ingredient
 	$: currentCount = cocktails.filter((cocktail) =>
-		matchesIngredientsLogic(cocktail, selectedIngredients, logicMode)
+		matchesFilters(cocktail, selectedTags, selectedIngredients, logicMode)
 	).length;
 
 	// Calculate cocktail count for an ingredient given current filter state. The filter state is
@@ -129,6 +132,7 @@
 		ingredient: Ingredient,
 		cocktails: Cocktail[],
 		selectedIngredients: Ingredient[],
+		selectedTags: Tag[],
 		logicMode: LogicMode
 	): number {
 		// If this ingredient is already selected, it shows the current result
@@ -140,7 +144,7 @@
 		const hypotheticalIngredients = [...selectedIngredients, ingredient];
 
 		return cocktails.filter((cocktail) => {
-			return matchesIngredientsLogic(cocktail, hypotheticalIngredients, logicMode);
+			return matchesFilters(cocktail, selectedTags, hypotheticalIngredients, logicMode);
 		}).length;
 	}
 
@@ -157,7 +161,9 @@
 		}
 
 		// Check what would happen if we added this ingredient to the current selection
-		return getIngredientCount(ingredient, cocktails, selectedIngredients, logicMode) === 0;
+		return (
+			getIngredientCount(ingredient, cocktails, selectedIngredients, selectedTags, logicMode) === 0
+		);
 	}
 
 	// Toggle ingredient selection
@@ -412,6 +418,7 @@
 										ingredient,
 										cocktails,
 										selectedIngredients,
+										selectedTags,
 										logicMode
 									)}
 									{@const selected = selectedIngredientSlugs.has(ingredient.slug)}

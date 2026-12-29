@@ -15,6 +15,8 @@ A cocktail menu website for The Krauss Haus, a home bar. Live at [thekrausshaus.
 - `npm run format` — Auto-format with Prettier
 - `npm run check` — Svelte type checking
 - `npm run export:data` — Regenerate `static/data/*.json` from the TypeScript data modules
+- `npm version <x.y.z> --no-git-tag-version` — Bump the version shown on the home page; it must
+  match the `vX.Y.Z` release tag or CI fails (see README "Releasing")
 
 ## Project Structure
 

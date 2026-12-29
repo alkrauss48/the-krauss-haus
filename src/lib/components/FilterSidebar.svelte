@@ -32,16 +32,13 @@
 
 	// Set initial mode based on active filters when sidebar opens
 	$: if (isOpen && !hasInitializedMode) {
-		// If ingredients are selected, default to ingredients mode
-		if (selectedIngredients.length > 0) {
-			filterMode = 'ingredients';
-		}
-		// Otherwise default to tags mode
-		else {
-			filterMode = 'tags';
-		}
+		// Open on ingredients only when they are the sole selection
+		filterMode =
+			selectedIngredients.length > 0 && selectedTags.length === 0 ? 'ingredients' : 'tags';
 		hasInitializedMode = true;
 	}
+
+	$: selectedCount = selectedTags.length + selectedIngredients.length;
 
 	// Reset initialization flag when sidebar closes
 	$: if (!isOpen) {
@@ -63,25 +60,13 @@
 
 	onDestroy(() => unlockPageScroll?.());
 
-	// Handle mode change and clear the other filter type
+	// Switch tabs; the selections on both stay active
 	function setFilterMode(mode: FilterMode): void {
 		if (mode === filterMode) return;
 
 		// Save current scroll position
 		if (filterContentElement) {
 			scrollPositions[filterMode] = filterContentElement.scrollTop;
-		}
-
-		if (mode === 'tags') {
-			// Switching to tags mode - clear ingredients
-			if (selectedIngredients.length > 0) {
-				selectedIngredients = [];
-			}
-		} else {
-			// Switching to ingredients mode - clear tags
-			if (selectedTags.length > 0) {
-				selectedTags = [];
-			}
 		}
 
 		filterMode = mode;
@@ -93,8 +78,6 @@
 				filterContentElement.scrollTop = scrollPositions[mode];
 			}
 		}, 0);
-
-		dispatch('filtersChanged', { tags: selectedTags, ingredients: selectedIngredients });
 	}
 
 	function handleTagsChanged(event: CustomEvent<{ tags: Tag[] }>): void {
@@ -118,13 +101,9 @@
 	}
 
 	function clearAllFilters(): void {
-		if (filterMode === 'tags') {
-			selectedTags = [];
-			dispatch('filtersChanged', { tags: [], ingredients: selectedIngredients });
-		} else {
-			selectedIngredients = [];
-			dispatch('filtersChanged', { tags: selectedTags, ingredients: [] });
-		}
+		selectedTags = [];
+		selectedIngredients = [];
+		dispatch('filtersChanged', { tags: [], ingredients: [] });
 	}
 
 	// Find the category color for an ingredient
@@ -196,7 +175,7 @@
 					class:hover:bg-gray-200={filterMode !== 'tags'}
 					on:click={() => setFilterMode('tags')}
 				>
-					By Tags
+					By Tags{selectedTags.length > 0 ? ` (${selectedTags.length})` : ''}
 				</button>
 				<button
 					class="flex-1 px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer"
@@ -208,7 +187,7 @@
 					class:hover:bg-gray-200={filterMode !== 'ingredients'}
 					on:click={() => setFilterMode('ingredients')}
 				>
-					By Ingredients
+					By Ingredients{selectedIngredients.length > 0 ? ` (${selectedIngredients.length})` : ''}
 				</button>
 			</div>
 			<!-- Tab descriptions -->
@@ -222,14 +201,12 @@
 		</div>
 
 		<!-- Clear all button -->
-		{#if (filterMode === 'tags' && selectedTags.length > 0) || (filterMode === 'ingredients' && selectedIngredients.length > 0)}
+		{#if selectedCount > 0}
 			<button
 				on:click={clearAllFilters}
 				class="hidden md:block w-full px-3 py-2 text-sm text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors font-medium cursor-pointer"
 			>
-				Clear all filters ({filterMode === 'tags'
-					? selectedTags.length
-					: selectedIngredients.length})
+				Clear all filters ({selectedCount})
 			</button>
 		{/if}
 
@@ -255,10 +232,11 @@
 	</div>
 
 	<!-- Active Filters Summary -->
-	{#if filterMode === 'tags' && selectedTags.length > 0}
+	{#if selectedCount > 0}
 		<div class="px-6 py-4 bg-amber-50 border-b border-amber-200 flex-shrink-0">
 			<h3 class="text-sm font-medium text-gray-800 mb-2">Active Filters</h3>
-			<div class="flex flex-wrap gap-2">
+			<!-- Capped mid-row, so a cut-off chip hints there are more to scroll to -->
+			<div class="flex flex-wrap gap-2 max-h-27 overflow-y-auto overscroll-contain">
 				{#each selectedTags as tag (tag.label)}
 					<button
 						class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full text-white hover:opacity-80 transition-opacity cursor-pointer"
@@ -278,12 +256,6 @@
 						</svg>
 					</button>
 				{/each}
-			</div>
-		</div>
-	{:else if filterMode === 'ingredients' && selectedIngredients.length > 0}
-		<div class="px-6 py-4 bg-amber-50 border-b border-amber-200 flex-shrink-0">
-			<h3 class="text-sm font-medium text-gray-800 mb-2">Active Filters</h3>
-			<div class="flex flex-wrap gap-2">
 				{#each selectedIngredients as ingredient (ingredient.slug)}
 					{@const categoryColor = getIngredientCategoryColor(ingredient)}
 					<button
@@ -314,6 +286,7 @@
 			<TagFilter
 				{cocktails}
 				{selectedTags}
+				{selectedIngredients}
 				{logicMode}
 				on:filtersChanged={handleTagsChanged}
 				on:toggleSidebar={() => {}}
@@ -322,6 +295,7 @@
 			<IngredientFilter
 				{cocktails}
 				{selectedIngredients}
+				{selectedTags}
 				{logicMode}
 				on:filtersChanged={handleIngredientsChanged}
 				on:toggleSidebar={() => {}}

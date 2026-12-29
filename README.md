@@ -104,6 +104,16 @@ docker run -p 8080:3000 krauss-haus
 
 The site will be available at `http://localhost:8080`
 
+### Releasing
+
+The version in `package.json` is shown in the lower left corner of the home page. For each release:
+
+1. Bump it with `npm version <x.y.z> --no-git-tag-version`, and commit `package.json` and
+   `package-lock.json`.
+2. Once that is merged to `main`, create the matching `vX.Y.Z` GitHub release.
+
+CI refuses to build the image if the tag and `package.json` disagree.
+
 ## Image Generation
 
 Images have been generated with ChatGPT, from one prompt template for cocktails and another for

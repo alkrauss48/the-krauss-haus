@@ -3,13 +3,16 @@
 	import { SvelteSet, SvelteMap } from 'svelte/reactivity';
 	import { slide } from 'svelte/transition';
 	import type { Tag } from '$lib/types/tags';
+	import type { Ingredient } from '$lib/types/ingredients';
 	import type { Cocktail } from '$lib/types/cocktails';
 	import type { LogicMode } from '$lib/types/filters';
 	import { allTagCategories } from '$lib/data/all-tags';
-	import { matchesTagsLogic } from '$lib/utils/filterLogic';
+	import { matchesFilters } from '$lib/utils/filterLogic';
 
 	export let cocktails: Cocktail[] = [];
 	export let selectedTags: Tag[] = [];
+	/** Picked on the other tab; only affects the counts here. */
+	export let selectedIngredients: Ingredient[] = [];
 	export let logicMode: LogicMode = 'AND';
 
 	const dispatch = createEventDispatcher<{
@@ -49,16 +52,17 @@
 
 	// Cocktail count per tag label: the current result for a selected tag, or what the result
 	// would be if an unselected tag were added. Computed once per selection or logic change.
-	$: tagCounts = countTags(cocktails, tagsByCategory, selectedTags, logicMode);
+	$: tagCounts = countTags(cocktails, tagsByCategory, selectedTags, selectedIngredients, logicMode);
 
 	function countTags(
 		cocktails: Cocktail[],
 		tagsByCategory: Map<string, Tag[]>,
 		selectedTags: Tag[],
+		selectedIngredients: Ingredient[],
 		logicMode: LogicMode
 	): Map<string, number> {
 		const currentCount = cocktails.filter((cocktail) =>
-			matchesTagsLogic(cocktail, selectedTags, logicMode)
+			matchesFilters(cocktail, selectedTags, selectedIngredients, logicMode)
 		).length;
 		const selectedLabels = new Set(selectedTags.map((tag) => tag.label));
 
@@ -72,8 +76,9 @@
 				const hypotheticalTags = [...selectedTags, tag];
 				counts.set(
 					tag.label,
-					cocktails.filter((cocktail) => matchesTagsLogic(cocktail, hypotheticalTags, logicMode))
-						.length
+					cocktails.filter((cocktail) =>
+						matchesFilters(cocktail, hypotheticalTags, selectedIngredients, logicMode)
+					).length
 				);
 			}
 		}

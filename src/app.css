@@ -34,3 +34,9 @@ body {
 html {
 	scroll-padding-top: 3.5rem;
 }
+
+/* No scroll anchoring: on navigation the outgoing page sits above the incoming one while it fades
+   out, and removing it would shift the scroll position SvelteKit just restored on back. */
+html {
+	overflow-anchor: none;
+}

@@ -11,6 +11,7 @@ import { tick } from 'svelte';
 import type { Cocktail } from '$lib/types/cocktails';
 import { CocktailMethod } from '$lib/enums/methods';
 import { Ingredients } from '$lib/data/all-ingredients';
+import { Tags } from '$lib/data/all-tags';
 import { displayPrefs } from '$lib/stores/displayPrefs';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
@@ -134,6 +135,32 @@ describe('CocktailsTable', () => {
 	it('ignores the search box entirely when search is disabled', () => {
 		renderTable({ showSearch: false, initialSearchTerm: 'nothing-matches-this' });
 		expect(visibleTitles()).toEqual(['Mai Tai', 'Negroni']);
+	});
+
+	it('filters by tags and ingredients together', () => {
+		const lime = [{ ingredient: Ingredients.Citrus.LIME }];
+		const tags = [Tags.Style.TIKI];
+		const props = {
+			cocktails: [
+				{ ...NEGRONI, title: 'Both', slug: 'both', tags, ingredients: lime },
+				{ ...NEGRONI, title: 'Tag only', slug: 'tag-only', tags },
+				{ ...NEGRONI, title: 'Lime only', slug: 'lime-only', ingredients: lime },
+				NEGRONI
+			],
+			initialSelectedTags: tags,
+			initialSelectedIngredients: [Ingredients.Citrus.LIME]
+		};
+
+		// Filter categories in the sidebar are headings too, so look at the table's links
+		const titles = () =>
+			screen.getAllByRole('link').map((link) => link.querySelector('h3')?.textContent);
+
+		const { unmount } = render(CocktailsTable, props);
+		expect(titles()).toEqual(['Both']);
+		unmount();
+
+		render(CocktailsTable, { ...props, initialLogicMode: 'OR' });
+		expect(titles()).toEqual(['Both', 'Tag only', 'Lime only']);
 	});
 
 	it('closes the filter sidebar from a button that shows the live result count', async () => {
