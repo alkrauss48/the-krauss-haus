@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const DARK_N_STORMY: Cocktail = {
 	title: "Dark 'n' Stormy",
-	description: 'Dark rum, ginger beer, lime.',
+	description: 'Dark rum, ginger beer, lime, angostura bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/dark-n-stormy.webp',
 	thumbnailImagePath:
@@ -29,6 +29,10 @@ const DARK_N_STORMY: Cocktail = {
 		{
 			amount: '.5oz',
 			ingredient: Ingredients.Citrus.LIME
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.ANGOSTURA
 		},
 		{
 			label: 'Garnish: Lime wedge',

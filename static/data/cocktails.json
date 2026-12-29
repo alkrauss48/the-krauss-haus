@@ -13,7 +13,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 37.9,
+			"abv": 38.4,
 			"shots": 2.1,
 			"volume_oz": 3.4,
 			"unknown_abv": [],
@@ -377,7 +377,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 36.4,
+			"abv": 37,
 			"shots": 1.7,
 			"volume_oz": 2.8,
 			"unknown_abv": [],
@@ -537,7 +537,7 @@
 		"slug": "ancient-mariner",
 		"title": "Ancient Mariner",
 		"subtitle": null,
-		"description": "Demerara rum, blended light rum, blanc rhum agricole, allspice dram, lime, grapefruit, demerara syrup, mint.",
+		"description": "Demerara rum, blended light rum, blanc rhum agricole, allspice dram, lime, grapefruit, demerara syrup, grapefruit bitters, mint.",
 		"url": "/cocktails/ancient-mariner",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/ancient-mariner.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/ancient-mariner.webp",
@@ -547,8 +547,8 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 20.7,
-			"shots": 1.6,
+			"abv": 21,
+			"shots": 1.7,
 			"volume_oz": 4.7,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
@@ -596,6 +596,12 @@
 				"kind": "ingredient",
 				"slug": "grapefruit",
 				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "grapefruit-bitters",
+				"amount": "2 dashes",
 				"label": null
 			},
 			{
@@ -1089,12 +1095,10 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 18.9,
-			"shots": 1.2,
+			"abv": 20.4,
+			"shots": 1.3,
 			"volume_oz": 3.8,
-			"unknown_abv": [
-				"Orange Bitters"
-			],
+			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
 		"notes": null,
@@ -1149,10 +1153,6 @@
 			{
 				"label": "Herbal",
 				"category": "Flavor Profile"
-			},
-			{
-				"label": "Lower Alcohol",
-				"category": "Alcohol Level"
 			},
 			{
 				"label": "Stirred",
@@ -1545,7 +1545,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 28.7,
+			"abv": 28.9,
 			"shots": 1.8,
 			"volume_oz": 3.8,
 			"unknown_abv": [],
@@ -1721,7 +1721,7 @@
 		"slug": "canelazo",
 		"title": "Canelazo",
 		"subtitle": null,
-		"description": "Cachaça, orange, cinnamon, clove, star anise, brown sugar, hot water.",
+		"description": "Cachaça, orange, cinnamon, clove, star anise, brown sugar, tiki bitters, hot water.",
 		"url": "/cocktails/canelazo",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/canelazo.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/canelazo.webp",
@@ -1731,13 +1731,13 @@
 		"has_straw": false,
 		"servings": 5,
 		"strength": {
-			"abv": 5.9,
+			"abv": 6,
 			"shots": 0.8,
 			"volume_oz": 8.1,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
-		"notes": "Simmer (do not boil) for 15 minutes without Cachaça. Remove from heat, strain, then add Cachaça. Or optionally, allow each guest to add their own Cachaça to the drink.",
+		"notes": "Simmer (do not boil) for 15 minutes without Cachaça. Remove from heat, strain, then add Cachaça and bitters. Or optionally, allow each guest to add their own Cachaça to the drink.",
 		"bartender_slug": null,
 		"ingredients": [
 			{
@@ -1785,6 +1785,12 @@
 				"slug": "sugar",
 				"amount": null,
 				"label": "1/3C brown sugar"
+			},
+			{
+				"kind": "ingredient",
+				"slug": "tiki-bitters",
+				"amount": "5 dashes",
+				"label": null
 			}
 		],
 		"tags": [
@@ -2447,7 +2453,7 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 24.1,
+			"abv": 24.4,
 			"shots": 2,
 			"volume_oz": 5,
 			"unknown_abv": [],
@@ -2671,7 +2677,7 @@
 		"slug": "corn-n-oil",
 		"title": "Corn 'n Oil",
 		"subtitle": null,
-		"description": "Jamaican rum, falernum, lime, angostura bitters.",
+		"description": "Jamaican rum, falernum, lime, tiki bitters.",
 		"url": "/cocktails/corn-n-oil",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/corn-n-oil.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/corn-n-oil.webp",
@@ -2710,7 +2716,7 @@
 			},
 			{
 				"kind": "ingredient",
-				"slug": "angostura-bitters",
+				"slug": "tiki-bitters",
 				"amount": "2 dashes",
 				"label": null
 			},
@@ -3110,7 +3116,7 @@
 		"slug": "dark-n-stormy",
 		"title": "Dark 'n' Stormy",
 		"subtitle": null,
-		"description": "Dark rum, ginger beer, lime.",
+		"description": "Dark rum, ginger beer, lime, angostura bitters.",
 		"url": "/cocktails/dark-n-stormy",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/dark-n-stormy.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/dark-n-stormy.webp",
@@ -3120,9 +3126,9 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 11.4,
-			"shots": 1.3,
-			"volume_oz": 7,
+			"abv": 11.6,
+			"shots": 1.4,
+			"volume_oz": 7.1,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -3145,6 +3151,12 @@
 				"kind": "ingredient",
 				"slug": "lime",
 				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "angostura-bitters",
+				"amount": "2 dashes",
 				"label": null
 			},
 			{
@@ -3418,7 +3430,7 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 18.1,
+			"abv": 18.3,
 			"shots": 1.5,
 			"volume_oz": 5.1,
 			"unknown_abv": [],
@@ -3612,7 +3624,7 @@
 		"slug": "donga-punch",
 		"title": "Donga Punch",
 		"subtitle": null,
-		"description": "Aged rhum agricole, grapefruit, cinnamon syrup, lime.",
+		"description": "Aged rhum agricole, grapefruit, cinnamon syrup, lime, grapefruit bitters.",
 		"url": "/cocktails/donga-punch",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/donga-punch.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/donga-punch.webp",
@@ -3622,9 +3634,9 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 15.1,
-			"shots": 1.3,
-			"volume_oz": 5.3,
+			"abv": 15.3,
+			"shots": 1.4,
+			"volume_oz": 5.4,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -3653,6 +3665,12 @@
 				"kind": "ingredient",
 				"slug": "lime",
 				"amount": ".75oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "grapefruit-bitters",
+				"amount": "2 dashes",
 				"label": null
 			}
 		],
@@ -4118,7 +4136,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 36.1,
+			"abv": 36.7,
 			"shots": 1.9,
 			"volume_oz": 3.1,
 			"unknown_abv": [],
@@ -4514,7 +4532,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 14.9,
+			"abv": 15,
 			"shots": 1.4,
 			"volume_oz": 5.8,
 			"unknown_abv": [],
@@ -4636,8 +4654,8 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 17.1,
-			"shots": 1.3,
+			"abv": 17.9,
+			"shots": 1.4,
 			"volume_oz": 4.6,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
@@ -4830,7 +4848,7 @@
 		"slug": "gilda",
 		"title": "Gilda",
 		"subtitle": null,
-		"description": "Blanco tequila, cinnamon syrup, lime, pineapple.",
+		"description": "Blanco tequila, cinnamon syrup, lime, pineapple, grapefruit bitters.",
 		"url": "/cocktails/gilda",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/gilda.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/gilda.webp",
@@ -4840,8 +4858,8 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 18.3,
-			"shots": 1.3,
+			"abv": 18.6,
+			"shots": 1.4,
 			"volume_oz": 4.4,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
@@ -4871,6 +4889,12 @@
 				"kind": "ingredient",
 				"slug": "pineapple",
 				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "grapefruit-bitters",
+				"amount": "2 dashes",
 				"label": null
 			},
 			{
@@ -4988,7 +5012,7 @@
 		"slug": "gin-and-tonic",
 		"title": "Gin and Tonic",
 		"subtitle": null,
-		"description": "Gin, tonic water, lime wedge.",
+		"description": "Gin, grapefruit bitters, tonic water, lime wedge.",
 		"url": "/cocktails/gin-and-tonic",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/gin-and-tonic.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/gin-and-tonic.webp",
@@ -4998,9 +5022,9 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 12.2,
+			"abv": 12.5,
 			"shots": 1.2,
-			"volume_oz": 5.8,
+			"volume_oz": 5.9,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -5011,6 +5035,12 @@
 				"kind": "ingredient",
 				"slug": "tanqueray",
 				"amount": "1.5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "grapefruit-bitters",
+				"amount": "2 dashes",
 				"label": null
 			},
 			{
@@ -5426,7 +5456,7 @@
 		"slug": "hemingway-daiquiri",
 		"title": "Hemingway Daiquiri",
 		"subtitle": null,
-		"description": "Blended light rum, maraschino liqueur, lime, grapefruit.",
+		"description": "Blended light rum, maraschino liqueur, lime, grapefruit, grapefruit bitters.",
 		"url": "/cocktails/hemingway-daiquiri",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/hemingway-daiquiri.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/hemingway-daiquiri.webp",
@@ -5436,8 +5466,8 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 21,
-			"shots": 1.6,
+			"abv": 21.2,
+			"shots": 1.7,
 			"volume_oz": 4.7,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
@@ -5467,6 +5497,12 @@
 				"kind": "ingredient",
 				"slug": "grapefruit",
 				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "grapefruit-bitters",
+				"amount": "2 dashes",
 				"label": null
 			},
 			{
@@ -5522,8 +5558,8 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 17.2,
-			"shots": 1.5,
+			"abv": 17.6,
+			"shots": 1.6,
 			"volume_oz": 5.4,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
@@ -5820,7 +5856,7 @@
 		"slug": "hot-toddy",
 		"title": "Hot Toddy",
 		"subtitle": null,
-		"description": "Bourbon, benedictine, spiced tea, honey, lemon, cinnamon, maraschino cherry.",
+		"description": "Bourbon, benedictine, spiced tea, honey, lemon, tiki bitters, cinnamon, maraschino cherry.",
 		"url": "/cocktails/hot-toddy",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/hot-toddy.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/hot-toddy.webp",
@@ -5830,7 +5866,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 13.6,
+			"abv": 13.8,
 			"shots": 1.6,
 			"volume_oz": 7,
 			"unknown_abv": [],
@@ -5868,6 +5904,12 @@
 				"slug": "lemon",
 				"amount": null,
 				"label": "1/4 Lemon, juiced"
+			},
+			{
+				"kind": "ingredient",
+				"slug": "tiki-bitters",
+				"amount": "2 dashes",
+				"label": null
 			},
 			{
 				"kind": "ingredient",
@@ -6106,7 +6148,7 @@
 		"slug": "hurricane",
 		"title": "Hurricane",
 		"subtitle": null,
-		"description": "Jamaican rum blend, fassionola, lemon.",
+		"description": "Jamaican rum blend, fassionola, lemon, tiki bitters.",
 		"url": "/cocktails/hurricane",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/hurricane.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/hurricane.webp",
@@ -6116,8 +6158,8 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 19.5,
-			"shots": 1.5,
+			"abv": 19.7,
+			"shots": 1.6,
 			"volume_oz": 4.7,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
@@ -6153,6 +6195,12 @@
 				"kind": "ingredient",
 				"slug": "lemon",
 				"amount": ".75oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "tiki-bitters",
+				"amount": "2 dashes",
 				"label": null
 			},
 			{
@@ -6478,7 +6526,7 @@
 		"slug": "jager-old-fashioned",
 		"title": "Jäger Old Fashioned",
 		"subtitle": null,
-		"description": "Jägermeister, rye whiskey, maple syrup, aromatic bitters, orange twist.",
+		"description": "Jägermeister, rye whiskey, maple syrup, black walnut bitters, orange twist.",
 		"url": "/cocktails/jager-old-fashioned",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/jager-old-fashioned.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/jager-old-fashioned.webp",
@@ -6488,7 +6536,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 31.5,
+			"abv": 31.2,
 			"shots": 1.4,
 			"volume_oz": 2.7,
 			"unknown_abv": [],
@@ -6517,7 +6565,7 @@
 			},
 			{
 				"kind": "ingredient",
-				"slug": "angostura-bitters",
+				"slug": "black-walnut-bitters",
 				"amount": "1 dash",
 				"label": null
 			},
@@ -6574,7 +6622,7 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 24.6,
+			"abv": 24.8,
 			"shots": 2.3,
 			"volume_oz": 5.7,
 			"unknown_abv": [],
@@ -6804,7 +6852,7 @@
 		"slug": "jungle-bird",
 		"title": "Jungle Bird",
 		"subtitle": null,
-		"description": "Dark rum, campari, pineapple, lime, demarara syrup.",
+		"description": "Dark rum, campari, pineapple, lime, demarara syrup, grapefruit bitters.",
 		"url": "/cocktails/jungle-bird",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/jungle-bird.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/jungle-bird.webp",
@@ -6814,9 +6862,9 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 13.1,
+			"abv": 13.3,
 			"shots": 1.3,
-			"volume_oz": 5.9,
+			"volume_oz": 6,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -6851,6 +6899,12 @@
 				"kind": "ingredient",
 				"slug": "demerara-syrup",
 				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "grapefruit-bitters",
+				"amount": "1 dash",
 				"label": null
 			},
 			{
@@ -7525,8 +7579,10 @@
 				"name": "Gimlet",
 				"ingredients": [
 					{
-						"kind": "text",
-						"text": "Classic cocktail. No soda water. Serve up"
+						"kind": "ingredient",
+						"slug": "grapefruit-bitters",
+						"amount": null,
+						"label": "Classic cocktail. No soda water. Add 1 dash grapefruit bitters. Serve up."
 					}
 				]
 			},
@@ -7573,7 +7629,7 @@
 		"slug": "lost-lake",
 		"title": "Lost Lake",
 		"subtitle": null,
-		"description": "Jamaican rum blend, maraschino liqueur, campari, passion fruit syrup, lime, pineapple, maraschino cherry.",
+		"description": "Jamaican rum blend, maraschino liqueur, campari, passion fruit syrup, lime, pineapple, grapefruit bitters, maraschino cherry.",
 		"url": "/cocktails/lost-lake",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/lost-lake.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/lost-lake.webp",
@@ -7583,9 +7639,9 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 18.2,
+			"abv": 18.3,
 			"shots": 1.7,
-			"volume_oz": 5.6,
+			"volume_oz": 5.7,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -7632,6 +7688,12 @@
 				"kind": "ingredient",
 				"slug": "pineapple",
 				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "grapefruit-bitters",
+				"amount": "1 dash",
 				"label": null
 			},
 			{
@@ -7843,7 +7905,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 31.8,
+			"abv": 31.9,
 			"shots": 1.9,
 			"volume_oz": 3.7,
 			"unknown_abv": [],
@@ -8050,7 +8112,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 24.3,
+			"abv": 24.5,
 			"shots": 1.6,
 			"volume_oz": 4,
 			"unknown_abv": [],
@@ -8142,7 +8204,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 35,
+			"abv": 35.3,
 			"shots": 2.1,
 			"volume_oz": 3.6,
 			"unknown_abv": [],
@@ -8422,7 +8484,7 @@
 		"slug": "midnight-carriage",
 		"title": "Midnight Carriage",
 		"subtitle": null,
-		"description": "Cachaça, jamaican rum, apple strudel liqueur, overproof blended rum, lemon, honey-ginger syrup, black walnut.",
+		"description": "Cachaça, jamaican rum, apple strudel liqueur, overproof blended rum, lemon, honey, black walnut and tiki bitters.",
 		"url": "/cocktails/midnight-carriage",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/pumpkin-buggy.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/pumpkin-buggy.webp",
@@ -8432,9 +8494,9 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 19.3,
+			"abv": 19.7,
 			"shots": 1.8,
-			"volume_oz": 5.7,
+			"volume_oz": 5.4,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -8462,7 +8524,7 @@
 			{
 				"kind": "ingredient",
 				"slug": "apple-strudel-liqueuer",
-				"amount": ".75oz",
+				"amount": ".5oz",
 				"label": null
 			},
 			{
@@ -8473,13 +8535,19 @@
 			},
 			{
 				"kind": "ingredient",
-				"slug": "honey-ginger-syrup",
+				"slug": "honey-syrup",
 				"amount": ".75oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
 				"slug": "black-walnut-bitters",
+				"amount": "2 dashes",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "tiki-bitters",
 				"amount": "2 dashes",
 				"label": null
 			}
@@ -8994,7 +9062,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 8.7,
+			"abv": 8.8,
 			"shots": 1,
 			"volume_oz": 7,
 			"unknown_abv": [],
@@ -9366,7 +9434,7 @@
 		"slug": "navy-grog",
 		"title": "Navy Grog",
 		"subtitle": null,
-		"description": "Jamaican rum, demerara rum, honey syrup, lime, grapefruit, angostura bitters, soda water.",
+		"description": "Jamaican rum, demerara rum, honey syrup, lime, grapefruit, grapefruit bitters, soda water.",
 		"url": "/cocktails/navy-grog",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/navy-grog.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/navy-grog.webp",
@@ -9376,7 +9444,7 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 15.9,
+			"abv": 16,
 			"shots": 1.9,
 			"volume_oz": 7.3,
 			"unknown_abv": [],
@@ -9423,7 +9491,7 @@
 			},
 			{
 				"kind": "ingredient",
-				"slug": "angostura-bitters",
+				"slug": "grapefruit-bitters",
 				"amount": "2 dashes",
 				"label": null
 			},
@@ -9602,7 +9670,7 @@
 		"slug": "negroni-bianco-bergamotto",
 		"title": "Negroni Bianco Bergamotto",
 		"subtitle": null,
-		"description": "Gin, italicus, dry vermouth, lemon twist.",
+		"description": "Gin, italicus, dry vermouth, orange bitters, lemon twist.",
 		"url": "/cocktails/negroni-bianco-bergamotto",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/negroni-bianco-bergamotto.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/negroni-bianco-bergamotto.webp",
@@ -9612,9 +9680,9 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 23.6,
+			"abv": 23.7,
 			"shots": 1.4,
-			"volume_oz": 3.6,
+			"volume_oz": 3.7,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -9637,6 +9705,12 @@
 				"kind": "ingredient",
 				"slug": "dolin-vermouth-dry",
 				"amount": "1oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "orange-bitters",
+				"amount": "2 dashes",
 				"label": null
 			},
 			{
@@ -9688,7 +9762,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 22,
+			"abv": 22.2,
 			"shots": 1.6,
 			"volume_oz": 4.4,
 			"unknown_abv": [],
@@ -9964,7 +10038,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 34.2,
+			"abv": 34.3,
 			"shots": 1.6,
 			"volume_oz": 2.8,
 			"unknown_abv": [],
@@ -10034,7 +10108,7 @@
 		"slug": "painkiller",
 		"title": "Painkiller",
 		"subtitle": null,
-		"description": "Demerara rum, pineapple, cream of coconut, orange, nutmeg.",
+		"description": "Demerara rum, pineapple, cream of coconut, orange, tiki bitters, nutmeg.",
 		"url": "/cocktails/painkiller",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/painkiller.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/painkiller.webp",
@@ -10044,7 +10118,7 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 8.6,
+			"abv": 8.7,
 			"shots": 1.4,
 			"volume_oz": 10,
 			"unknown_abv": [],
@@ -10075,6 +10149,12 @@
 				"kind": "ingredient",
 				"slug": "cream-of-coconut",
 				"amount": "1oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "tiki-bitters",
+				"amount": "1 dash",
 				"label": null
 			},
 			{
@@ -10124,7 +10204,7 @@
 		"slug": "paloma",
 		"title": "Paloma",
 		"subtitle": null,
-		"description": "Blanco tequila, grapefruit, lime, agave, soda water, salt.",
+		"description": "Blanco tequila, grapefruit, lime, agave, grapefruit bitters, soda water, salt.",
 		"url": "/cocktails/paloma",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/paloma.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/paloma.webp",
@@ -10134,9 +10214,9 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 9.5,
-			"shots": 1.3,
-			"volume_oz": 8.4,
+			"abv": 9.7,
+			"shots": 1.4,
+			"volume_oz": 8.5,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -10165,6 +10245,12 @@
 				"kind": "ingredient",
 				"slug": "agave-nectar",
 				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "grapefruit-bitters",
+				"amount": "2 dashes",
 				"label": null
 			},
 			{
@@ -10824,7 +10910,7 @@
 		"slug": "planters-punch",
 		"title": "Planter's Punch",
 		"subtitle": null,
-		"description": "Jamaican rum, demerara syrup, lime, angostura bitters.",
+		"description": "Jamaican rum, demerara syrup, lime, tiki and angostura bitters.",
 		"url": "/cocktails/planters-punch",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/planters-punch.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/planters-punch.webp",
@@ -10863,8 +10949,14 @@
 			},
 			{
 				"kind": "ingredient",
+				"slug": "tiki-bitters",
+				"amount": "2 dashes",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
 				"slug": "angostura-bitters",
-				"amount": "3 dashes",
+				"amount": "1 dash",
 				"label": null
 			},
 			{
@@ -10910,7 +11002,7 @@
 		"slug": "plunderers-punch",
 		"title": "Plunderer's Punch",
 		"subtitle": null,
-		"description": "Black spiced rum, dark berry liqueur, lime, licor 43, vanilla, angostura bitters.",
+		"description": "Black spiced rum, dark berry liqueur, lime, licor 43, vanilla, tiki bitters.",
 		"url": "/cocktails/plunderers-punch",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/plunderers-punch.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/plunderers-punch.webp",
@@ -10961,7 +11053,7 @@
 			},
 			{
 				"kind": "ingredient",
-				"slug": "angostura-bitters",
+				"slug": "tiki-bitters",
 				"amount": "1 dash",
 				"label": null
 			}
@@ -11006,7 +11098,7 @@
 		"slug": "port-light",
 		"title": "Port Light",
 		"subtitle": null,
-		"description": "Bourbon, honey, lemon, passion fruit.",
+		"description": "Bourbon, honey, lemon, passion fruit, tiki bitters.",
 		"url": "/cocktails/port-light",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/port-light.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/port-light.webp",
@@ -11016,7 +11108,7 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 21.3,
+			"abv": 21.5,
 			"shots": 1.7,
 			"volume_oz": 4.7,
 			"unknown_abv": [],
@@ -11047,6 +11139,12 @@
 				"kind": "ingredient",
 				"slug": "passionfruit-syrup",
 				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "tiki-bitters",
+				"amount": "2 dashes",
 				"label": null
 			},
 			{
@@ -11110,7 +11208,7 @@
 		"slug": "queens-park-swizzle",
 		"title": "Queen's Park Swizzle",
 		"subtitle": null,
-		"description": "Demerara rum, mint, lime, demerara syrup, angostura bitters.",
+		"description": "Demerara rum, mint, lime, demerara syrup, grapefruit bitters.",
 		"url": "/cocktails/queens-park-swizzle",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/queens-park-swizzle.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/queens-park-swizzle.webp",
@@ -11120,7 +11218,7 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 22.2,
+			"abv": 22.3,
 			"shots": 1.5,
 			"volume_oz": 4,
 			"unknown_abv": [],
@@ -11155,7 +11253,7 @@
 			},
 			{
 				"kind": "ingredient",
-				"slug": "angostura-bitters",
+				"slug": "grapefruit-bitters",
 				"amount": "2 dashes",
 				"label": null
 			},
@@ -11508,7 +11606,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 35.4,
+			"abv": 36,
 			"shots": 1.8,
 			"volume_oz": 3.1,
 			"unknown_abv": [],
@@ -11948,7 +12046,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 31.7,
+			"abv": 32,
 			"shots": 1.5,
 			"volume_oz": 2.8,
 			"unknown_abv": [],
@@ -11972,7 +12070,7 @@
 			{
 				"kind": "ingredient",
 				"slug": "angostura-bitters",
-				"amount": "2 dashes",
+				"amount": "1 dash",
 				"label": null
 			},
 			{
@@ -12020,7 +12118,7 @@
 		"slug": "rum-runner",
 		"title": "Rum Runner",
 		"subtitle": null,
-		"description": "Light rum, dark rum, stone fruit liqueur, dark berry crème, pineapple, grenadine, lime, orange.",
+		"description": "Light rum, dark rum, stone fruit liqueur, dark berry crème, pineapple, grenadine, lime, orange, tiki bitters.",
 		"url": "/cocktails/rum-runner",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/rum-runner.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/rum-runner.webp",
@@ -12030,9 +12128,9 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 15.6,
+			"abv": 15.1,
 			"shots": 1.8,
-			"volume_oz": 6.9,
+			"volume_oz": 7.2,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -12072,7 +12170,7 @@
 			{
 				"kind": "ingredient",
 				"slug": "grenadine",
-				"amount": ".25oz",
+				"amount": ".5oz",
 				"label": null
 			},
 			{
@@ -12085,6 +12183,12 @@
 				"kind": "ingredient",
 				"slug": "orange",
 				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "tiki-bitters",
+				"amount": "2 dashes",
 				"label": null
 			},
 			{
@@ -12440,7 +12544,7 @@
 		"slug": "saturn",
 		"title": "Saturn",
 		"subtitle": null,
-		"description": "Gin, passion fruit, lemon, orgeat, falernum.",
+		"description": "Gin, passion fruit, lemon, orgeat, falernum, grapefruit bitters.",
 		"url": "/cocktails/saturn",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/saturn.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/saturn.webp",
@@ -12450,7 +12554,7 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 20.5,
+			"abv": 20.8,
 			"shots": 1.3,
 			"volume_oz": 3.8,
 			"unknown_abv": [],
@@ -12487,6 +12591,12 @@
 				"kind": "ingredient",
 				"slug": "falernum",
 				"amount": ".25oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "grapefruit-bitters",
+				"amount": "2 dashes",
 				"label": null
 			},
 			{
@@ -12658,7 +12768,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 19.2,
+			"abv": 19.6,
 			"shots": 1.4,
 			"volume_oz": 4.4,
 			"unknown_abv": [],
@@ -12864,7 +12974,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 23.8,
+			"abv": 24.1,
 			"shots": 1.5,
 			"volume_oz": 3.8,
 			"unknown_abv": [],
@@ -13180,8 +13290,8 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 18.5,
-			"shots": 1.3,
+			"abv": 18.9,
+			"shots": 1.4,
 			"volume_oz": 4.3,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
@@ -14220,7 +14330,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 30.9,
+			"abv": 31.1,
 			"shots": 2.2,
 			"volume_oz": 4.3,
 			"unknown_abv": [],
@@ -14510,7 +14620,7 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 19,
+			"abv": 19.5,
 			"shots": 1.4,
 			"volume_oz": 4.4,
 			"unknown_abv": [],
@@ -15266,8 +15376,8 @@
 		"has_straw": true,
 		"servings": null,
 		"strength": {
-			"abv": 27.1,
-			"shots": 2.6,
+			"abv": 27.3,
+			"shots": 2.7,
 			"volume_oz": 5.9,
 			"unknown_abv": [],
 			"unmeasured_toppers": []

@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const PLUNDERERS_PUNCH: Cocktail = {
 	title: "Plunderer's Punch",
-	description: 'Black spiced rum, dark berry liqueur, lime, licor 43, vanilla, angostura bitters.',
+	description: 'Black spiced rum, dark berry liqueur, lime, licor 43, vanilla, tiki bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/plunderers-punch.webp',
 	thumbnailImagePath:
@@ -40,7 +40,7 @@ const PLUNDERERS_PUNCH: Cocktail = {
 		},
 		{
 			amount: '1 dash',
-			ingredient: Ingredients.Bitters.ANGOSTURA
+			ingredient: Ingredients.Bitters.TIKI
 		}
 	],
 	notes: "Served in the Pirate Skull tiki mug from The Beak and Barrel at Disney's Magic Kingdom.",

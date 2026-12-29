@@ -44,7 +44,12 @@ const LOGGY_CAB: Cocktail = {
 	variations: [
 		{
 			name: 'Gimlet',
-			ingredients: ['Classic cocktail. No soda water. Serve up'],
+			ingredients: [
+				{
+					label: 'Classic cocktail. No soda water. Add 1 dash grapefruit bitters. Serve up.',
+					ingredient: Ingredients.Bitters.GRAPEFRUIT
+				}
+			],
 			images: []
 		},
 		{

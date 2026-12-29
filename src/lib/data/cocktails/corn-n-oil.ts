@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const CORN_N_OIL: Cocktail = {
 	title: "Corn 'n Oil",
-	description: 'Jamaican rum, falernum, lime, angostura bitters.',
+	description: 'Jamaican rum, falernum, lime, tiki bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/corn-n-oil.webp',
 	thumbnailImagePath:
@@ -32,7 +32,7 @@ const CORN_N_OIL: Cocktail = {
 		},
 		{
 			amount: '2 dashes',
-			ingredient: Ingredients.Bitters.ANGOSTURA
+			ingredient: Ingredients.Bitters.TIKI
 		},
 		{
 			label: 'Garnish: Lime wedge',

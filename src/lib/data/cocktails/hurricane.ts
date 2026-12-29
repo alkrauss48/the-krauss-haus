@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const HURRICANE: Cocktail = {
 	title: 'Hurricane',
-	description: 'Jamaican rum blend, fassionola, lemon.',
+	description: 'Jamaican rum blend, fassionola, lemon, tiki bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/hurricane.webp',
 	thumbnailImagePath:
@@ -37,6 +37,10 @@ const HURRICANE: Cocktail = {
 		{
 			amount: '.75oz',
 			ingredient: Ingredients.Citrus.LEMON
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.TIKI
 		},
 		{
 			label: 'Garnish: Lemon wheel',

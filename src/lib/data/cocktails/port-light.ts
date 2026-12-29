@@ -8,7 +8,7 @@ import TRADER_VIC from '$lib/data/bartenders/trader-vic';
 
 const PORT_LIGHT: Cocktail = {
 	title: 'Port Light',
-	description: 'Bourbon, honey, lemon, passion fruit.',
+	description: 'Bourbon, honey, lemon, passion fruit, tiki bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/port-light.webp',
 	thumbnailImagePath:
@@ -35,6 +35,10 @@ const PORT_LIGHT: Cocktail = {
 		{
 			amount: '.5oz',
 			ingredient: Ingredients.Syrups.PASSIONFRUIT_SYRUP
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.TIKI
 		},
 		{
 			label: '1 Egg white',

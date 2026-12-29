@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const SATURN: Cocktail = {
 	title: 'Saturn',
-	description: 'Gin, passion fruit, lemon, orgeat, falernum.',
+	description: 'Gin, passion fruit, lemon, orgeat, falernum, grapefruit bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/saturn.webp',
 	thumbnailImagePath:
@@ -37,6 +37,10 @@ const SATURN: Cocktail = {
 		{
 			amount: '.25oz',
 			ingredient: Ingredients.Liqueurs.FALERNUM
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.GRAPEFRUIT
 		},
 		{
 			label: 'Garnish: Lemon peel',

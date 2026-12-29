@@ -8,7 +8,8 @@ import { Ice } from '$lib/enums/ice';
 const HOT_TODDY: Cocktail = {
 	title: 'Hot Toddy',
 	slug: 'hot-toddy',
-	description: 'Bourbon, benedictine, spiced tea, honey, lemon, cinnamon, maraschino cherry.',
+	description:
+		'Bourbon, benedictine, spiced tea, honey, lemon, tiki bitters, cinnamon, maraschino cherry.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/hot-toddy.webp',
 	thumbnailImagePath:
@@ -37,6 +38,10 @@ const HOT_TODDY: Cocktail = {
 		{
 			label: '1/4 Lemon, juiced',
 			ingredient: Ingredients.Citrus.LEMON
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.TIKI
 		},
 		{
 			label: 'Garnish: Cinnamon stick',

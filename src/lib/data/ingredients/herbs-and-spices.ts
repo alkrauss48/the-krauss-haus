@@ -28,7 +28,8 @@ const ROSEMARY: Ingredient = {
 };
 const VANILLA_EXTRACT: Ingredient = {
 	title: 'Vanilla Extract',
-	slug: 'vanilla-extract'
+	slug: 'vanilla-extract',
+	costPerOz: 10 / 16
 };
 
 export const HERBS_AND_SPICES: IngredientCategory = {

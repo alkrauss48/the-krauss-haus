@@ -9,7 +9,7 @@ import AARON_KRAUSS from '$lib/data/bartenders/aaron-krauss';
 const MIDNIGHT_CARRIAGE: Cocktail = {
 	title: 'Midnight Carriage',
 	description:
-		'Cachaça, jamaican rum, apple strudel liqueur, overproof blended rum, lemon, honey-ginger syrup, black walnut.',
+		'Cachaça, jamaican rum, apple strudel liqueur, overproof blended rum, lemon, honey, black walnut and tiki bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/pumpkin-buggy.webp',
 	thumbnailImagePath:
@@ -34,7 +34,7 @@ const MIDNIGHT_CARRIAGE: Cocktail = {
 			ingredient: Ingredients.BaseSpirits.PLANTERAY_OFTD
 		},
 		{
-			amount: '.75oz',
+			amount: '.5oz',
 			ingredient: Ingredients.Liqueurs.APPLE_STRUDEL_LIQUEUER
 		},
 		{
@@ -43,11 +43,15 @@ const MIDNIGHT_CARRIAGE: Cocktail = {
 		},
 		{
 			amount: '.75oz',
-			ingredient: Ingredients.Syrups.HONEY_GINGER_SYRUP
+			ingredient: Ingredients.Syrups.HONEY_SYRUP
 		},
 		{
 			amount: '2 dashes',
 			ingredient: Ingredients.Bitters.BLACK_WALNUT
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.TIKI
 		}
 	],
 	notes: 'Served in the Pumpkin Buggy tiki mug from Tiki Farm, designed by Bai.',

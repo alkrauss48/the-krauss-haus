@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const JAGER_OLD_FASHIONED: Cocktail = {
 	title: 'Jäger Old Fashioned',
-	description: 'Jägermeister, rye whiskey, maple syrup, aromatic bitters, orange twist.',
+	description: 'Jägermeister, rye whiskey, maple syrup, black walnut bitters, orange twist.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/jager-old-fashioned.webp',
 	thumbnailImagePath:
@@ -32,7 +32,7 @@ const JAGER_OLD_FASHIONED: Cocktail = {
 		},
 		{
 			amount: '1 dash',
-			ingredient: Ingredients.Bitters.ANGOSTURA
+			ingredient: Ingredients.Bitters.BLACK_WALNUT
 		},
 		{
 			label: 'Garnish: Orange twist',

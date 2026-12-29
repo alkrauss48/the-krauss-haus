@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const JUNGLE_BIRD: Cocktail = {
 	title: 'Jungle Bird',
-	description: 'Dark rum, campari, pineapple, lime, demarara syrup.',
+	description: 'Dark rum, campari, pineapple, lime, demarara syrup, grapefruit bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/jungle-bird.webp',
 	thumbnailImagePath:
@@ -37,6 +37,10 @@ const JUNGLE_BIRD: Cocktail = {
 		{
 			amount: '.5oz',
 			ingredient: Ingredients.Syrups.DEMERARA_SYRUP
+		},
+		{
+			amount: '1 dash',
+			ingredient: Ingredients.Bitters.GRAPEFRUIT
 		},
 		{
 			label: 'Garnish: Pineapple wedge',

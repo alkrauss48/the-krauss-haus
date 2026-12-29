@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const PALOMA: Cocktail = {
 	title: 'Paloma',
-	description: 'Blanco tequila, grapefruit, lime, agave, soda water, salt.',
+	description: 'Blanco tequila, grapefruit, lime, agave, grapefruit bitters, soda water, salt.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/paloma.webp',
 	thumbnailImagePath:
@@ -33,6 +33,10 @@ const PALOMA: Cocktail = {
 		{
 			amount: '.5oz',
 			ingredient: Ingredients.Syrups.AGAVE_NECTAR
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.GRAPEFRUIT
 		},
 		{
 			amount: '3oz',

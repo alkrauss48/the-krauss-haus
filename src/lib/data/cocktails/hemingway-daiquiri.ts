@@ -7,7 +7,7 @@ import { Ice } from '$lib/enums/ice';
 
 const HEMINGWAY_DAIQUIRI: Cocktail = {
 	title: 'Hemingway Daiquiri',
-	description: 'Blended light rum, maraschino liqueur, lime, grapefruit.',
+	description: 'Blended light rum, maraschino liqueur, lime, grapefruit, grapefruit bitters.',
 	imagePath:
 		'https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/hemingway-daiquiri.webp',
 	thumbnailImagePath:
@@ -33,6 +33,10 @@ const HEMINGWAY_DAIQUIRI: Cocktail = {
 		{
 			amount: '.5oz',
 			ingredient: Ingredients.Citrus.GRAPEFRUIT
+		},
+		{
+			amount: '2 dashes',
+			ingredient: Ingredients.Bitters.GRAPEFRUIT
 		},
 		{
 			label: 'Garnish: Lime wheel',
