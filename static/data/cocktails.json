@@ -1977,7 +1977,7 @@
 		"slug": "caramel-apple-spice",
 		"title": "Caramel Apple Spice",
 		"subtitle": null,
-		"description": "Apple brandy, allspice dram, caramel vodka, apple strudel liqueur, apple cider.",
+		"description": "Apple brandy, Goldschläger, caramel vodka, apple strudel liqueur, apple cider.",
 		"url": "/cocktails/caramel-apple-spice",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/caramel-apple-spice.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/caramel-apple-spice.webp",
@@ -1987,9 +1987,9 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 8.2,
-			"shots": 0.9,
-			"volume_oz": 6.8,
+			"abv": 10.2,
+			"shots": 1.2,
+			"volume_oz": 7,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -2004,8 +2004,8 @@
 			},
 			{
 				"kind": "ingredient",
-				"slug": "allspice-dram",
-				"amount": ".25oz",
+				"slug": "goldschlager",
+				"amount": ".5oz",
 				"label": null
 			},
 			{

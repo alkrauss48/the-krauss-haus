@@ -616,6 +616,17 @@
 		"abv": 0
 	},
 	{
+		"slug": "goldschlager",
+		"title": "Goldschläger",
+		"url": "/ingredients",
+		"group": null,
+		"category": "Liqueurs",
+		"subcategory": "Nut & Spice",
+		"type": "Alcoholic",
+		"recipe_slug": null,
+		"abv": 43
+	},
+	{
 		"slug": "grapefruit",
 		"title": "Grapefruit Juice",
 		"url": "/ingredients",
@@ -1254,6 +1265,17 @@
 		"abv": 11
 	},
 	{
+		"slug": "pumpkin-ale",
+		"title": "Pumpkin Ale",
+		"url": "/ingredients",
+		"group": null,
+		"category": "Beer & Wine",
+		"subcategory": "Beer",
+		"type": "Alcoholic",
+		"recipe_slug": null,
+		"abv": 4.5
+	},
+	{
 		"slug": "raspberry-syrup",
 		"title": "Raspberry Syrup",
 		"url": "/ingredients",
@@ -1329,6 +1351,17 @@
 		"type": "Alcoholic",
 		"recipe_slug": null,
 		"abv": 42
+	},
+	{
+		"slug": "shiner-cheer",
+		"title": "Shiner Cheer",
+		"url": "/ingredients",
+		"group": null,
+		"category": "Beer & Wine",
+		"subcategory": "Beer",
+		"type": "Alcoholic",
+		"recipe_slug": null,
+		"abv": 5.4
 	},
 	{
 		"slug": "smith-and-cross",
