@@ -11289,6 +11289,92 @@
 		"variations": []
 	},
 	{
+		"slug": "pumpkin-bomb",
+		"title": "Pumpkin Bomb",
+		"subtitle": null,
+		"description": "Pumpkin ale, spiced rum, heavy cream.",
+		"url": "/cocktails/pumpkin-bomb",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/pumpkin-bomb.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/pumpkin-bomb.webp",
+		"method": "Built in Glass",
+		"served_in": "Pint Glass",
+		"ice": "None",
+		"has_straw": false,
+		"servings": null,
+		"strength": {
+			"abv": 8.3,
+			"shots": 0.7,
+			"volume_oz": 5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
+		"notes": "Pour the cream and rum together in a shot glass. Pour into the beer and drink before it curdles.",
+		"bartender_slug": "aaron-krauss",
+		"ingredients": [
+			{
+				"kind": "ingredient",
+				"slug": "pumpkin-ale",
+				"amount": "4oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "heavy-cream",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "kraken-black-spiced-rum",
+				"amount": ".5oz",
+				"label": null
+			}
+		],
+		"tags": [
+			{
+				"label": "Beer",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Rum",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Original",
+				"category": "Origin"
+			},
+			{
+				"label": "Bubbly",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Creamy",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Spiced",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Built in Glass",
+				"category": "Technique"
+			},
+			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
+			},
+			{
+				"label": "Pint Glass",
+				"category": "Served In"
+			},
+			{
+				"label": "Simple Prep",
+				"category": "Prep Time"
+			}
+		],
+		"variations": []
+	},
+	{
 		"slug": "queens-park-swizzle",
 		"title": "Queen's Park Swizzle",
 		"subtitle": null,
