@@ -2360,6 +2360,88 @@
 		"variations": []
 	},
 	{
+		"slug": "christmas-bomb",
+		"title": "Christmas Bomb",
+		"subtitle": null,
+		"description": "Shiner Cheer, Goldschläger, homemade eggnog.",
+		"url": "/cocktails/christmas-bomb",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/christmas-bomb.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/christmas-bomb.webp",
+		"method": "Built in Glass",
+		"served_in": "Pint Glass",
+		"ice": "None",
+		"has_straw": false,
+		"servings": null,
+		"strength": {
+			"abv": 9.7,
+			"shots": 0.8,
+			"volume_oz": 5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
+		"notes": "Pour the eggnog and Goldschläger together in a shot glass. Pour into the beer and drink before it curdles.",
+		"bartender_slug": "aaron-krauss",
+		"ingredients": [
+			{
+				"kind": "ingredient",
+				"slug": "shiner-cheer",
+				"amount": "4oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "goldschlager",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "eggnog",
+				"amount": ".5oz",
+				"label": null
+			}
+		],
+		"tags": [
+			{
+				"label": "Beer",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Original",
+				"category": "Origin"
+			},
+			{
+				"label": "Bubbly",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Creamy",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Spiced",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Built in Glass",
+				"category": "Technique"
+			},
+			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
+			},
+			{
+				"label": "Pint Glass",
+				"category": "Served In"
+			},
+			{
+				"label": "Complex Prep",
+				"category": "Prep Time"
+			}
+		],
+		"variations": []
+	},
+	{
 		"slug": "clover-club",
 		"title": "Clover Club",
 		"subtitle": null,

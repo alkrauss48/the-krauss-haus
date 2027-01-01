@@ -26,6 +26,7 @@ import CANELAZO from '$lib/data/cocktails/canelazo';
 import CHAMPAGNE_COCKTAIL from '$lib/data/cocktails/champagne-cocktail';
 import CHARTREUSE_SWIZZLE from '$lib/data/cocktails/chartreuse-swizzle';
 import CHOCOLATE_COVERED_CHERRIES from '$lib/data/cocktails/chocolate-covered-cherries';
+import CHRISTMAS_BOMB from '$lib/data/cocktails/christmas-bomb';
 import CLOVER_CLUB from '$lib/data/cocktails/clover-club';
 import COBRAS_FANG from '$lib/data/cocktails/cobras-fang';
 import CONFERENCE from '$lib/data/cocktails/conference';
@@ -187,6 +188,7 @@ export const allCocktails: Cocktail[] = [
 	CHAMPAGNE_COCKTAIL,
 	CHARTREUSE_SWIZZLE,
 	CHOCOLATE_COVERED_CHERRIES,
+	CHRISTMAS_BOMB,
 	CLOVER_CLUB,
 	COBRAS_FANG,
 	CONFERENCE,
