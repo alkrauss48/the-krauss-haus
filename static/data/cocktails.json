@@ -13045,6 +13045,112 @@
 		"variations": []
 	},
 	{
+		"slug": "silent-nightcap",
+		"title": "Silent Nightcap",
+		"subtitle": null,
+		"description": "Homemade eggnog, spiced rum, crème de cacao, peppermint vodka, tiki and chocolate bitters, nutmeg.",
+		"url": "/cocktails/silent-nightcap",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/silent-nightcap.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/silent-nightcap.webp",
+		"method": "Shaken",
+		"served_in": "Coupe Glass",
+		"ice": "None",
+		"has_straw": false,
+		"servings": null,
+		"strength": {
+			"abv": 19.5,
+			"shots": 1.6,
+			"volume_oz": 5.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
+		"notes": null,
+		"bartender_slug": "aaron-krauss",
+		"ingredients": [
+			{
+				"kind": "ingredient",
+				"slug": "eggnog",
+				"amount": "2oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "kraken-black-spiced-rum",
+				"amount": ".75oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "creme-de-cacao",
+				"amount": ".75oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "peppermint-vodka",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "tiki-bitters",
+				"amount": "2 dashes",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "xocolatl-bitters",
+				"amount": "1 dash",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "nutmeg",
+				"amount": null,
+				"label": "Garnish: Freshly grated nutmeg"
+			}
+		],
+		"tags": [
+			{
+				"label": "Rum",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Vodka",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Original",
+				"category": "Origin"
+			},
+			{
+				"label": "Creamy",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Spiced",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Decadent",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Shaken",
+				"category": "Technique"
+			},
+			{
+				"label": "Coupe Glass",
+				"category": "Served In"
+			},
+			{
+				"label": "Complex Prep",
+				"category": "Prep Time"
+			}
+		],
+		"variations": []
+	},
+	{
 		"slug": "singapore-sling",
 		"title": "Singapore Sling",
 		"subtitle": null,

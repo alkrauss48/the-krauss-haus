@@ -134,6 +134,7 @@ import SIPPIN_SANTA from '$lib/data/cocktails/sippin-santa';
 import SEA_LEGS from '$lib/data/cocktails/sea-legs';
 import SHARKS_TOOTH from '$lib/data/cocktails/sharks-tooth';
 import SIDECAR from '$lib/data/cocktails/sidecar';
+import SILENT_NIGHTCAP from '$lib/data/cocktails/silent-nightcap';
 import SINGAPORE_SLING from '$lib/data/cocktails/singapore-sling';
 import SLAP_N_PICKLE from '$lib/data/cocktails/slap-n-pickle';
 import SPAGHETT from '$lib/data/cocktails/spaghett';
@@ -294,6 +295,7 @@ export const allCocktails: Cocktail[] = [
 	SHARKS_TOOTH,
 	SIDECAR,
 	SIPPIN_SANTA,
+	SILENT_NIGHTCAP,
 	SINGAPORE_SLING,
 	SLAP_N_PICKLE,
 	SPAGHETT,
