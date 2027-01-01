@@ -26,6 +26,7 @@ import CANELAZO from '$lib/data/cocktails/canelazo';
 import CHAMPAGNE_COCKTAIL from '$lib/data/cocktails/champagne-cocktail';
 import CHARTREUSE_SWIZZLE from '$lib/data/cocktails/chartreuse-swizzle';
 import CHOCOLATE_COVERED_CHERRIES from '$lib/data/cocktails/chocolate-covered-cherries';
+import CHRISTMAS_BOMB from '$lib/data/cocktails/christmas-bomb';
 import CLOVER_CLUB from '$lib/data/cocktails/clover-club';
 import COBRAS_FANG from '$lib/data/cocktails/cobras-fang';
 import CONFERENCE from '$lib/data/cocktails/conference';
@@ -115,6 +116,7 @@ import PIRANHA_POOL from '$lib/data/cocktails/piranha-pool';
 import PLANTERS_PUNCH from '$lib/data/cocktails/planters-punch';
 import PLUNDERERS_PUNCH from '$lib/data/cocktails/plunderers-punch';
 import PORT_LIGHT from '$lib/data/cocktails/port-light';
+import PUMPKIN_BOMB from '$lib/data/cocktails/pumpkin-bomb';
 import QUEENS_PARK_SWIZZLE from '$lib/data/cocktails/queens-park-swizzle';
 import RADLER from '$lib/data/cocktails/radler';
 import RAMOS_GIN_FIZZ from '$lib/data/cocktails/ramos-gin-fizz';
@@ -134,6 +136,7 @@ import SIPPIN_SANTA from '$lib/data/cocktails/sippin-santa';
 import SEA_LEGS from '$lib/data/cocktails/sea-legs';
 import SHARKS_TOOTH from '$lib/data/cocktails/sharks-tooth';
 import SIDECAR from '$lib/data/cocktails/sidecar';
+import SILENT_NIGHTCAP from '$lib/data/cocktails/silent-nightcap';
 import SINGAPORE_SLING from '$lib/data/cocktails/singapore-sling';
 import SLAP_N_PICKLE from '$lib/data/cocktails/slap-n-pickle';
 import SPAGHETT from '$lib/data/cocktails/spaghett';
@@ -186,6 +189,7 @@ export const allCocktails: Cocktail[] = [
 	CHAMPAGNE_COCKTAIL,
 	CHARTREUSE_SWIZZLE,
 	CHOCOLATE_COVERED_CHERRIES,
+	CHRISTMAS_BOMB,
 	CLOVER_CLUB,
 	COBRAS_FANG,
 	CONFERENCE,
@@ -275,6 +279,7 @@ export const allCocktails: Cocktail[] = [
 	PLANTERS_PUNCH,
 	PLUNDERERS_PUNCH,
 	PORT_LIGHT,
+	PUMPKIN_BOMB,
 	QUEENS_PARK_SWIZZLE,
 	RADLER,
 	RAMOS_GIN_FIZZ,
@@ -294,6 +299,7 @@ export const allCocktails: Cocktail[] = [
 	SHARKS_TOOTH,
 	SIDECAR,
 	SIPPIN_SANTA,
+	SILENT_NIGHTCAP,
 	SINGAPORE_SLING,
 	SLAP_N_PICKLE,
 	SPAGHETT,

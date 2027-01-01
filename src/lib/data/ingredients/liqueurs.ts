@@ -176,6 +176,12 @@ const FRANGELICO: Ingredient = {
 	abv: 20,
 	costPerOz: 26 / 25
 };
+const GOLDSCHLAGER: Ingredient = {
+	title: 'Goldschläger',
+	slug: 'goldschlager',
+	abv: 43,
+	costPerOz: 25 / 25
+};
 
 // Floral, Coffee & Specialty
 const CHAREAU: Ingredient = {
@@ -253,7 +259,16 @@ export const LIQUEURS: IngredientCategory = {
 		},
 		{
 			label: 'Nut & Spice',
-			ingredients: [ALLSPICE_DRAM, EGGNOG, FALERNUM, FRANGELICO, LAZZARONI, LICOR_43, MAMA_JUANA]
+			ingredients: [
+				ALLSPICE_DRAM,
+				EGGNOG,
+				FALERNUM,
+				FRANGELICO,
+				GOLDSCHLAGER,
+				LAZZARONI,
+				LICOR_43,
+				MAMA_JUANA
+			]
 		},
 		{
 			label: 'Floral, Coffee & Specialty',
@@ -298,6 +313,7 @@ export const INGREDIENTS = {
 	EGGNOG,
 	FALERNUM,
 	FRANGELICO,
+	GOLDSCHLAGER,
 	LAZZARONI,
 	LICOR_43,
 	MAMA_JUANA,

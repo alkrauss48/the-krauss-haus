@@ -1977,7 +1977,7 @@
 		"slug": "caramel-apple-spice",
 		"title": "Caramel Apple Spice",
 		"subtitle": null,
-		"description": "Apple brandy, allspice dram, caramel vodka, apple strudel liqueur, apple cider.",
+		"description": "Apple brandy, Goldschläger, caramel vodka, apple strudel liqueur, apple cider.",
 		"url": "/cocktails/caramel-apple-spice",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/caramel-apple-spice.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/caramel-apple-spice.webp",
@@ -1987,9 +1987,9 @@
 		"has_straw": false,
 		"servings": null,
 		"strength": {
-			"abv": 8.2,
-			"shots": 0.9,
-			"volume_oz": 6.8,
+			"abv": 10.2,
+			"shots": 1.2,
+			"volume_oz": 7,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -2004,8 +2004,8 @@
 			},
 			{
 				"kind": "ingredient",
-				"slug": "allspice-dram",
-				"amount": ".25oz",
+				"slug": "goldschlager",
+				"amount": ".5oz",
 				"label": null
 			},
 			{
@@ -2355,6 +2355,88 @@
 			{
 				"label": "Double Rocks Glass",
 				"category": "Served In"
+			}
+		],
+		"variations": []
+	},
+	{
+		"slug": "christmas-bomb",
+		"title": "Christmas Bomb",
+		"subtitle": null,
+		"description": "Shiner Cheer, Goldschläger, homemade eggnog.",
+		"url": "/cocktails/christmas-bomb",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/christmas-bomb.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/christmas-bomb.webp",
+		"method": "Built in Glass",
+		"served_in": "Pint Glass",
+		"ice": "None",
+		"has_straw": false,
+		"servings": null,
+		"strength": {
+			"abv": 9.7,
+			"shots": 0.8,
+			"volume_oz": 5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
+		"notes": "Pour the eggnog and Goldschläger together in a shot glass. Pour into the beer and drink before it curdles.",
+		"bartender_slug": "aaron-krauss",
+		"ingredients": [
+			{
+				"kind": "ingredient",
+				"slug": "shiner-cheer",
+				"amount": "4oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "goldschlager",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "eggnog",
+				"amount": ".5oz",
+				"label": null
+			}
+		],
+		"tags": [
+			{
+				"label": "Beer",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Original",
+				"category": "Origin"
+			},
+			{
+				"label": "Bubbly",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Creamy",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Spiced",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Built in Glass",
+				"category": "Technique"
+			},
+			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
+			},
+			{
+				"label": "Pint Glass",
+				"category": "Served In"
+			},
+			{
+				"label": "Complex Prep",
+				"category": "Prep Time"
 			}
 		],
 		"variations": []
@@ -4212,7 +4294,7 @@
 		"slug": "fast-and-festive",
 		"title": "Fast and Festive",
 		"subtitle": null,
-		"description": "Homemade eggnog, spiced rum, peppermint vodka, crème de cacao, allspice dram, chocolate bitters, sea salt.",
+		"description": "Spiced rum, overproof jamaican rum, cognac, orange, cranberry cordial, lemon, lime, orgeat, tiki bitters, mint.",
 		"url": "/cocktails/fast-and-festive",
 		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/fast-and-festive.webp",
 		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/fast-and-festive.webp",
@@ -4220,11 +4302,11 @@
 		"served_in": "Tiki Mug",
 		"ice": "Crushed",
 		"has_straw": true,
-		"servings": 3,
+		"servings": 2,
 		"strength": {
-			"abv": 16.7,
-			"shots": 1.4,
-			"volume_oz": 5.1,
+			"abv": 16.2,
+			"shots": 1.6,
+			"volume_oz": 6,
 			"unknown_abv": [],
 			"unmeasured_toppers": []
 		},
@@ -4233,61 +4315,63 @@
 		"ingredients": [
 			{
 				"kind": "ingredient",
-				"slug": "eggnog",
-				"amount": "8oz",
-				"label": null
-			},
-			{
-				"kind": "ingredient",
 				"slug": "kraken-black-spiced-rum",
 				"amount": "2oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
-				"slug": "peppermint-vodka",
+				"slug": "smith-and-cross",
 				"amount": "1oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
-				"slug": "creme-de-cacao",
+				"slug": "st-remy-vsop",
 				"amount": "1oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
-				"slug": "allspice-dram",
-				"amount": ".25oz",
+				"slug": "orange",
+				"amount": "2oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
-				"slug": "xocolatl-bitters",
-				"amount": "4 dashes",
+				"slug": "cranberry-cordial",
+				"amount": "1oz",
 				"label": null
 			},
 			{
 				"kind": "ingredient",
-				"slug": "salt",
-				"amount": null,
-				"label": "Small pinch of sea salt"
+				"slug": "lemon",
+				"amount": "1oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "lime",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "orgeat",
+				"amount": "1oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "tiki-bitters",
+				"amount": "2 dashes",
+				"label": null
 			},
 			{
 				"kind": "ingredient",
 				"slug": "mint",
 				"amount": null,
 				"label": "Garnish: Mint sprig"
-			},
-			{
-				"kind": "ingredient",
-				"slug": "nutmeg",
-				"amount": null,
-				"label": "Garnish: Freshly grated nutmeg"
-			},
-			{
-				"kind": "text",
-				"text": "Garnish: Candy cane"
 			}
 		],
 		"tags": [
@@ -4296,7 +4380,7 @@
 				"category": "Base Alcohol"
 			},
 			{
-				"label": "Vodka",
+				"label": "Brandy",
 				"category": "Base Alcohol"
 			},
 			{
@@ -4304,15 +4388,15 @@
 				"category": "Origin"
 			},
 			{
-				"label": "Creamy",
+				"label": "Fruity",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Citrus",
 				"category": "Flavor Profile"
 			},
 			{
 				"label": "Spiced",
-				"category": "Flavor Profile"
-			},
-			{
-				"label": "Decadent",
 				"category": "Flavor Profile"
 			},
 			{
@@ -11205,6 +11289,92 @@
 		"variations": []
 	},
 	{
+		"slug": "pumpkin-bomb",
+		"title": "Pumpkin Bomb",
+		"subtitle": null,
+		"description": "Pumpkin ale, spiced rum, heavy cream.",
+		"url": "/cocktails/pumpkin-bomb",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/pumpkin-bomb.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/pumpkin-bomb.webp",
+		"method": "Built in Glass",
+		"served_in": "Pint Glass",
+		"ice": "None",
+		"has_straw": false,
+		"servings": null,
+		"strength": {
+			"abv": 8.3,
+			"shots": 0.7,
+			"volume_oz": 5,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
+		"notes": "Pour the cream and rum together in a shot glass. Pour into the beer and drink before it curdles.",
+		"bartender_slug": "aaron-krauss",
+		"ingredients": [
+			{
+				"kind": "ingredient",
+				"slug": "pumpkin-ale",
+				"amount": "4oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "heavy-cream",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "kraken-black-spiced-rum",
+				"amount": ".5oz",
+				"label": null
+			}
+		],
+		"tags": [
+			{
+				"label": "Beer",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Rum",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Original",
+				"category": "Origin"
+			},
+			{
+				"label": "Bubbly",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Creamy",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Spiced",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Built in Glass",
+				"category": "Technique"
+			},
+			{
+				"label": "Lower Alcohol",
+				"category": "Alcohol Level"
+			},
+			{
+				"label": "Pint Glass",
+				"category": "Served In"
+			},
+			{
+				"label": "Simple Prep",
+				"category": "Prep Time"
+			}
+		],
+		"variations": []
+	},
+	{
 		"slug": "queens-park-swizzle",
 		"title": "Queen's Park Swizzle",
 		"subtitle": null,
@@ -13038,6 +13208,112 @@
 			{
 				"label": "Coupe Glass",
 				"category": "Served In"
+			}
+		],
+		"variations": []
+	},
+	{
+		"slug": "silent-nightcap",
+		"title": "Silent Nightcap",
+		"subtitle": null,
+		"description": "Homemade eggnog, spiced rum, crème de cacao, peppermint vodka, tiki and chocolate bitters, nutmeg.",
+		"url": "/cocktails/silent-nightcap",
+		"image_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/full-webp/silent-nightcap.webp",
+		"thumbnail_url": "https://personal-k8s-main-space.nyc3.cdn.digitaloceanspaces.com/thekrausshaus.com/images/cocktails/thumbnail-webp/silent-nightcap.webp",
+		"method": "Shaken",
+		"served_in": "Coupe Glass",
+		"ice": "None",
+		"has_straw": false,
+		"servings": null,
+		"strength": {
+			"abv": 19.5,
+			"shots": 1.6,
+			"volume_oz": 5.1,
+			"unknown_abv": [],
+			"unmeasured_toppers": []
+		},
+		"notes": null,
+		"bartender_slug": "aaron-krauss",
+		"ingredients": [
+			{
+				"kind": "ingredient",
+				"slug": "eggnog",
+				"amount": "2oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "kraken-black-spiced-rum",
+				"amount": ".75oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "creme-de-cacao",
+				"amount": ".75oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "peppermint-vodka",
+				"amount": ".5oz",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "tiki-bitters",
+				"amount": "2 dashes",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "xocolatl-bitters",
+				"amount": "1 dash",
+				"label": null
+			},
+			{
+				"kind": "ingredient",
+				"slug": "nutmeg",
+				"amount": null,
+				"label": "Garnish: Freshly grated nutmeg"
+			}
+		],
+		"tags": [
+			{
+				"label": "Rum",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Vodka",
+				"category": "Base Alcohol"
+			},
+			{
+				"label": "Original",
+				"category": "Origin"
+			},
+			{
+				"label": "Creamy",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Spiced",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Decadent",
+				"category": "Flavor Profile"
+			},
+			{
+				"label": "Shaken",
+				"category": "Technique"
+			},
+			{
+				"label": "Coupe Glass",
+				"category": "Served In"
+			},
+			{
+				"label": "Complex Prep",
+				"category": "Prep Time"
 			}
 		],
 		"variations": []

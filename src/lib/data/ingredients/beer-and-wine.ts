@@ -30,6 +30,20 @@ const MILLER_HIGH_LIFE: Ingredient = {
 	abv: 4.6,
 	costPerOz: 0.1
 };
+const PUMPKIN_ALE: Ingredient = {
+	title: 'Pumpkin Ale',
+	slug: 'pumpkin-ale',
+	carbonated: true,
+	abv: 4.5,
+	costPerOz: 12 / 72
+};
+const SHINER_CHEER: Ingredient = {
+	title: 'Shiner Cheer',
+	slug: 'shiner-cheer',
+	carbonated: true,
+	abv: 5.4,
+	costPerOz: 10 / 72
+};
 const TECATE_MEXICAN_LAGER: Ingredient = {
 	title: 'Tecate Mexican Lager',
 	slug: 'tecate-mexican-lager',
@@ -94,6 +108,8 @@ export const BEER_AND_WINE: IngredientCategory = {
 				ERDINGER_WEISSBIER,
 				GUINNESS_DRAUGHT,
 				MILLER_HIGH_LIFE,
+				PUMPKIN_ALE,
+				SHINER_CHEER,
 				TECATE_MEXICAN_LAGER
 			]
 		},
@@ -114,6 +130,8 @@ export const INGREDIENTS = {
 	ERDINGER_WEISSBIER,
 	GUINNESS_DRAUGHT,
 	MILLER_HIGH_LIFE,
+	PUMPKIN_ALE,
+	SHINER_CHEER,
 	TECATE_MEXICAN_LAGER,
 
 	// Wine
